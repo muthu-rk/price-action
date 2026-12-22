@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Action Lab · All chapters</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f2;--surface:#fffefa;--ink:#152f2c;--dim:#536862;--line:#d6ded5;--up:#08795d;--down:#bf4938;--mint:#e2f2e9;--rose:#fbe9e2;--accent:#efb33e;--strong:#105843;--btn:#fff;--shadow:0 8px 30px #253e3010;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d1b;--surface:#162926;--ink:#edf5ec;--dim:#afc5bc;--line:#354d46;--up:#64dcb4;--down:#ff9380;--mint:#1c4034;--rose:#4d302a;--strong:#8ee4bd;--btn:#103228;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main,.nav{width:min(1060px,90%);margin:auto}
+a{color:var(--up);text-underline-offset:4px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav,.row,.spread,.brand,.tabs{display:flex;align-items:center;gap:12px}
+.nav,.spread{justify-content:space-between}
+.nav{min-height:70px}.brand{font-weight:700;font-size:20px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);gap:9px}
+.brand svg{width:35px}.row,.spread,.tabs{flex-wrap:wrap}
+#bar{height:3px;background:var(--up);position:absolute;bottom:-2px;width:0}
+button,select,.action{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 17px;cursor:pointer;text-decoration:none}
+button:hover:not(:disabled),select:hover,.action:hover{border-color:var(--up);color:var(--up)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+summary{cursor:pointer;font-weight:600} .menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:9px;font-size:14px;list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:246px;padding:10px;box-shadow:var(--shadow)}
+nav a{display:block;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--mint)}
+select{font-size:13px;padding:8px 10px}.nav>.row{gap:24px}
+section,article,footer{scroll-margin-top:100px}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:2%;align-items:center;padding:64px 0 46px}
+.kicker,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up)}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kicker i{display:block;width:28px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(44px,6.7vw,79px)/1.01 var(--serif);letter-spacing:-.052em}
+h1{margin:21px 0 24px}h1 em{color:var(--up);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;bottom:-6px;left:2%;width:92%}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.54;letter-spacing:-.3px}
+small,.small,figcaption{font-size:14px;color:var(--dim);line-height:1.52}
+.meta{margin-top:18px;gap:8px;color:var(--dim);font-size:14px}
+svg{display:block;overflow:visible}
+.plot{width:100%;height:auto}svg text{font:500 13px var(--mono);fill:var(--dim)}
+#introchart{padding:10px 0 0}
+#introchart figcaption{padding:4px 5% 0;display:flex;justify-content:space-between;gap:5px;font:12px var(--mono)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,38px)}
+.first{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+h2{font-size:clamp(36px,4.3vw,51px);line-height:1.08;margin:12px 0 20px}
+h3{font:normal 29px/1.18 var(--serif);letter-spacing:-.6px}
+.first h3{margin:10px 0 12px;font-size:clamp(25px,2.7vw,32px)}
+.first p{font-size:16px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choices button{font-size:16px;min-width:80px;flex:1;white-space:nowrap}
+button[aria-pressed=true],.primary,.action{background:var(--strong);color:var(--btn);border-color:var(--strong)}
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled),.action:hover{color:var(--btn);filter:brightness(1.1)}
+.offer{background:var(--bg);border-radius:14px;padding:20px 23px}
+.offer .spread{font-size:13px;color:var(--dim);font-weight:600}
+.ladder{margin:10px 0}.level{display:grid;grid-template-columns:54px 1fr 24px;align-items:center;gap:10px;padding:8px 0;font:600 16px var(--mono)}
+.blocks{display:flex;gap:4px}.blocks b{flex:1;height:26px;border-radius:4px;background:var(--line);transition:background .22s}
+.blocks b.free{background:var(--up)}.blocks b.taken{background:var(--rose);box-shadow:inset 0 0 0 1px var(--down)}
+.explain{padding:16px 19px;background:var(--mint);border-radius:12px;font-size:16px;line-height:1.56}
+.explain:empty{display:none}.first .explain{grid-column:1/-1;margin-top:8px}
+.part{margin:78px auto 0;max-width:900px;border-top:1px solid var(--line);padding-top:50px}
+.copy{max-width:690px;margin:auto}.copy p+p,.copy p+details{margin-top:16px}
+.part .card, .pair, .highlight{margin:28px 0}
+.tabs{gap:6px}.tabs button{font-size:14px;padding:10px 14px}
+.pill{font:600 12px var(--mono);color:var(--up);background:var(--mint);border-radius:6px;padding:6px 10px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#lab .two{margin:24px 0}label{display:block;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--up);margin:12px 0 0;cursor:pointer}
+output{font:600 20px var(--mono);color:var(--up)}
+.changer{margin:20px 0}.changer .tabs{margin-top:7px}
+.actions{gap:8px}.actions button{padding:11px 14px}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:16px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{font-size:13px;color:var(--dim)}.metrics b{display:block;font:600 clamp(17px,2vw,24px) var(--mono);letter-spacing:-1px;margin-top:5px}
+#tape{margin-top:12px;font:14px/1.6 var(--mono);color:var(--dim)}
+.pair{gap:16px}.pair figure{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+.pair strong{font-size:16px}.pair figcaption{margin-top:10px}
+.highlight{padding:18px 22px;border-left:3px solid var(--up);background:var(--mint)}
+#candle{max-width:660px;margin:8px auto 14px}
+#clock{flex:1;min-width:95px;margin:0}
+#ticks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:14px var(--mono);margin:16px auto;color:var(--dim)}
+#ticks span{padding:5px;background:var(--bg);border-radius:4px}#ticks .picked{color:var(--up);background:var(--mint);font-weight:700}
+#caseNote{margin-top:16px}#caseTitle{margin:15px 0 8px;font-weight:600}
+#practice .spread{gap:8px}dialog{width:min(96vw,1250px);border:none;padding:16px;border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#000b}dialog div{overflow:auto;margin-top:12px}dialog img{width:100%;min-width:960px;display:block}
+.check{border-bottom:1px solid var(--line);padding:20px 0}.check .row{margin:12px 0;gap:8px}.check p{font-weight:550}.check .explain{margin:10px 0}
+footer{margin:60px auto 0;max-width:900px;padding:28px 0 60px;border-top:1px solid var(--line)}footer details{margin:14px 0}footer p{margin:10px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero h1{font-size:clamp(49px,10vw,70px)}
+#introchart{width:min(100%,490px);margin:6px auto 12px}.first,.two,.pair{grid-template-columns:1fr;gap:20px}.first .offer{grid-row:2}.first .explain{grid-row:3}.part{margin-top:52px;padding-top:36px}
+.nav>.row{gap:14px}.menu nav{right:-77px}.offer{padding:16px}.card{border-radius:15px}
+}
+@media(max-width:540px){
+body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.menu summary span{display:none}select{padding:7px 4px;font-size:12px}.kicker,.tag{font-size:11px;letter-spacing:1.2px}.hero{display:block;padding:32px 0 10px}.hero h1{margin:12px 0 18px}.meta{margin-top:10px}.first{display:flex;flex-direction:column;align-items:stretch}.first>div:first-child{display:contents}.first h3,.first .choices{margin:0}.first .choices{order:2}.first .explain{order:3;margin:0}.first{gap:12px}.level{grid-template-columns:45px 1fr 18px;font-size:14px}.blocks{gap:3px}.blocks b{height:22px}#introchart figcaption{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:15px}.actions button,.tabs button,.check button{font-size:13px;padding:10px 12px}.explain{font-size:15px;padding:14px}.choices button{min-width:60px;padding:12px 8px}.part .card{padding:16px}#candleWrap{margin:0 -8px}.pair figure{padding:14px}.small,small,figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:540px){
+ #candleWrap{margin:0}#candle{margin:15px auto}
+ #candle text{font-size:18px!important}#candle text:last-child{font-size:16px!important}
+ #introchart svg text{font-size:15px!important}
+ #candleWrap svg text[data-compact]{font-size:13px!important}
+ .level{padding:6px 0}.pair#spot{gap:10px}
+}
+.indexLink{font-size:14px;font-weight:600;text-decoration:none}
+.goals{padding:22px 0 26px;border-block:1px solid var(--line);margin:0 0 36px}
+.goals h2{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up);margin:0 0 15px}
+.goals ol{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:24px;padding:0;list-style:none;counter-reset:point}
+.goals li{display:flex;gap:12px;line-height:1.45;font-size:16px;counter-increment:point}
+.goals li:before{content:counter(point);align-self:flex-start;flex-shrink:0;background:var(--mint);color:var(--up);font:600 13px/26px var(--mono);width:26px;text-align:center;border-radius:50%}
+.recap{max-width:820px;margin:58px auto 0}.recap h2{font-size:37px}.recap ul{padding-left:20px}.recap li{padding:0 0 12px 4px}.recap li::marker{color:var(--up)}
+.recap .spread{border-top:1px solid var(--line);padding-top:22px;font-size:15px}.upnext{font-size:14px;margin-top:18px;color:var(--dim)}
+#course{padding:56px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}#course h1{font-size:clamp(47px,6vw,70px);margin:12px 0}#course em{color:var(--up)}#course p{max-width:60ch}
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 50px}
+.ready a{padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.ready a:hover{border-color:var(--up)}
+.ready svg{margin:15px auto;width:100%;max-width:420px}.ready h3{margin:8px 0;font-size:30px}.ready b{margin-top:auto;padding-top:18px;color:var(--up);font-size:15px}
+.ready p{font-size:16px;color:var(--dim)}#soon{max-width:900px;margin:auto}.future{display:flex;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.future h3{font-size:24px;margin-bottom:6px}
+.labplot{margin:17px auto;width:100%;display:block;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin:18px 0}
+.rule{margin:18px 0}.instruction{margin:12px 0;font-size:16px}
+.under{margin-top:15px}.spaced{margin:18px 0}
+#turns button,#visits button{flex:1}
+#introchart svg{overflow:visible}
+#result:empty{display:none}
+#guess2{padding:22px 28px}
+#guess2 summary{font-size:16px}
+#guess2 p{margin-top:10px;font-size:16px}
+@media(max-width:760px){
+.goals ol,.ready{grid-template-columns:1fr;gap:14px}.goals li{font-size:15px}.goals{margin-bottom:24px;padding:18px 0}
+#course{padding-top:28px}.indexLink{font-size:13px}.future{gap:15px}.ready a{padding:20px}
+.controls{grid-template-columns:1fr;gap:8px}.recap .action{white-space:normal}.nav>.row{gap:10px}.menu nav{right:-64px}
+#turns button,#visits button{flex:auto}.recap li{font-size:16px}.labplot{margin:10px auto}#guess2{padding:16px}
+}
+@media(max-width:380px){.indexLink{display:none}.brand{font-size:15px}}
+
+.labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
+@media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+
+#course{padding:48px 0 28px;display:block}#course h1{font-size:clamp(44px,6.4vw,76px);margin:14px 0 20px}
+#course p{max-width:68ch;color:var(--dim);font-size:18px}
+#chapters{padding:6px 0 5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;scroll-margin-top:85px}
+#chapters a{border:1px solid var(--line);padding:8px 12px;border-radius:8px;font:600 14px var(--mono);color:var(--ink);text-decoration:none;background:var(--surface)}
+#chapters a:hover{color:var(--up);border-color:var(--up)}#chapters .tag{margin-right:8px}
+.group{padding-top:38px;border-bottom:1px solid var(--line)}.group>h2{font-size:32px;letter-spacing:-.03em;margin:0 0 22px}
+.ready{margin:0 0 34px}.ready .card{scroll-margin-top:95px}.ready a{position:relative}.ready svg{height:auto;max-width:420px;margin:14px auto 6px}
+.ready h3{font-size:29px}.ready .tag{letter-spacing:.9px;font-size:11px}.ready b{display:block}
+@media(max-width:600px){#course{padding:26px 0 20px}#course p{font-size:16px}#chapters .tag{width:100%}#chapters a{line-height:1.5;flex:1 0 16%;text-align:center}.ready .spread{gap:7px}.group{padding-top:27px}.group>h2{font-size:28px}}
+</style>
+<header><div class="nav">
+<a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
+<div class="row"><a href="#chapters" class="indexLink">All chapters ↓</a><select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
+<main id="top">
+<div id="course"><div class="kicker">10 chapters <i></i> Interactive course</div><h1>Learn to <em>read a chart.</em></h1><p>Start with one trade. Follow it into a candle, test an idea against fresh charts and practise making decisions before the next day unfolds.</p></div><nav id="chapters" aria-label="Jump to a chapter"><span class="tag">Jump to chapter</span><a href="01-why-price-moves.html" aria-label="Why does the price move?">01</a><a href="02-where-price-turns.html" aria-label="Where does price turn?">02</a><a href="03-trend-or-range.html" aria-label="Trend or range?">03</a><a href="04-candlestick-patterns.html" aria-label="What shape do you see?">04</a><a href="05-breakouts.html" aria-label="Will the breakout hold?">05</a><a href="06-volume.html" aria-label="What does volume add?">06</a><a href="07-strategy-lab.html" aria-label="Which plan fits the chart?">07</a><a href="08-risk-and-sizing.html" aria-label="How much could you lose?">08</a><a href="09-strategy-testing.html" aria-label="Does the rule hold up?">09</a><a href="10-paper-trading.html" aria-label="Can you follow the plan?">10</a></nav><section class="group"><h2>How prices form</h2><div class="ready"><a class="card" href="01-why-price-moves.html"><div class="spread"><span class="tag">01 · Market mechanics</span><small>10 min</small></div><svg class="plot" id="thumb0" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Why does the price move?</h3><p>Match six shares, build a candle trade by trade and compare two closes at resistance.</p><b>Open chapter 01 →</b></a><a class="card" href="02-where-price-turns.html"><div class="spread"><span class="tag">02 · Support & resistance</span><small>12 min</small></div><svg class="plot" id="thumb1" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Where does price turn?</h3><p>Draw a zone around ₹900. Replay two possible endings after a dip to the same low.</p><b>Open chapter 02 →</b></a></div></section><section class="group"><h2>How to read a pattern</h2><div class="ready"><a class="card" href="03-trend-or-range.html"><div class="spread"><span class="tag">03 · Market structure</span><small>12 min</small></div><svg class="plot" id="thumb2" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Trend or range?</h3><p>Mark swing points and fit a trendline. Learn when a chart no longer fits the pattern.</p><b>Open chapter 03 →</b></a><a class="card" href="04-candlestick-patterns.html"><div class="spread"><span class="tag">04 · Pattern recognition</span><small>12 min</small></div><svg class="plot" id="thumb3" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>What shape do you see?</h3><p>Explore ten candle patterns. Change the surrounding trend and practise naming them without hints.</p><b>Open chapter 04 →</b></a></div></section><section class="group"><h2>What happens at a level</h2><div class="ready"><a class="card" href="05-breakouts.html"><div class="spread"><span class="tag">05 · Breakouts & retests</span><small>12 min</small></div><svg class="plot" id="thumb4" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Will the breakout hold?</h3><p>Reveal the next candle. Compare a successful retest, a failure and a move that never comes back.</p><b>Open chapter 05 →</b></a><a class="card" href="06-volume.html"><div class="spread"><span class="tag">06 · Volume</span><small>12 min</small></div><svg class="plot" id="thumb5" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>What does volume add?</h3><p>Keep the prices fixed. Change the volume and see which conclusions still hold.</p><b>Open chapter 06 →</b></a></div></section><section class="group"><h2>How to plan a trade</h2><div class="ready"><a class="card" href="07-strategy-lab.html"><div class="spread"><span class="tag">07 · Strategy lab</span><small>12 min</small></div><svg class="plot" id="thumb6" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Which plan fits the chart?</h3><p>Compare range, pullback and breakout setups. Write down what would make you wait.</p><b>Open chapter 07 →</b></a><a class="card" href="08-risk-and-sizing.html"><div class="spread"><span class="tag">08 · Risk management</span><small>12 min</small></div><svg class="plot" id="thumb7" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>How much could you lose?</h3><p>Size a position, allow for costs and gaps, and explore the cost of a losing streak.</p><b>Open chapter 08 →</b></a></div></section><section class="group"><h2>How to test a decision</h2><div class="ready"><a class="card" href="09-strategy-testing.html"><div class="spread"><span class="tag">09 · Strategy testing</span><small>12 min</small></div><svg class="plot" id="thumb8" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Does the rule hold up?</h3><p>Freeze a rule and test it on fresh examples. Track costs, average results and drawdown.</p><b>Open chapter 09 →</b></a><a class="card" href="10-paper-trading.html"><div class="spread"><span class="tag">10 · Paper trading</span><small>12 min</small></div><svg class="plot" id="thumb9" viewBox="0 0 420 138" aria-hidden="true"></svg><h3>Can you follow the plan?</h3><p>Make paper decisions before the next candle appears. Save your notes and review your discipline.</p><b>Open chapter 10 →</b></a></div></section><footer class="small"><div class="spread"><strong>Price Action Lab</strong><a href="#top">Back to top ↑</a></div><p>All examples use simulated data. The exercises teach chart reading and risk awareness. They cannot establish future returns. No brokerage account or sign-in is required.</p></footer></main><script>
+const $=id=>document.getElementById(id);
+function theme(){
+ let t=location.hash.match(/^#theme-(light|dark|auto)$/)?.[1];
+ try{t=t||localStorage.getItem('pal-theme')}catch{}
+ $('theme').value=t||'auto';applyTheme()
+}
+function applyTheme(){const t=$('theme').value;document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}
+theme();$('theme').onchange=()=>{applyTheme();try{localStorage.setItem('pal-theme',$('theme').value)}catch{}};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#theme-'))theme()});
+function progress(){$('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body);
+const up='var(--up)',down='var(--down)',ink='var(--ink)',grid='var(--line)',gold='var(--accent)';
+const line=(x,y,X,Y,c=grid,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const label=(x,y,s,c='var(--dim)',a='middle',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function stick(x,y,o,h,l,c,w){
+ const color=c>o?up:c<o?down:ink;
+ return line(x,y(h),x,y(l),color,Math.max(1.6,w/12))+`<rect x="${x-w/2}" y="${Math.min(y(o),y(c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.4" fill="${color}"/>`
+}
+
+(function draw(plots){plots.forEach((ps,i)=>{
+ let s='';for(let y=22;y<136;y+=29)s+=line(4,y,416,y,grid,1,'3 4');
+ const y=n=>137-n*6.9,x=j=>14+j*23;
+ if(i===1||i===4||i===6){const p=i===1?5:12;s+='<rect x="0" y="'+(y(p)-6)+'" width="420" height="12" fill="var(--mint)"/>'+line(0,y(p),420,y(p),up,1.5,'5 4')}
+ if(i===2)s+=line(6,y(1),415,y(12.5),ink,1.7,'4 4');
+ if(i===7){s+=line(0,y(7),420,y(7),down,1.5,'4 4')+line(0,y(14),420,y(14),up,1.5,'4 4')}
+ if(i===8)s+=line(208,6,208,136,gold,2,'4 4');
+ ps.slice(1,i===9?13:19).forEach((v,j)=>{const l=i===3&&j===8?1.6:Math.min(ps[j],v)-1;s+=stick(x(j),y,ps[j],Math.max(ps[j],v)+1,l,v,13);if(i===5)s+=line(x(j),137,x(j),134-[7,13,9,16,6,9,5,8,16,24,11,9,7,11,23,20,33,14][j],v>ps[j]?up:down,11)});
+ if(i===9)s+=line(287,8,287,136,ink,1.3,'4 4')+label(352,78,'?',ink,'middle',36);
+ if(i===3||i===4||i===0)s+='<ellipse cx="'+x(i===3?8:i===4?11:17)+'" cy="'+(i===3?99:i===4?55:25)+'" rx="18" ry="'+(i===3?34:23)+'" fill="none" stroke="'+gold+'" stroke-width="3"/>';
+ $('thumb'+i).innerHTML=s;
+})})([[5,4,6,8,7,8,6,9,11,8,9,12,13,11,14,15,13,16,17],[14,12,8,5,7,11,15,13,9,6,4,8,12,14,10,8,5,7,11],[3,4,7,9,8,6,8,10,12,10,9,11,13,15,13,12,14,15,17],[16,14,12,14,11,9,10,8,7,8,10,11,10,12,13,15,12,14,15],[7,10,11,8,7,10,11,8,10,11,9,10,14,13,12,14,16,15,17],[4,6,9,10,11,10,9,8,9,10,12,11,10,9,10,12,13,15,14],[5,6,9,13,12,9,6,5,8,10,13,11,9,6,5,8,10,11,13],[12,11,9,10,12,14,10,8,7,9,6,4,5,6,8,9,12,14,13],[7,10,8,7,10,12,11,10,12,11,9,11,10,8,5,6,8,6,5],[8,6,4,5,7,6,10,13,11,9,8,9,12,11,9,11,13,15,17]]);</script></html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do observations become a trading plan? · Price Action Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f2;--surface:#fffefa;--ink:#152f2c;--dim:#536862;--line:#d6ded5;--up:#08795d;--down:#bf4938;--mint:#e2f2e9;--rose:#fbe9e2;--accent:#efb33e;--strong:#105843;--btn:#fff;--shadow:0 8px 30px #253e3010;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d1b;--surface:#162926;--ink:#edf5ec;--dim:#afc5bc;--line:#354d46;--up:#64dcb4;--down:#ff9380;--mint:#1c4034;--rose:#4d302a;--strong:#8ee4bd;--btn:#103228;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main,.nav{width:min(1060px,90%);margin:auto}
+a{color:var(--up);text-underline-offset:4px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav,.row,.spread,.brand,.tabs{display:flex;align-items:center;gap:12px}
+.nav,.spread{justify-content:space-between}
+.nav{min-height:70px}.brand{font-weight:700;font-size:20px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);gap:9px}
+.brand svg{width:35px}.row,.spread,.tabs{flex-wrap:wrap}
+#bar{height:3px;background:var(--up);position:absolute;bottom:-2px;width:0}
+button,select,.action{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 17px;cursor:pointer;text-decoration:none}
+button:hover:not(:disabled),select:hover,.action:hover{border-color:var(--up);color:var(--up)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+summary{cursor:pointer;font-weight:600} .menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:9px;font-size:14px;list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:246px;padding:10px;box-shadow:var(--shadow)}
+nav a{display:block;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--mint)}
+select{font-size:13px;padding:8px 10px}.nav>.row{gap:24px}
+section,article,footer{scroll-margin-top:100px}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:2%;align-items:center;padding:64px 0 46px}
+.kicker,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up)}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kicker i{display:block;width:28px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(44px,6.7vw,79px)/1.01 var(--serif);letter-spacing:-.052em}
+h1{margin:21px 0 24px}h1 em{color:var(--up);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;bottom:-6px;left:2%;width:92%}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.54;letter-spacing:-.3px}
+small,.small,figcaption{font-size:14px;color:var(--dim);line-height:1.52}
+.meta{margin-top:18px;gap:8px;color:var(--dim);font-size:14px}
+svg{display:block;overflow:visible}
+.plot{width:100%;height:auto}svg text{font:500 13px var(--mono);fill:var(--dim)}
+#introchart{padding:10px 0 0}
+#introchart figcaption{padding:4px 5% 0;display:flex;justify-content:space-between;gap:5px;font:12px var(--mono)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,38px)}
+.first{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+h2{font-size:clamp(36px,4.3vw,51px);line-height:1.08;margin:12px 0 20px}
+h3{font:normal 29px/1.18 var(--serif);letter-spacing:-.6px}
+.first h3{margin:10px 0 12px;font-size:clamp(25px,2.7vw,32px)}
+.first p{font-size:16px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choices button{font-size:16px;min-width:80px;flex:1;white-space:nowrap}
+button[aria-pressed=true],.primary,.action{background:var(--strong);color:var(--btn);border-color:var(--strong)}
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled),.action:hover{color:var(--btn);filter:brightness(1.1)}
+.offer{background:var(--bg);border-radius:14px;padding:20px 23px}
+.offer .spread{font-size:13px;color:var(--dim);font-weight:600}
+.ladder{margin:10px 0}.level{display:grid;grid-template-columns:54px 1fr 24px;align-items:center;gap:10px;padding:8px 0;font:600 16px var(--mono)}
+.blocks{display:flex;gap:4px}.blocks b{flex:1;height:26px;border-radius:4px;background:var(--line);transition:background .22s}
+.blocks b.free{background:var(--up)}.blocks b.taken{background:var(--rose);box-shadow:inset 0 0 0 1px var(--down)}
+.explain{padding:16px 19px;background:var(--mint);border-radius:12px;font-size:16px;line-height:1.56}
+.explain:empty{display:none}.first .explain{grid-column:1/-1;margin-top:8px}
+.part{margin:78px auto 0;max-width:900px;border-top:1px solid var(--line);padding-top:50px}
+.copy{max-width:690px;margin:auto}.copy p+p,.copy p+details{margin-top:16px}
+.part .card, .pair, .highlight{margin:28px 0}
+.tabs{gap:6px}.tabs button{font-size:14px;padding:10px 14px}
+.pill{font:600 12px var(--mono);color:var(--up);background:var(--mint);border-radius:6px;padding:6px 10px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#lab .two{margin:24px 0}label{display:block;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--up);margin:12px 0 0;cursor:pointer}
+output{font:600 20px var(--mono);color:var(--up)}
+.changer{margin:20px 0}.changer .tabs{margin-top:7px}
+.actions{gap:8px}.actions button{padding:11px 14px}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:16px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{font-size:13px;color:var(--dim)}.metrics b{display:block;font:600 clamp(17px,2vw,24px) var(--mono);letter-spacing:-1px;margin-top:5px}
+#tape{margin-top:12px;font:14px/1.6 var(--mono);color:var(--dim)}
+.pair{gap:16px}.pair figure{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+.pair strong{font-size:16px}.pair figcaption{margin-top:10px}
+.highlight{padding:18px 22px;border-left:3px solid var(--up);background:var(--mint)}
+#candle{max-width:660px;margin:8px auto 14px}
+#clock{flex:1;min-width:95px;margin:0}
+#ticks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:14px var(--mono);margin:16px auto;color:var(--dim)}
+#ticks span{padding:5px;background:var(--bg);border-radius:4px}#ticks .picked{color:var(--up);background:var(--mint);font-weight:700}
+#caseNote{margin-top:16px}#caseTitle{margin:15px 0 8px;font-weight:600}
+#practice .spread{gap:8px}dialog{width:min(96vw,1250px);border:none;padding:16px;border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#000b}dialog div{overflow:auto;margin-top:12px}dialog img{width:100%;min-width:960px;display:block}
+.check{border-bottom:1px solid var(--line);padding:20px 0}.check .row{margin:12px 0;gap:8px}.check p{font-weight:550}.check .explain{margin:10px 0}
+footer{margin:60px auto 0;max-width:900px;padding:28px 0 60px;border-top:1px solid var(--line)}footer details{margin:14px 0}footer p{margin:10px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero h1{font-size:clamp(49px,10vw,70px)}
+#introchart{width:min(100%,490px);margin:6px auto 12px}.first,.two,.pair{grid-template-columns:1fr;gap:20px}.first .offer{grid-row:2}.first .explain{grid-row:3}.part{margin-top:52px;padding-top:36px}
+.nav>.row{gap:14px}.menu nav{right:-77px}.offer{padding:16px}.card{border-radius:15px}
+}
+@media(max-width:540px){
+body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.menu summary span{display:none}select{padding:7px 4px;font-size:12px}.kicker,.tag{font-size:11px;letter-spacing:1.2px}.hero{display:block;padding:32px 0 10px}.hero h1{margin:12px 0 18px}.meta{margin-top:10px}.first{display:flex;flex-direction:column;align-items:stretch}.first>div:first-child{display:contents}.first h3,.first .choices{margin:0}.first .choices{order:2}.first .explain{order:3;margin:0}.first{gap:12px}.level{grid-template-columns:45px 1fr 18px;font-size:14px}.blocks{gap:3px}.blocks b{height:22px}#introchart figcaption{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:15px}.actions button,.tabs button,.check button{font-size:13px;padding:10px 12px}.explain{font-size:15px;padding:14px}.choices button{min-width:60px;padding:12px 8px}.part .card{padding:16px}#candleWrap{margin:0 -8px}.pair figure{padding:14px}.small,small,figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:540px){
+ #candleWrap{margin:0}#candle{margin:15px auto}
+ #candle text{font-size:18px!important}#candle text:last-child{font-size:16px!important}
+ #introchart svg text{font-size:15px!important}
+ #candleWrap svg text[data-compact]{font-size:13px!important}
+ .level{padding:6px 0}.pair#spot{gap:10px}
+}
+.indexLink{font-size:14px;font-weight:600;text-decoration:none}
+.goals{padding:22px 0 26px;border-block:1px solid var(--line);margin:0 0 36px}
+.goals h2{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up);margin:0 0 15px}
+.goals ol{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:24px;padding:0;list-style:none;counter-reset:point}
+.goals li{display:flex;gap:12px;line-height:1.45;font-size:16px;counter-increment:point}
+.goals li:before{content:counter(point);align-self:flex-start;flex-shrink:0;background:var(--mint);color:var(--up);font:600 13px/26px var(--mono);width:26px;text-align:center;border-radius:50%}
+.recap{max-width:820px;margin:58px auto 0}.recap h2{font-size:37px}.recap ul{padding-left:20px}.recap li{padding:0 0 12px 4px}.recap li::marker{color:var(--up)}
+.recap .spread{border-top:1px solid var(--line);padding-top:22px;font-size:15px}.upnext{font-size:14px;margin-top:18px;color:var(--dim)}
+#course{padding:56px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}#course h1{font-size:clamp(47px,6vw,70px);margin:12px 0}#course em{color:var(--up)}#course p{max-width:60ch}
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 50px}
+.ready a{padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.ready a:hover{border-color:var(--up)}
+.ready svg{margin:15px auto;width:100%;max-width:420px}.ready h3{margin:8px 0;font-size:30px}.ready b{margin-top:auto;padding-top:18px;color:var(--up);font-size:15px}
+.ready p{font-size:16px;color:var(--dim)}#soon{max-width:900px;margin:auto}.future{display:flex;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.future h3{font-size:24px;margin-bottom:6px}
+.labplot{margin:17px auto;width:100%;display:block;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin:18px 0}
+.rule{margin:18px 0}.instruction{margin:12px 0;font-size:16px}
+.under{margin-top:15px}.spaced{margin:18px 0}
+#turns button,#visits button{flex:1}
+#introchart svg{overflow:visible}
+#result:empty{display:none}
+#guess2{padding:22px 28px}
+#guess2 summary{font-size:16px}
+#guess2 p{margin-top:10px;font-size:16px}
+@media(max-width:760px){
+.goals ol,.ready{grid-template-columns:1fr;gap:14px}.goals li{font-size:15px}.goals{margin-bottom:24px;padding:18px 0}
+#course{padding-top:28px}.indexLink{font-size:13px}.future{gap:15px}.ready a{padding:20px}
+.controls{grid-template-columns:1fr;gap:8px}.recap .action{white-space:normal}.nav>.row{gap:10px}.menu nav{right:-64px}
+#turns button,#visits button{flex:auto}.recap li{font-size:16px}.labplot{margin:10px auto}#guess2{padding:16px}
+}
+@media(max-width:380px){.indexLink{display:none}.brand{font-size:15px}}
+
+.labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
+@media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+</style><style>[hidden]{display:none!important}.card p+p,.card p+details,.card details p,.card .tabs+p,.card p+.tabs,.card .tabs+details,.card h3+p,.card h3+.tabs,.card .row+p,.card p+.row,.card label+label,.card details+details{margin-top:14px}.card .explain:empty{display:none}.card input[type=number],.card textarea,.card input[type=text]{background:var(--bg);color:var(--ink);font:inherit;max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px}.card,.copy,.row>*,.two>*{min-width:0}.card{overflow-wrap:anywhere}.menu nav{max-height:78vh;overflow:auto}.hero h1{font-size:clamp(48px,5.5vw,70px)}h1 em{white-space:normal}.copy>details p{margin-top:10px}.check button{text-align:left}.part .copy+.copy{margin-top:18px}.part .card+.card{margin-top:21px}.tabs button{white-space:normal}.recap .action{max-width:100%}@media(max-width:540px){.hero h1{font-size:clamp(39px,11.8vw,58px)}.part h2{font-size:34px}.row,.tabs{gap:8px}.card{padding:16px}.card input[type=number]{min-width:0}}</style><style></style><style>
+  .part .card{line-height:1.57}.part .card>p+button,.part .card>div+button,.part .card>svg+button{margin-top:12px}
+  .part .card>.tabs+.tabs{margin:12px 0}.part .card>.tabs{row-gap:8px}
+  .part .card>.labplot:not(#c03candles):not(#c03plot):not(#c03lineplot):not(#c05replay):not(#c05compareplot){max-width:490px}
+  .part svg{overflow:visible}.part details p{margin-top:10px}
+  .part .card [aria-live=polite]:not(:empty):not(.explain):not(div){padding:12px 15px;background:var(--mint);border-radius:10px;margin:15px 0;font-size:16px}
+  .part .card>.small{max-width:76ch}.part .card>.tabs>button{min-height:40px}
+  .part .card .row>label{white-space:normal} .part .card label{margin:10px 0 5px}
+  #vChart,#pChart,#vEquity{max-width:420px}#vChart text,#pChart text,#vEquity text{font-size:13px!important}
+  @media(max-width:450px){.part .card .row button{padding-inline:10px}}
+  </style>
+<header><div class="nav">
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
+<div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#s1">01 · Plan</a><a href="#s2">02 · Range</a><a href="#s3">03 · Trend</a><a href="#s4">04 · Exit</a><a href="#s5">05 · Examples</a><a href="#s6">06 · Replay</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
+<main id="top">
+<section class="hero">
+<div><div class="kicker">Chapter 07 <i></i> Practice playbooks</div><h1>Make a<br><em>plan.<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1><p class="lead">A stock touches ₹101 twice. When is that enough to plan a trade, and when would you wait?</p><div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 12 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<figure id="introchart"><svg class="plot" viewBox="0 0 480 274" id="heroPlot" role="img" aria-label="Illustrative daily candle sequence for ABC Industries"></svg><figcaption><span>ABC · SIMULATED</span><span>DAILY · EXAMPLE</span></figcaption></figure></section><section class="goals"><h2>What you’ll learn</h2><ol><li>Distinguish a range, pullback and breakout setup</li><li>Specify entry, invalidation and exit before acting</li><li>Practise choosing or waiting on unseen price paths</li></ol></section><section class="part" id="s1"><div class="copy"><div class="kicker">01 <i></i> Plan</div><h2>A plan has conditions</h2></div><div class="copy"><p>Suppose ABC has repeatedly traded between ₹100 and ₹110. A learner sees ₹105 and wants to buy because the next candle might rise. But the middle of the range gives little room before the upper zone and no nearby reason to abandon the idea. A long position starts when you buy shares. A higher sale price gives a profit before costs. A plan names the setting, entry trigger, invalidation, exit and risk before a trade. The trigger is an observable event, not a feeling. Invalidation is the event that makes the idea no longer fit its rules. A protective stop triggers an exit order at a chosen level. The price you actually get is called the fill price. A gap is a jump from one traded price to another with no trades in between. Slippage is the difference between an expected price and the actual fill.</p><p>The examples below are fictional daily-chart simulations for learning, not recommendations. Each signal uses a completed daily close. Entry is assumed at the next session open at the stated price, never at the already observed close. If that opening price is already beyond the protective stop or target, pass on the setup. Stops here are intraday triggers and fills at their levels are assumptions. Gaps through an existing position can produce a larger loss. Entries and exits assume exact fills, except where costs are stated. Real orders may fill differently or not at all. Short selling means selling borrowed or otherwise permitted shares and buying back later. Availability, obligations and rules depend on market, broker and product. Losses on a short position can be very large because price can rise without a fixed ceiling.</p></div></section><section class="part" id="s2"><div class="copy"><div class="kicker">02 <i></i> Range</div><h2>At the edges of a range</h2></div><div class="copy"><p>Swing trading aims to capture one leg of a move. Here we practise it between the edges of a range. Later we’ll look at a swing in the direction of a trend.</p><p>Imagine ABC has several completed turns near ₹100–₹102 and ₹108–₹110. For a simulated <strong>long</strong>, wait for a daily dip into ₹100–₹102 followed by a close back above ₹102. Suppose the trigger close is ₹103 and the next open is also ₹103, the assumed entry. An intraday protective stop trigger at ₹99 invalidates this example, with an assumed fill at ₹99. A chosen target is ₹108, at the near edge of the opposite zone. Planned movement is ₹4 down versus ₹5 up per share before costs. A close at ₹106 can meet the trigger after the zone visit, but an assumed ₹106 entry leaves ₹7 to the ₹99 stop and ₹2 to the ₹108 target. That is a different reward-to-risk balance.</p><p>For the mirror <strong>short</strong>, wait for price to visit ₹108–₹110 and close back below ₹108. Assume an entry at ₹107, a protective stop at ₹111 and target ₹102. Both plans fail if the range gives way and price continues through the protective exit. A single touch is not enough to establish a durable range. A protective stop can be crossed by a gap while the position is open, causing a larger loss. A close-based invalidation is a different rule and may wait until the day ends before an exit can be submitted.</p></div><div class="card"><p>Prediction. ABC touches ₹101, but closes at ₹100.50. Is the long trigger complete?</p><details><summary>Reveal</summary><p>No. The example requires a close above ₹102 after visiting the lower zone. Wait or reassess the range.</p></details></div></section><section class="part" id="s3"><div class="copy"><div class="kicker">03 <i></i> Trend</div><h2>Pullbacks and breakouts</h2></div><div class="copy"><p>Trend following means trading in the direction of an established move. A rising trend has successive higher swing highs and higher swing lows. In this example ABC rises from ₹100 to ₹112, pulls back to a ₹106–₹108 prior support area, then closes at ₹109, above the previous day’s ₹108 high. Assuming the next open is also ₹109, a long entry at ₹109, invalidation at ₹105 and target at ₹117 gives ₹4 planned risk and ₹8 potential reward per share before costs. A downtrend can use the mirror rule. ABC falls to ₹100, rallies toward ₹104–₹106 resistance, and closes at ₹103, below the previous day’s ₹104 low. Assuming the next open is also ₹103, a simulated short at ₹103, invalidation ₹107 and target ₹95 also has ₹4 versus ₹8. These fixed numbers are teaching choices, not universal settings.</p><p>A breakout is a move beyond a defined boundary. After repeated closes below ₹110, a daily close above ₹111 is this example’s trigger for a long at an assumed next open of ₹111.50. Set invalidation at ₹108 and target at ₹118.50, giving ₹3.50 planned risk and ₹7 potential reward. For a downside example, a close below ₹99 after a floor near ₹100 triggers a simulated short at an assumed next open of ₹98.50, invalidation ₹102 and target ₹91.50. A close back inside the old range can warn of a failed break. The initial stop and fill still need their own rules. A breakout can fail even with high activity.</p></div><div class="card"><p>Change one thing. Keep the long breakout stop at ₹108 and target at ₹118.50, but assume a late entry at ₹115. Risk becomes ₹7 and potential reward ₹3.50. The same boundary does not make the two entries equivalent. Suppose your practice rule requires at least ₹1.50 of potential gain for every ₹1 at risk. The original entry offers 7 ÷ 3.50 = 2 and passes. The late entry offers 3.50 ÷ 7 = 0.5 and fails. This filter says nothing about how often a target is reached.</p></div></section><section class="part" id="s4"><div class="copy"><div class="kicker">04 <i></i> Exit</div><h2>Choose an exit before entry</h2></div><div class="copy"><p>A fixed target exits at a chosen price. A trailing exit moves only in the favourable direction under a written rule. For example, after each completed daily close, raise a long exit to the greater of its current level and ₹2 below that day’s low. Never lower it under this rule. For a short, lower the exit to the lesser of its current level and ₹2 above that day’s high. A trailing exit can give a move more room, but may return part of an open gain and still suffer a gap.</p><p>A partial exit closes some shares and manages the rest separately. With 20 shares bought at ₹109, sell 10 at ₹117 for ₹80 gross. If the other 10 later exit at ₹111, they add ₹20 gross. Total ₹100 before costs, compared with ₹160 if all 20 happened to exit at ₹117. Another path can favour holding a remainder. Write the rule in advance and test both outcomes rather than selecting the best one afterwards.</p></div></section><section class="part" id="s5"><div class="copy"><div class="kicker">05 <i></i> Examples</div><h2>Six plans on one chart</h2></div><div class="copy"><p>Choose each fictional setup. The shaded area marks its context zone, the candle shows the completed trigger bar, and the labelled lines mark assumed next-open entry, stop trigger and target. The diagrams are schematic and use independent scales. The next open is an assumption, not visible in the trigger candle. If it has already crossed the stop or target, skip the trade.</p></div><div class="card"><div id="xTabs" class="tabs"><button type="button" aria-pressed="true">Range long</button><button type="button" aria-pressed="false">Range short</button><button type="button" aria-pressed="false">Pullback long</button><button type="button" aria-pressed="false">Pullback short</button><button type="button" aria-pressed="false">Breakout long</button><button type="button" aria-pressed="false">Breakout short</button></div><svg id="xPlot" class="labplot" viewBox="0 0 350 250" role="img" aria-label="Annotated simulated trading plan"></svg><p id="xRead" class="explain" aria-live="polite"></p></div></section><section class="part" id="s6"><div class="copy"><div class="kicker">06 <i></i> Replay</div><h2>Choose before seeing the next bar</h2></div><div class="copy"><p>Choose the matching plan or wait for each fresh simulated snapshot. Commit before revealing the next candle. A good process follows the written trigger even when the following price moves against it. The reveal is one invented path, not evidence of a strategy edge.</p></div><div class="card"><p id="pPrompt"></p><svg id="pPlot" class="labplot" viewBox="0 0 350 200" role="img" aria-label="Simulated replay before and after the next candle"></svg><div id="pPick" class="tabs"><button type="button">Range long</button><button type="button">Range short</button><button type="button">Pullback long</button><button type="button">Pullback short</button><button type="button">Breakout long</button><button type="button">Breakout short</button><button type="button">Wait</button></div><p id="pFeedback" aria-live="polite">Choose before revealing the next bar.</p><button id="pReveal" type="button" disabled>Reveal next candle</button> <button id="pNext" type="button" disabled>Next snapshot</button></div></section><section class="part" id="check"><div class="copy"><div class="kicker">Check your understanding</div><h2>Try a fresh case.</h2><p>Commit to an answer, then use the feedback to check your reasoning.</p><div id="questions"></div>
+<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
+<div class="highlight"><strong>Explain it in your own words.</strong> You already hold a long position when the next session opens below your stop. What could happen to your planned loss?</div><details><summary>Compare your explanation</summary><p>The trigger level did not ensure a fill there. The actual loss may be larger and depends on execution, quantity and costs. Record the gap separately from the original plan.</p></details><p class="under">How can the number of shares make that possible loss manageable?</p></div></section><section id="recap" class="card recap"><div class="tag">Chapter 07 · Recap</div><h2>What you learned</h2><ul><li>A setup needs a separate trigger.</li><li>Each example has a predefined invalidation and exit.</li><li>Waiting is a valid choice when the rules do not fit.</li></ul><div class="spread"><a href="06-volume.html">← Chapter 06</a><a href="index.html">All chapters</a><a class="action" href="08-risk-and-sizing.html">Next · Chapter 08 →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 07 · Practice playbooks</strong><a href="#top">Back to top ↑</a></div><details><summary>Sources and further reading</summary><p><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14">Investor.gov explains order types and execution limits</a>. <a href="https://www.investor.gov/additional-resources/spotlight/formerdirectorlorischock-directors-take/thinking-day-trading-know-risks">Investor.gov describes day trading risks</a>.</p></details><details><summary>What the simulation leaves out</summary><p>Each exercise uses a separate fictional price series. All charts, fills and rules are simulated. No strategy has been tested for profitability here. Short access and order behaviour vary by market and broker.</p></details></footer></main><script>
+const $=id=>document.getElementById(id);
+function theme(){
+ let t=location.hash.match(/^#theme-(light|dark|auto)$/)?.[1];
+ try{t=t||localStorage.getItem('pal-theme')}catch{}
+ $('theme').value=t||'auto';applyTheme()
+}
+function applyTheme(){const t=$('theme').value;document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}
+theme();$('theme').onchange=()=>{applyTheme();try{localStorage.setItem('pal-theme',$('theme').value)}catch{}};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#theme-'))theme()});
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+function progress(){$('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body);
+const up='var(--up)',down='var(--down)',ink='var(--ink)',grid='var(--line)',gold='var(--accent)';
+const line=(x,y,X,Y,c=grid,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const label=(x,y,s,c='var(--dim)',a='middle',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function stick(x,y,o,h,l,c,w){
+ const color=c>o?up:c<o?down:ink;
+ return line(x,y(h),x,y(l),color,Math.max(1.6,w/12))+`<rect x="${x-w/2}" y="${Math.min(y(o),y(c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.4" fill="${color}"/>`
+}
+function bindTabs(id,change){[...$(id).querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{mark($(id),i);change(i)})}
+function mark(box,i){[...box.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+
+(function graphic(i,ps){
+ const y=n=>218-(n-3)*10, x=j=>20+j*21;
+ let s='';
+ for(let p of [4,8,12,16,20])s+=line(8,y(p),424,y(p),grid,1,'3 5')+label(454,y(p)+4,'₹'+(900+p));
+ for(let j=0;j<20;j+=5)s+=line(x(j),18,x(j),232,grid,1,'3 5')+label(x(j),253,'D'+(j+1));
+ if(i===5||i===7||i===8)s+=line(7,y(i===8?8:12),422,y(i===8?8:12),ink,1.4,'5 4');
+ if(i===3)s+=line(20,y(3),418,y(16.5),ink,1.6,'6 4');
+ ps.forEach((c,j)=>{const o=ps[j-1]??ps[0]+1;let l=Math.min(c,o)-.7;
+ if(i===4&&j===12)l-=3;
+ s+=stick(x(j),y,o,Math.max(c,o)+.9,l,c,12);
+ if(i===6)s+=line(x(j),230,x(j),230-[9,14,7,4,15,27,8,7,11,29,7,8,6,9,13,4,12,19,24,9][j],c>o?up:down,10);
+ });
+ if(i===9)s+=line(x(10)-10,12,x(10)-10,230,gold,2.6,'5 4')+label(109,16,'Practice')+label(323,16,'Unseen');
+ const j=[0,0,0,13,12,16,9,12,11,15,19][i];
+ if(i!==9)s+='<ellipse cx="'+x(j)+'" cy="'+y((ps[j]+ps[j-1])/2)+'" rx="16" ry="32" stroke="'+gold+'" stroke-width="3" fill="none"/>';
+ $('heroPlot').innerHTML=s;
+})(7,[6,8,10,11,9,6,5,9,12,15,12,11,10,12,15,17,16,17,19,18]);
+(function(){
+ const plans=[
+ {name:'Range long',zone:[100,102],o:101,c:103,h:104,l:100,entry:103,stop:99,target:108,why:'ABC has ranged between ₹100 and ₹110. After visiting ₹100–₹102, the close is above ₹102.'},
+ {name:'Range short',zone:[108,110],o:109,c:107,h:110,l:106,entry:107,stop:111,target:102,why:'ABC has ranged between ₹100 and ₹110. After visiting ₹108–₹110, the close is below ₹108.'},
+ {name:'Pullback long',zone:[106,108],o:107,c:109,h:110,l:106,entry:109,stop:105,target:117,why:'After a rising trend and visit to support, ₹109 closes above the prior high of ₹108.'},
+ {name:'Pullback short',zone:[104,106],o:105,c:103,h:106,l:102,entry:103,stop:107,target:95,why:'After a falling trend and visit to resistance, ₹103 closes below the prior low of ₹104.'},
+ {name:'Breakout long',zone:[108,110],o:109,c:112,h:113,l:108,entry:111.5,stop:108,target:118.5,why:'After repeated closes below ₹110, the close exceeds ₹111.'},
+ {name:'Breakout short',zone:[100,102],o:101,c:98,h:102,l:97,entry:98.5,stop:102,target:91.5,why:'After repeated closes above ₹100, the close is below ₹99.'}];
+ function diagram(d){let min=Math.min(d.l,d.stop,d.target,d.zone[0])-1,max=Math.max(d.h,d.stop,d.target,d.zone[1])+1,y=v=>25+(max-v)/(max-min)*180;let out=line(42,25,42,205)+`<rect x="48" y="${y(d.zone[1])}" width="125" height="${y(d.zone[0])-y(d.zone[1])}" fill="${gold}" opacity=".18"/>`;out+=stick(104,y,d.o,d.h,d.l,d.c,25);[['Entry',d.entry,ink],['Stop',d.stop,down],['Target',d.target,up]].forEach(a=>{out+=line(160,y(a[1]),205,y(a[1]),a[2],2)+label(210,y(a[1])+4,a[0]+' ₹'+a[1],a[2],'start',13)});out+=label(105,225,'Trigger candle',ink,'middle',13)+label(105,242,'Zone ₹'+d.zone.join('–₹'),ink,'middle',13);return out;}
+ function show(i){let d=plans[i];$('xPlot').innerHTML=diagram(d);$('xRead').textContent=d.name+'. '+d.why+' Assumed next open ₹'+d.entry+', stop trigger ₹'+d.stop+', target ₹'+d.target+'.';}bindTabs('xTabs',show);show(0);
+ let k=0,choice=null,revealed=false;const cases=[...plans,{name:'Wait',o:104,c:105,h:106,l:104,entry:105,stop:99,target:110,zone:[100,102],why:'ABC is in the middle of the ₹100–₹110 range and no trigger has occurred.'}];const next=[104,109,106,101,109,96,106];
+ function replayPlot(showNext){let d=cases[k],actual=next[k],lo=94,hi=116,y=v=>20+(hi-v)/(hi-lo)*135;let out=line(40,20,40,155)+line(40,155,320,155)+[100,105,110].map(v=>line(40,y(v),320,y(v),grid,1,'3 4')+label(17,y(v)+3,'₹'+v,ink)).join('')+label(17,25,'₹'+hi,ink)+label(17,155,'₹'+lo,ink)+stick(110,y,d.o,d.h,d.l,d.c,24)+label(110,180,'Trigger',ink);if(showNext)out+=stick(230,y,d.entry,Math.max(d.entry,actual)+0.5,Math.min(d.entry,actual)-0.5,actual,24)+label(230,180,'Next close ₹'+actual,ink);$('pPlot').innerHTML=out;} const context=['Three turns between ₹100 and ₹110. Today the low is ₹100 and the close is ₹103.','Three turns between ₹100 and ₹110. Today the high is ₹110 and the close is ₹107.','Higher highs and lows. After a dip to ₹106, yesterday’s high was ₹108. Today’s close is ₹109.','Lower highs and lows. After a bounce to ₹106, yesterday’s low was ₹104. Today’s close is ₹103.','After several attempts below ₹110, today’s close is ₹112.','Repeated declines previously stopped near ₹100. Today’s close is ₹98.','ABC has traded between ₹100 and ₹110. Today’s low is ₹104 and its high is ₹106.'];
+ const order=[2,6,0,5,1,4,3];let pointer=0;k=order[0];
+ function replay(){mark($('pPick'),-1);for(const b of $('pPick').children)b.disabled=false;let d=cases[k];replayPlot(false);$('pPrompt').textContent='Snapshot '+(pointer+1)+' of 7. '+context[k]+' Select the matching plan or wait.';$('pFeedback').textContent='Choose before revealing the next bar.';$('pReveal').disabled=true;$('pNext').disabled=true;choice=null;revealed=false;}
+ bindTabs('pPick',function(i){if(revealed)return;choice=i;$('pFeedback').textContent='Choice recorded. Reveal the next candle.';$('pReveal').disabled=false;});$('pReveal').addEventListener('click',function(){if(choice===null||revealed)return;revealed=true;for(const b of $('pPick').children)b.disabled=true;let d=cases[k],actual=next[k], correct=choice===k;$('pFeedback').textContent=(correct?'Process matches the stated conditions. ':'Process does not match the stated conditions. ')+ d.name+'. '+d.why+' The next simulated close is ₹'+actual+'. This outcome does not prove the decision was good or bad.';replayPlot(true);$('pNext').disabled=false;});$('pNext').addEventListener('click',function(){pointer=(pointer+1)%cases.length;k=order[pointer];replay();});replay();
+ })();
+const checks=[["1. ABC visits the lower range zone but has not closed back above the stated trigger. What does the example plan say?",["Buy immediately","Wait","Assume the range will hold"],1,"The trigger has not completed."],["2. For the example breakout, a later entry with the same stop and target changes what?",["Planned risk and reward","The past boundary","The future outcome with certainty"],0,"Distance from entry to each level changes."],["3. What can a trailing stop guarantee?",["The exact exit price","An exit without a gap","Neither of these"],2,"The rule can move the trigger, but an actual fill may differ or fail depending on order type."]];
+function quiz(){
+ const scores=[false,false,false];$('questions').replaceChildren();$('score').textContent='0 of 3 correct';
+ checks.forEach(([prompt,answers,key,why],i)=>{
+ const box=document.createElement('div');box.className='check';box.innerHTML='<p>'+prompt+'</p><div class="row"></div><div role="status" class="explain"></div>';
+ const options=box.querySelector('.row');const order=answers.map((_,j)=>j);for(let t=order.length-1;t>0;t--){const r=Math.floor(Math.random()*(t+1));[order[t],order[r]]=[order[r],order[t]]}order.forEach((j,pos)=>{const answer=answers[j];const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{mark(options,pos);scores[i]=j===key;box.lastElementChild.textContent=(scores[i]?'Correct. ':'Look again. ')+why;$('score').textContent=scores.filter(Boolean).length+' of 3 correct'};options.append(b)});
+ $('questions').append(box)})
+}
+$('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()};quiz();
+</script>
+</html>

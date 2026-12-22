@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a breakout hold? · Price Action Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f2;--surface:#fffefa;--ink:#152f2c;--dim:#536862;--line:#d6ded5;--up:#08795d;--down:#bf4938;--mint:#e2f2e9;--rose:#fbe9e2;--accent:#efb33e;--strong:#105843;--btn:#fff;--shadow:0 8px 30px #253e3010;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d1b;--surface:#162926;--ink:#edf5ec;--dim:#afc5bc;--line:#354d46;--up:#64dcb4;--down:#ff9380;--mint:#1c4034;--rose:#4d302a;--strong:#8ee4bd;--btn:#103228;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main,.nav{width:min(1060px,90%);margin:auto}
+a{color:var(--up);text-underline-offset:4px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav,.row,.spread,.brand,.tabs{display:flex;align-items:center;gap:12px}
+.nav,.spread{justify-content:space-between}
+.nav{min-height:70px}.brand{font-weight:700;font-size:20px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);gap:9px}
+.brand svg{width:35px}.row,.spread,.tabs{flex-wrap:wrap}
+#bar{height:3px;background:var(--up);position:absolute;bottom:-2px;width:0}
+button,select,.action{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 17px;cursor:pointer;text-decoration:none}
+button:hover:not(:disabled),select:hover,.action:hover{border-color:var(--up);color:var(--up)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+summary{cursor:pointer;font-weight:600} .menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:9px;font-size:14px;list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:246px;padding:10px;box-shadow:var(--shadow)}
+nav a{display:block;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--mint)}
+select{font-size:13px;padding:8px 10px}.nav>.row{gap:24px}
+section,article,footer{scroll-margin-top:100px}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:2%;align-items:center;padding:64px 0 46px}
+.kicker,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up)}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kicker i{display:block;width:28px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(44px,6.7vw,79px)/1.01 var(--serif);letter-spacing:-.052em}
+h1{margin:21px 0 24px}h1 em{color:var(--up);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;bottom:-6px;left:2%;width:92%}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.54;letter-spacing:-.3px}
+small,.small,figcaption{font-size:14px;color:var(--dim);line-height:1.52}
+.meta{margin-top:18px;gap:8px;color:var(--dim);font-size:14px}
+svg{display:block;overflow:visible}
+.plot{width:100%;height:auto}svg text{font:500 13px var(--mono);fill:var(--dim)}
+#introchart{padding:10px 0 0}
+#introchart figcaption{padding:4px 5% 0;display:flex;justify-content:space-between;gap:5px;font:12px var(--mono)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,38px)}
+.first{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+h2{font-size:clamp(36px,4.3vw,51px);line-height:1.08;margin:12px 0 20px}
+h3{font:normal 29px/1.18 var(--serif);letter-spacing:-.6px}
+.first h3{margin:10px 0 12px;font-size:clamp(25px,2.7vw,32px)}
+.first p{font-size:16px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choices button{font-size:16px;min-width:80px;flex:1;white-space:nowrap}
+button[aria-pressed=true],.primary,.action{background:var(--strong);color:var(--btn);border-color:var(--strong)}
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled),.action:hover{color:var(--btn);filter:brightness(1.1)}
+.offer{background:var(--bg);border-radius:14px;padding:20px 23px}
+.offer .spread{font-size:13px;color:var(--dim);font-weight:600}
+.ladder{margin:10px 0}.level{display:grid;grid-template-columns:54px 1fr 24px;align-items:center;gap:10px;padding:8px 0;font:600 16px var(--mono)}
+.blocks{display:flex;gap:4px}.blocks b{flex:1;height:26px;border-radius:4px;background:var(--line);transition:background .22s}
+.blocks b.free{background:var(--up)}.blocks b.taken{background:var(--rose);box-shadow:inset 0 0 0 1px var(--down)}
+.explain{padding:16px 19px;background:var(--mint);border-radius:12px;font-size:16px;line-height:1.56}
+.explain:empty{display:none}.first .explain{grid-column:1/-1;margin-top:8px}
+.part{margin:78px auto 0;max-width:900px;border-top:1px solid var(--line);padding-top:50px}
+.copy{max-width:690px;margin:auto}.copy p+p,.copy p+details{margin-top:16px}
+.part .card, .pair, .highlight{margin:28px 0}
+.tabs{gap:6px}.tabs button{font-size:14px;padding:10px 14px}
+.pill{font:600 12px var(--mono);color:var(--up);background:var(--mint);border-radius:6px;padding:6px 10px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#lab .two{margin:24px 0}label{display:block;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--up);margin:12px 0 0;cursor:pointer}
+output{font:600 20px var(--mono);color:var(--up)}
+.changer{margin:20px 0}.changer .tabs{margin-top:7px}
+.actions{gap:8px}.actions button{padding:11px 14px}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:16px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{font-size:13px;color:var(--dim)}.metrics b{display:block;font:600 clamp(17px,2vw,24px) var(--mono);letter-spacing:-1px;margin-top:5px}
+#tape{margin-top:12px;font:14px/1.6 var(--mono);color:var(--dim)}
+.pair{gap:16px}.pair figure{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+.pair strong{font-size:16px}.pair figcaption{margin-top:10px}
+.highlight{padding:18px 22px;border-left:3px solid var(--up);background:var(--mint)}
+#candle{max-width:660px;margin:8px auto 14px}
+#clock{flex:1;min-width:95px;margin:0}
+#ticks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:14px var(--mono);margin:16px auto;color:var(--dim)}
+#ticks span{padding:5px;background:var(--bg);border-radius:4px}#ticks .picked{color:var(--up);background:var(--mint);font-weight:700}
+#caseNote{margin-top:16px}#caseTitle{margin:15px 0 8px;font-weight:600}
+#practice .spread{gap:8px}dialog{width:min(96vw,1250px);border:none;padding:16px;border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#000b}dialog div{overflow:auto;margin-top:12px}dialog img{width:100%;min-width:960px;display:block}
+.check{border-bottom:1px solid var(--line);padding:20px 0}.check .row{margin:12px 0;gap:8px}.check p{font-weight:550}.check .explain{margin:10px 0}
+footer{margin:60px auto 0;max-width:900px;padding:28px 0 60px;border-top:1px solid var(--line)}footer details{margin:14px 0}footer p{margin:10px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero h1{font-size:clamp(49px,10vw,70px)}
+#introchart{width:min(100%,490px);margin:6px auto 12px}.first,.two,.pair{grid-template-columns:1fr;gap:20px}.first .offer{grid-row:2}.first .explain{grid-row:3}.part{margin-top:52px;padding-top:36px}
+.nav>.row{gap:14px}.menu nav{right:-77px}.offer{padding:16px}.card{border-radius:15px}
+}
+@media(max-width:540px){
+body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.menu summary span{display:none}select{padding:7px 4px;font-size:12px}.kicker,.tag{font-size:11px;letter-spacing:1.2px}.hero{display:block;padding:32px 0 10px}.hero h1{margin:12px 0 18px}.meta{margin-top:10px}.first{display:flex;flex-direction:column;align-items:stretch}.first>div:first-child{display:contents}.first h3,.first .choices{margin:0}.first .choices{order:2}.first .explain{order:3;margin:0}.first{gap:12px}.level{grid-template-columns:45px 1fr 18px;font-size:14px}.blocks{gap:3px}.blocks b{height:22px}#introchart figcaption{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:15px}.actions button,.tabs button,.check button{font-size:13px;padding:10px 12px}.explain{font-size:15px;padding:14px}.choices button{min-width:60px;padding:12px 8px}.part .card{padding:16px}#candleWrap{margin:0 -8px}.pair figure{padding:14px}.small,small,figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:540px){
+ #candleWrap{margin:0}#candle{margin:15px auto}
+ #candle text{font-size:18px!important}#candle text:last-child{font-size:16px!important}
+ #introchart svg text{font-size:15px!important}
+ #candleWrap svg text[data-compact]{font-size:13px!important}
+ .level{padding:6px 0}.pair#spot{gap:10px}
+}
+.indexLink{font-size:14px;font-weight:600;text-decoration:none}
+.goals{padding:22px 0 26px;border-block:1px solid var(--line);margin:0 0 36px}
+.goals h2{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up);margin:0 0 15px}
+.goals ol{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:24px;padding:0;list-style:none;counter-reset:point}
+.goals li{display:flex;gap:12px;line-height:1.45;font-size:16px;counter-increment:point}
+.goals li:before{content:counter(point);align-self:flex-start;flex-shrink:0;background:var(--mint);color:var(--up);font:600 13px/26px var(--mono);width:26px;text-align:center;border-radius:50%}
+.recap{max-width:820px;margin:58px auto 0}.recap h2{font-size:37px}.recap ul{padding-left:20px}.recap li{padding:0 0 12px 4px}.recap li::marker{color:var(--up)}
+.recap .spread{border-top:1px solid var(--line);padding-top:22px;font-size:15px}.upnext{font-size:14px;margin-top:18px;color:var(--dim)}
+#course{padding:56px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}#course h1{font-size:clamp(47px,6vw,70px);margin:12px 0}#course em{color:var(--up)}#course p{max-width:60ch}
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 50px}
+.ready a{padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.ready a:hover{border-color:var(--up)}
+.ready svg{margin:15px auto;width:100%;max-width:420px}.ready h3{margin:8px 0;font-size:30px}.ready b{margin-top:auto;padding-top:18px;color:var(--up);font-size:15px}
+.ready p{font-size:16px;color:var(--dim)}#soon{max-width:900px;margin:auto}.future{display:flex;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.future h3{font-size:24px;margin-bottom:6px}
+.labplot{margin:17px auto;width:100%;display:block;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin:18px 0}
+.rule{margin:18px 0}.instruction{margin:12px 0;font-size:16px}
+.under{margin-top:15px}.spaced{margin:18px 0}
+#turns button,#visits button{flex:1}
+#introchart svg{overflow:visible}
+#result:empty{display:none}
+#guess2{padding:22px 28px}
+#guess2 summary{font-size:16px}
+#guess2 p{margin-top:10px;font-size:16px}
+@media(max-width:760px){
+.goals ol,.ready{grid-template-columns:1fr;gap:14px}.goals li{font-size:15px}.goals{margin-bottom:24px;padding:18px 0}
+#course{padding-top:28px}.indexLink{font-size:13px}.future{gap:15px}.ready a{padding:20px}
+.controls{grid-template-columns:1fr;gap:8px}.recap .action{white-space:normal}.nav>.row{gap:10px}.menu nav{right:-64px}
+#turns button,#visits button{flex:auto}.recap li{font-size:16px}.labplot{margin:10px auto}#guess2{padding:16px}
+}
+@media(max-width:380px){.indexLink{display:none}.brand{font-size:15px}}
+
+.labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
+@media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+</style><style>[hidden]{display:none!important}.card p+p,.card p+details,.card details p,.card .tabs+p,.card p+.tabs,.card .tabs+details,.card h3+p,.card h3+.tabs,.card .row+p,.card p+.row,.card label+label,.card details+details{margin-top:14px}.card .explain:empty{display:none}.card input[type=number],.card textarea,.card input[type=text]{background:var(--bg);color:var(--ink);font:inherit;max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px}.card,.copy,.row>*,.two>*{min-width:0}.card{overflow-wrap:anywhere}.menu nav{max-height:78vh;overflow:auto}.hero h1{font-size:clamp(48px,5.5vw,70px)}h1 em{white-space:normal}.copy>details p{margin-top:10px}.check button{text-align:left}.part .copy+.copy{margin-top:18px}.part .card+.card{margin-top:21px}.tabs button{white-space:normal}.recap .action{max-width:100%}@media(max-width:540px){.hero h1{font-size:clamp(39px,11.8vw,58px)}.part h2{font-size:34px}.row,.tabs{gap:8px}.card{padding:16px}.card input[type=number]{min-width:0}}</style><style>.labplot{max-width:570px}.labplot text{font-size:19px!important}#c05cases{margin-bottom:16px}@media(max-width:630px){.labplot text{font-size:25px!important}}</style><style>
+  .part .card{line-height:1.57}.part .card>p+button,.part .card>div+button,.part .card>svg+button{margin-top:12px}
+  .part .card>.tabs+.tabs{margin:12px 0}.part .card>.tabs{row-gap:8px}
+  .part .card>.labplot:not(#c03candles):not(#c03plot):not(#c03lineplot):not(#c05replay):not(#c05compareplot){max-width:490px}
+  .part svg{overflow:visible}.part details p{margin-top:10px}
+  .part .card [aria-live=polite]:not(:empty):not(.explain):not(div){padding:12px 15px;background:var(--mint);border-radius:10px;margin:15px 0;font-size:16px}
+  .part .card>.small{max-width:76ch}.part .card>.tabs>button{min-height:40px}
+  .part .card .row>label{white-space:normal} .part .card label{margin:10px 0 5px}
+  #vChart,#pChart,#vEquity{max-width:420px}#vChart text,#pChart text,#vEquity text{font-size:13px!important}
+  @media(max-width:450px){.part .card .row button{padding-inline:10px}}
+  </style>
+<header><div class="nav">
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
+<div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#s1">01 · Break</a><a href="#s2">02 · Replay</a><a href="#s3">03 · Choices</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
+<main id="top">
+<section class="hero">
+<div><div class="kicker">Chapter 05 <i></i> Breakouts and retests</div><h1>Beyond the<br><em>zone.<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1><p class="lead">ABC reaches ₹114 after weeks below ₹112. What would you need to see before calling that a breakout?</p><div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 12 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<figure id="introchart"><svg class="plot" viewBox="0 0 480 274" id="heroPlot" role="img" aria-label="Illustrative daily candle sequence for ABC Industries"></svg><figcaption><span>ABC · SIMULATED</span><span>DAILY · EXAMPLE</span></figcaption></figure></section><section class="goals"><h2>What you’ll learn</h2><ol><li>Distinguish a probe from a sustained move</li><li>Follow a retest and possible role reversal</li><li>Recognise a failed move and a no-trade choice</li></ol></section><section class="part" id="s1"><div class="copy"><div class="kicker">01 <i></i> Break</div><h2>Outside the zone</h2></div><div class="copy"><p>ABC Industries, our fictional stock, has repeatedly turned down near ₹110–₹112 on a daily chart. One day its high reaches ₹114, but it closes at ₹110. The wick crossed the zone and the close returned inside it. This is a probe and rejection of higher prices during that day. It does not prove price will fall the next day.</p><p>Change just the close to ₹114 while keeping the same high. ABC now closes beyond the upper edge. That is stronger evidence of a breakout than an intraday probe, but one close can still be reversed. Some traders look for additional closes or a retest before calling the move accepted. There is no universal number of closes that makes a breakout certain.</p></div><div class="card"><p>Same open, high and low. Change the close and compare the candle with the ₹110–₹112 zone.</p><div class="tabs" id="c05compare"><button>Close ₹110</button><button>Close ₹114</button></div><svg class="labplot" id="c05compareplot" viewBox="0 0 600 280" role="img" aria-label="Breakout close comparison"></svg><p id="c05comparetext" aria-live="polite"></p></div><div class="copy"><p>We use <strong>acceptance</strong> as a practical description of price spending time and closing beyond an area. It is not a measurable guarantee that every participant agrees on value. A close above the zone followed by another above it offers more evidence than a brief wick. A return inside weakens that interpretation.</p></div></section><section class="part" id="s2"><div class="copy"><div class="kicker">02 <i></i> Replay</div><h2>Follow the next candles</h2></div><div class="copy"><p>After a close beyond resistance, ABC may return to the same area. This is a <strong>retest</strong>. If the old resistance area now helps contain the pullback and price rises again, traders call that a role reversal from resistance to support. It is an observation made as the sequence unfolds, not a promise that the area must hold. A breakout may continue without a retest, or return through the zone and fail.</p></div><div class="card"><p>Replay each simulated daily path one candle at a time. Look at the close before deciding what is known.</p><div class="tabs" id="c05cases"><button>Path A</button><button>Path B</button><button>Path C</button></div><button id="c05step" class="primary">Next candle</button> <button id="c05reset">Restart replay</button><svg class="labplot" id="c05replay" viewBox="0 0 600 280" role="img" aria-label="ABC breakout replay"></svg><p id="c05story" aria-live="polite"></p></div><div class="copy"><details><summary>Compare the paths after replay</summary><p>In the hold path, ABC closes above ₹112, returns to the zone and then closes higher. That is a plausible retest and role reversal. In the failure path, the later close back below ₹110 shows the upward break did not hold in this window. Calling it a failure requires those later candles. At the first breakout candle, both futures were possible. In the third path, price rose without returning to the band.</p></details></div></section><section class="part" id="s3"><div class="copy"><div class="kicker">03 <i></i> Choices</div><h2>When observing is a decision</h2></div><div class="copy"><p>Suppose ABC breaks above ₹112 and immediately leaps to ₹125, far above the nearest visible support. A learner who missed the move need not chase it. The distance to an invalidation area may make the simulated loss too large for the pre-set risk limit. Another no-trade situation occurs when the candle is still forming. Its apparent breakout can disappear before the daily close.</p><p>Before any simulated entry, identify the idea you are testing, the price area that would invalidate it, and the maximum loss allowed. Estimate position size from that loss and the distance to the planned exit, then allow for fees and slippage. Stops do not guarantee their execution price, particularly across a gap. This is an exercise in planning, not an investment recommendation.</p><p>A downside break is the mirror image. A close below a support zone can be followed by a retest from below, where old support may act as resistance. A quick return above the zone can instead undermine the bearish interpretation. These are possible paths, not rules price must obey.</p></div><div class="card"><p>New test. ABC closes above ₹112, then the next day closes at ₹108. Which statement uses only what is known?</p><div class="tabs" id="c05test"><button>Breakout failed in this window</button><button>It must fall forever</button><button>The retest held</button></div><p id="c05feedback" aria-live="polite">Choose an answer to see the reasoning.</p></div><details class="card"><summary>Try an independent replay</summary><p>Find a historical zone on a daily chart and hide later candles. Mark the zone and record what a close outside it would mean. Reveal one candle at a time. Record whether the price returns, holds, or moves back through the zone. Note the decision point and what was unknowable there. Repeat with a downside break.</p></details></section><section class="part" id="check"><div class="copy"><div class="kicker">Check your understanding</div><h2>Try a fresh case.</h2><p>Commit to an answer, then use the feedback to check your reasoning.</p><div id="questions"></div>
+<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
+<div class="highlight"><strong>Explain it in your own words.</strong> How can a breakout and a failed breakout both describe the same sequence?</div><details><summary>Compare your explanation</summary><p>Price can first close beyond a zone, giving evidence of a breakout, then later return through it. The failure is visible only after the later move.</p></details><p class="under">What additional information might trading volume offer alongside these price moves?</p></div></section><section id="recap" class="card recap"><div class="tag">Chapter 05 · Recap</div><h2>What you learned</h2><ul><li>A wick beyond a zone shows a probe, while a close gives information about the end of that period.</li><li>A retest may hold, fail or never occur.</li><li>A failed breakout is known only after later evidence.</li></ul><div class="spread"><a href="04-candlestick-patterns.html">← Chapter 04</a><a href="index.html">All chapters</a><a class="action" href="06-volume.html">Next · Chapter 06 →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 05 · Breakouts and retests</strong><a href="#top">Back to top ↑</a></div><details><summary>Sources and further reading</summary><p>Read <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/support-and-resistance">Fidelity on support, resistance and potential role reversal</a> and its <a href="https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/learning-center/Transcript_Chart-patterns_v2.pdf">discussion of chart-pattern confirmation</a>.</p></details><details><summary>What the simulation leaves out</summary><p>Each exercise uses a separate fictional price series. ABC and all prices are fictional. Acceptance is an informal description here. Examples omit liquidity, fees and gaps and do not establish a profitable method.</p></details></footer></main><script>
+const $=id=>document.getElementById(id);
+function theme(){
+ let t=location.hash.match(/^#theme-(light|dark|auto)$/)?.[1];
+ try{t=t||localStorage.getItem('pal-theme')}catch{}
+ $('theme').value=t||'auto';applyTheme()
+}
+function applyTheme(){const t=$('theme').value;document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}
+theme();$('theme').onchange=()=>{applyTheme();try{localStorage.setItem('pal-theme',$('theme').value)}catch{}};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#theme-'))theme()});
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+function progress(){$('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body);
+const up='var(--up)',down='var(--down)',ink='var(--ink)',grid='var(--line)',gold='var(--accent)';
+const line=(x,y,X,Y,c=grid,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const label=(x,y,s,c='var(--dim)',a='middle',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function stick(x,y,o,h,l,c,w){
+ const color=c>o?up:c<o?down:ink;
+ return line(x,y(h),x,y(l),color,Math.max(1.6,w/12))+`<rect x="${x-w/2}" y="${Math.min(y(o),y(c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.4" fill="${color}"/>`
+}
+function bindTabs(id,change){[...$(id).querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{mark($(id),i);change(i)})}
+function mark(box,i){[...box.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+
+(function graphic(i,ps){
+ const y=n=>218-(n-3)*10, x=j=>20+j*21;
+ let s='';
+ for(let p of [4,8,12,16,20])s+=line(8,y(p),424,y(p),grid,1,'3 5')+label(454,y(p)+4,'₹'+(900+p));
+ for(let j=0;j<20;j+=5)s+=line(x(j),18,x(j),232,grid,1,'3 5')+label(x(j),253,'D'+(j+1));
+ if(i===5||i===7||i===8)s+=line(7,y(i===8?8:12),422,y(i===8?8:12),ink,1.4,'5 4');
+ if(i===3)s+=line(20,y(3),418,y(16.5),ink,1.6,'6 4');
+ ps.forEach((c,j)=>{const o=ps[j-1]??ps[0]+1;let l=Math.min(c,o)-.7;
+ if(i===4&&j===12)l-=3;
+ s+=stick(x(j),y,o,Math.max(c,o)+.9,l,c,12);
+ if(i===6)s+=line(x(j),230,x(j),230-[9,14,7,4,15,27,8,7,11,29,7,8,6,9,13,4,12,19,24,9][j],c>o?up:down,10);
+ });
+ if(i===9)s+=line(x(10)-10,12,x(10)-10,230,gold,2.6,'5 4')+label(109,16,'Practice')+label(323,16,'Unseen');
+ const j=[0,0,0,13,12,16,9,12,11,15,19][i];
+ if(i!==9)s+='<ellipse cx="'+x(j)+'" cy="'+y((ps[j]+ps[j-1])/2)+'" rx="16" ry="32" stroke="'+gold+'" stroke-width="3" fill="none"/>';
+ $('heroPlot').innerHTML=s;
+})(5,[3,5,8,12,8,7,6,10,12,9,7,9,11,12,10,12,16,15,17,19]);
+(function(){
+ var y=function(v){return 239-(v-102)*11};
+ function base(){return '<rect x="55" y="'+y(112)+'" width="510" height="'+(y(110)-y(112))+'" fill="'+gold+'" opacity="0.18"/>'+line(55,y(112),565,y(112),gold,1,'5 4')+line(55,y(110),565,y(110),gold,1,'5 4')+line(55,30,55,230)+line(55,230,565,230)+label(30,y(112)-2,'₹112')+label(30,y(110)+9,'₹110')+label(310,265,'Daily candles')}
+ function candle(x,a){return stick(x,y,a[0],a[1],a[2],a[3],32)}
+ function compare(i){$('c05compareplot').innerHTML=base()+candle(220,[107,111,105,109])+candle(310,[109,112,106,108])+candle(400,i?[108,114,107,114]:[108,114,107,110]);$('c05comparetext').textContent=i?'The candle closes above the zone. Later candles can still reverse it.':'The high crosses the zone, but the close returns to its lower edge.'}bindTabs('c05compare',compare);compare(0);
+ var cases=[[[109,115,108,114],[114,115,110,112],[112,117,111,116]],[[109,115,108,114],[114,115,107,108],[108,110,105,106]],[[109,115,108,114],[114,118,113,117],[117,121,116,120]]];var stories=[['Close above the zone. The outcome is still unknown.','The pullback reaches the zone. A hold is not yet certain.','A higher close follows the test. The zone acted as support in this example.'],['Close above the zone. The outcome is still unknown.','The close falls below the zone. The upward move failed in this window.','A further lower close extends this simulated failure.'],['Close above the zone. The outcome is still unknown.','The next close is higher and remains above the zone.','Price continues higher without a retest in this window.']];var choice=0,step=1;
+ function render(){var s=base()+candle(115,[106,110,105,109])+candle(190,[109,112,107,108]);for(var j=0;j<step;j++)s+=candle(270+j*85,cases[choice][j]);$('c05replay').innerHTML=s;$('c05story').textContent=stories[choice][step-1];$('c05step').disabled=step===3}bindTabs('c05cases',function(i){choice=i;step=1;render()});$('c05step').addEventListener('click',function(){step=Math.min(3,step+1);render()});$('c05reset').addEventListener('click',function(){step=1;render()});render();bindTabs('c05test',function(i){$('c05feedback').textContent=['Yes. The later close back below the zone undermines that breakout in this window.','A failed break does not guarantee a continuing decline.','A close below the zone does not show a successful hold above it.'][i]});
+ })();
+const checks=[["1. What does an upper wick above resistance followed by a close inside show?",["A probe above the zone that was rejected by the close","Guaranteed future decline","Several days of acceptance"],0,"The period crossed the zone but closed back inside. Later price remains unknown."],["2. What is a retest?",["A guarantee of a profitable entry","A return to a previously crossed area","A second stock split"],1,"Price may revisit the area, and the test can hold or fail."],["3. Why might a learner pass on a sharp breakout?",["All breakouts fail","Waiting guarantees a better price","The distance to a planned exit may exceed their risk limit"],2,"A pre-set risk limit can make observing the sensible choice."]];
+function quiz(){
+ const scores=[false,false,false];$('questions').replaceChildren();$('score').textContent='0 of 3 correct';
+ checks.forEach(([prompt,answers,key,why],i)=>{
+ const box=document.createElement('div');box.className='check';box.innerHTML='<p>'+prompt+'</p><div class="row"></div><div role="status" class="explain"></div>';
+ const options=box.querySelector('.row');const order=answers.map((_,j)=>j);for(let t=order.length-1;t>0;t--){const r=Math.floor(Math.random()*(t+1));[order[t],order[r]]=[order[r],order[t]]}order.forEach((j,pos)=>{const answer=answers[j];const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{mark(options,pos);scores[i]=j===key;box.lastElementChild.textContent=(scores[i]?'Correct. ':'Look again. ')+why;$('score').textContent=scores.filter(Boolean).length+' of 3 correct'};options.append(b)});
+ $('questions').append(box)})
+}
+$('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()};quiz();
+</script>
+</html>

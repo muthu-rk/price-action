@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can candle patterns tell you? · Price Action Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f2;--surface:#fffefa;--ink:#152f2c;--dim:#536862;--line:#d6ded5;--up:#08795d;--down:#bf4938;--mint:#e2f2e9;--rose:#fbe9e2;--accent:#efb33e;--strong:#105843;--btn:#fff;--shadow:0 8px 30px #253e3010;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d1b;--surface:#162926;--ink:#edf5ec;--dim:#afc5bc;--line:#354d46;--up:#64dcb4;--down:#ff9380;--mint:#1c4034;--rose:#4d302a;--strong:#8ee4bd;--btn:#103228;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main,.nav{width:min(1060px,90%);margin:auto}
+a{color:var(--up);text-underline-offset:4px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav,.row,.spread,.brand,.tabs{display:flex;align-items:center;gap:12px}
+.nav,.spread{justify-content:space-between}
+.nav{min-height:70px}.brand{font-weight:700;font-size:20px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);gap:9px}
+.brand svg{width:35px}.row,.spread,.tabs{flex-wrap:wrap}
+#bar{height:3px;background:var(--up);position:absolute;bottom:-2px;width:0}
+button,select,.action{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 17px;cursor:pointer;text-decoration:none}
+button:hover:not(:disabled),select:hover,.action:hover{border-color:var(--up);color:var(--up)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+summary{cursor:pointer;font-weight:600} .menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:9px;font-size:14px;list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:246px;padding:10px;box-shadow:var(--shadow)}
+nav a{display:block;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--mint)}
+select{font-size:13px;padding:8px 10px}.nav>.row{gap:24px}
+section,article,footer{scroll-margin-top:100px}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:2%;align-items:center;padding:64px 0 46px}
+.kicker,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up)}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kicker i{display:block;width:28px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(44px,6.7vw,79px)/1.01 var(--serif);letter-spacing:-.052em}
+h1{margin:21px 0 24px}h1 em{color:var(--up);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;bottom:-6px;left:2%;width:92%}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.54;letter-spacing:-.3px}
+small,.small,figcaption{font-size:14px;color:var(--dim);line-height:1.52}
+.meta{margin-top:18px;gap:8px;color:var(--dim);font-size:14px}
+svg{display:block;overflow:visible}
+.plot{width:100%;height:auto}svg text{font:500 13px var(--mono);fill:var(--dim)}
+#introchart{padding:10px 0 0}
+#introchart figcaption{padding:4px 5% 0;display:flex;justify-content:space-between;gap:5px;font:12px var(--mono)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,38px)}
+.first{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+h2{font-size:clamp(36px,4.3vw,51px);line-height:1.08;margin:12px 0 20px}
+h3{font:normal 29px/1.18 var(--serif);letter-spacing:-.6px}
+.first h3{margin:10px 0 12px;font-size:clamp(25px,2.7vw,32px)}
+.first p{font-size:16px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choices button{font-size:16px;min-width:80px;flex:1;white-space:nowrap}
+button[aria-pressed=true],.primary,.action{background:var(--strong);color:var(--btn);border-color:var(--strong)}
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled),.action:hover{color:var(--btn);filter:brightness(1.1)}
+.offer{background:var(--bg);border-radius:14px;padding:20px 23px}
+.offer .spread{font-size:13px;color:var(--dim);font-weight:600}
+.ladder{margin:10px 0}.level{display:grid;grid-template-columns:54px 1fr 24px;align-items:center;gap:10px;padding:8px 0;font:600 16px var(--mono)}
+.blocks{display:flex;gap:4px}.blocks b{flex:1;height:26px;border-radius:4px;background:var(--line);transition:background .22s}
+.blocks b.free{background:var(--up)}.blocks b.taken{background:var(--rose);box-shadow:inset 0 0 0 1px var(--down)}
+.explain{padding:16px 19px;background:var(--mint);border-radius:12px;font-size:16px;line-height:1.56}
+.explain:empty{display:none}.first .explain{grid-column:1/-1;margin-top:8px}
+.part{margin:78px auto 0;max-width:900px;border-top:1px solid var(--line);padding-top:50px}
+.copy{max-width:690px;margin:auto}.copy p+p,.copy p+details{margin-top:16px}
+.part .card, .pair, .highlight{margin:28px 0}
+.tabs{gap:6px}.tabs button{font-size:14px;padding:10px 14px}
+.pill{font:600 12px var(--mono);color:var(--up);background:var(--mint);border-radius:6px;padding:6px 10px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#lab .two{margin:24px 0}label{display:block;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--up);margin:12px 0 0;cursor:pointer}
+output{font:600 20px var(--mono);color:var(--up)}
+.changer{margin:20px 0}.changer .tabs{margin-top:7px}
+.actions{gap:8px}.actions button{padding:11px 14px}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:16px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{font-size:13px;color:var(--dim)}.metrics b{display:block;font:600 clamp(17px,2vw,24px) var(--mono);letter-spacing:-1px;margin-top:5px}
+#tape{margin-top:12px;font:14px/1.6 var(--mono);color:var(--dim)}
+.pair{gap:16px}.pair figure{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+.pair strong{font-size:16px}.pair figcaption{margin-top:10px}
+.highlight{padding:18px 22px;border-left:3px solid var(--up);background:var(--mint)}
+#candle{max-width:660px;margin:8px auto 14px}
+#clock{flex:1;min-width:95px;margin:0}
+#ticks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:14px var(--mono);margin:16px auto;color:var(--dim)}
+#ticks span{padding:5px;background:var(--bg);border-radius:4px}#ticks .picked{color:var(--up);background:var(--mint);font-weight:700}
+#caseNote{margin-top:16px}#caseTitle{margin:15px 0 8px;font-weight:600}
+#practice .spread{gap:8px}dialog{width:min(96vw,1250px);border:none;padding:16px;border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#000b}dialog div{overflow:auto;margin-top:12px}dialog img{width:100%;min-width:960px;display:block}
+.check{border-bottom:1px solid var(--line);padding:20px 0}.check .row{margin:12px 0;gap:8px}.check p{font-weight:550}.check .explain{margin:10px 0}
+footer{margin:60px auto 0;max-width:900px;padding:28px 0 60px;border-top:1px solid var(--line)}footer details{margin:14px 0}footer p{margin:10px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero h1{font-size:clamp(49px,10vw,70px)}
+#introchart{width:min(100%,490px);margin:6px auto 12px}.first,.two,.pair{grid-template-columns:1fr;gap:20px}.first .offer{grid-row:2}.first .explain{grid-row:3}.part{margin-top:52px;padding-top:36px}
+.nav>.row{gap:14px}.menu nav{right:-77px}.offer{padding:16px}.card{border-radius:15px}
+}
+@media(max-width:540px){
+body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.menu summary span{display:none}select{padding:7px 4px;font-size:12px}.kicker,.tag{font-size:11px;letter-spacing:1.2px}.hero{display:block;padding:32px 0 10px}.hero h1{margin:12px 0 18px}.meta{margin-top:10px}.first{display:flex;flex-direction:column;align-items:stretch}.first>div:first-child{display:contents}.first h3,.first .choices{margin:0}.first .choices{order:2}.first .explain{order:3;margin:0}.first{gap:12px}.level{grid-template-columns:45px 1fr 18px;font-size:14px}.blocks{gap:3px}.blocks b{height:22px}#introchart figcaption{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:15px}.actions button,.tabs button,.check button{font-size:13px;padding:10px 12px}.explain{font-size:15px;padding:14px}.choices button{min-width:60px;padding:12px 8px}.part .card{padding:16px}#candleWrap{margin:0 -8px}.pair figure{padding:14px}.small,small,figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:540px){
+ #candleWrap{margin:0}#candle{margin:15px auto}
+ #candle text{font-size:18px!important}#candle text:last-child{font-size:16px!important}
+ #introchart svg text{font-size:15px!important}
+ #candleWrap svg text[data-compact]{font-size:13px!important}
+ .level{padding:6px 0}.pair#spot{gap:10px}
+}
+.indexLink{font-size:14px;font-weight:600;text-decoration:none}
+.goals{padding:22px 0 26px;border-block:1px solid var(--line);margin:0 0 36px}
+.goals h2{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up);margin:0 0 15px}
+.goals ol{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:24px;padding:0;list-style:none;counter-reset:point}
+.goals li{display:flex;gap:12px;line-height:1.45;font-size:16px;counter-increment:point}
+.goals li:before{content:counter(point);align-self:flex-start;flex-shrink:0;background:var(--mint);color:var(--up);font:600 13px/26px var(--mono);width:26px;text-align:center;border-radius:50%}
+.recap{max-width:820px;margin:58px auto 0}.recap h2{font-size:37px}.recap ul{padding-left:20px}.recap li{padding:0 0 12px 4px}.recap li::marker{color:var(--up)}
+.recap .spread{border-top:1px solid var(--line);padding-top:22px;font-size:15px}.upnext{font-size:14px;margin-top:18px;color:var(--dim)}
+#course{padding:56px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}#course h1{font-size:clamp(47px,6vw,70px);margin:12px 0}#course em{color:var(--up)}#course p{max-width:60ch}
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 50px}
+.ready a{padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.ready a:hover{border-color:var(--up)}
+.ready svg{margin:15px auto;width:100%;max-width:420px}.ready h3{margin:8px 0;font-size:30px}.ready b{margin-top:auto;padding-top:18px;color:var(--up);font-size:15px}
+.ready p{font-size:16px;color:var(--dim)}#soon{max-width:900px;margin:auto}.future{display:flex;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.future h3{font-size:24px;margin-bottom:6px}
+.labplot{margin:17px auto;width:100%;display:block;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin:18px 0}
+.rule{margin:18px 0}.instruction{margin:12px 0;font-size:16px}
+.under{margin-top:15px}.spaced{margin:18px 0}
+#turns button,#visits button{flex:1}
+#introchart svg{overflow:visible}
+#result:empty{display:none}
+#guess2{padding:22px 28px}
+#guess2 summary{font-size:16px}
+#guess2 p{margin-top:10px;font-size:16px}
+@media(max-width:760px){
+.goals ol,.ready{grid-template-columns:1fr;gap:14px}.goals li{font-size:15px}.goals{margin-bottom:24px;padding:18px 0}
+#course{padding-top:28px}.indexLink{font-size:13px}.future{gap:15px}.ready a{padding:20px}
+.controls{grid-template-columns:1fr;gap:8px}.recap .action{white-space:normal}.nav>.row{gap:10px}.menu nav{right:-64px}
+#turns button,#visits button{flex:auto}.recap li{font-size:16px}.labplot{margin:10px auto}#guess2{padding:16px}
+}
+@media(max-width:380px){.indexLink{display:none}.brand{font-size:15px}}
+
+.labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
+@media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+</style><style>[hidden]{display:none!important}.card p+p,.card p+details,.card details p,.card .tabs+p,.card p+.tabs,.card .tabs+details,.card h3+p,.card h3+.tabs,.card .row+p,.card p+.row,.card label+label,.card details+details{margin-top:14px}.card .explain:empty{display:none}.card input[type=number],.card textarea,.card input[type=text]{background:var(--bg);color:var(--ink);font:inherit;max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px}.card,.copy,.row>*,.two>*{min-width:0}.card{overflow-wrap:anywhere}.menu nav{max-height:78vh;overflow:auto}.hero h1{font-size:clamp(48px,5.5vw,70px)}h1 em{white-space:normal}.copy>details p{margin-top:10px}.check button{text-align:left}.part .copy+.copy{margin-top:18px}.part .card+.card{margin-top:21px}.tabs button{white-space:normal}.recap .action{max-width:100%}@media(max-width:540px){.hero h1{font-size:clamp(39px,11.8vw,58px)}.part h2{font-size:34px}.row,.tabs{gap:8px}.card{padding:16px}.card input[type=number]{min-width:0}}</style><style>.labplot{max-width:490px}#c04select{margin-top:8px;padding:10px;font-size:16px}#patternValues{font-family:var(--mono);line-height:1.7}#shapeChoices [aria-disabled=true]{cursor:default}</style><style>
+  .part .card{line-height:1.57}.part .card>p+button,.part .card>div+button,.part .card>svg+button{margin-top:12px}
+  .part .card>.tabs+.tabs{margin:12px 0}.part .card>.tabs{row-gap:8px}
+  .part .card>.labplot:not(#c03candles):not(#c03plot):not(#c03lineplot):not(#c05replay):not(#c05compareplot){max-width:490px}
+  .part svg{overflow:visible}.part details p{margin-top:10px}
+  .part .card [aria-live=polite]:not(:empty):not(.explain):not(div){padding:12px 15px;background:var(--mint);border-radius:10px;margin:15px 0;font-size:16px}
+  .part .card>.small{max-width:76ch}.part .card>.tabs>button{min-height:40px}
+  .part .card .row>label{white-space:normal} .part .card label{margin:10px 0 5px}
+  #vChart,#pChart,#vEquity{max-width:420px}#vChart text,#pChart text,#vEquity text{font-size:13px!important}
+  @media(max-width:450px){.part .card .row button{padding-inline:10px}}
+  </style>
+<header><div class="nav">
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
+<div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#s1">01 · Shapes</a><a href="#s2">02 · Context</a><a href="#s3">03 · Recognition drill</a><a href="#s4">04 · Practice</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
+<main id="top">
+<section class="hero">
+<div><div class="kicker">Chapter 04 <i></i> Candlestick patterns</div><h1>Read the<br><em>candles.<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1><p class="lead">Two candles look identical. One comes after a fall, the other after a rise. Why do traders give them different names?</p><div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 12 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<figure id="introchart"><svg class="plot" viewBox="0 0 480 274" id="heroPlot" role="img" aria-label="Illustrative daily candle sequence for ABC Industries"></svg><figcaption><span>ABC · SIMULATED</span><span>DAILY · EXAMPLE</span></figcaption></figure></section><section class="goals"><h2>What you’ll learn</h2><ol><li>Recognise ten common patterns</li><li>Read the surrounding context</li><li>Separate a clue from a decision</li></ol></section><section class="part" id="s1"><div class="copy"><div class="kicker">01 <i></i> Shapes</div><h2>Which prices form the shape?</h2></div><div class="copy"><p>Each daily candle for fictional ABC Industries records one day. Its body runs from open to close. The wicks reach the high and low. Green means the close was above the open and red means it was below. A long lower wick shows that price traded well below the body and finished above that low. It does not reveal who traded or what will happen tomorrow.</p><p>A bullish pattern suggests a possible rise. A bearish one suggests a possible fall. These names describe interpretations, and the next candle can contradict either. Select each shape below. Compare the candle bodies, then read the context. The examples are simulated, in rupees, and enlarged to make their shapes easier to see. Definitions vary between charting tools, especially around gaps and wick ratios.</p></div><div class="card"><label for="c04select">Choose a pattern</label><select id="c04select"><option>Bullish engulfing</option><option>Bearish engulfing</option><option>Hammer</option><option>Hanging man</option><option>Bullish harami</option><option>Bearish harami</option><option>Morning star</option><option>Evening star</option><option>Doji</option><option>Pin bar</option></select><svg class="labplot" id="c04plot" viewBox="0 0 600 300" role="img" aria-label="Simulated pattern candles"></svg><p id="patternValues" class="small"></p><p id="c04description" aria-live="polite"></p></div><div class="copy"><p>In these engulfing examples the two bodies have opposite colours and the second covers the first. The wicks can extend beyond the bodies. For a harami, look for a smaller second body entirely inside the first. Here it is under half as tall. A morning star has a large falling candle, a small middle body, then a rising candle closing above the midpoint of the first body. An evening star mirrors it. Classic examples often show gaps around the middle candle, though real markets and definitions differ.</p><p>A hammer and hanging man can share a small body near the high and a lower wick at least twice as long as the body in our examples. The name depends on context. A hammer follows a decline and suggests recovery from the session low. A hanging man follows a rise and warns of a possible loss of strength. A doji opens and closes at nearly the same price. It signals indecision in that period, not a direction by itself. A pin bar has a prominent wick and small body near the opposite end. A lower-wick pin can show rejection of lower prices, an upper-wick pin can show rejection of higher prices.</p></div></section><section class="part" id="s2"><div class="copy"><div class="kicker">02 <i></i> Context</div><h2>Change the setting</h2></div><div class="copy"><p>Imagine the same lower-wick candle with an open of ₹100, high of ₹102, low of ₹91 and close of ₹101. At the bottom of a decline near a support zone it may deserve attention as a possible hammer. After an extended rise it may be called a hanging man and treated as a warning. The candle did not change. The route to it did.</p><p>Some learners wait for a later close above the hammer’s high or below a hanging man’s low before treating the idea as stronger. That extra candle is evidence, not a guarantee. Waiting can also mean a less favourable entry or missing the move. A pin bar in the middle of a choppy range may be less informative than one testing a well-observed zone.</p></div><div class="card"><p>Choose the setting for the same lower-wick candle.</p><div class="tabs" id="c04context"><button>After decline</button><button>After rise</button><button>Middle of range</button></div><svg class="labplot" id="c04contextplot" viewBox="0 0 600 260" role="img" aria-label="Same candle in different context"></svg><p id="c04contexttext" aria-live="polite"></p></div></section><section class="part" id="s3"><div class="copy"><div class="kicker">03 <i></i> Recognition drill</div><h2>Name the hidden pattern</h2></div><div class="copy"><p>Try all ten examples with their names hidden. Read the lead-in first. The highlighted candles form the shape to identify. Use the most specific label among the choices. Real candles can belong to more than one family.</p></div>
+<div class="card">
+<div class="spread"><strong id="shapeCount"></strong><button id="shuffle">Shuffle &amp; restart</button></div>
+<svg id="shapeTest" class="labplot" viewBox="0 0 360 238" role="img"></svg>
+<div id="shapeChoices" class="tabs"></div>
+<p role="status" class="explain under" id="shapeNote"></p>
+<div class="spread under"><span class="small" id="shapeScore"></span><button class="primary" id="shapeNext" disabled>Next chart →</button></div>
+</div>
+</section><section class="part" id="s4"><div class="copy"><div class="kicker">04 <i></i> Practice</div><h2>Read before naming</h2></div><div class="copy"><p>ABC has declined towards a ₹96–₹100 support zone. A red day opens at ₹105 and closes ₹101. The next day opens ₹100 and closes ₹106, so its green body covers the earlier red body. That is a bullish engulfing shape near support after a decline. A learner could mark the next candle and the zone, then watch whether the recovery holds. The following day could instead fall under the zone.</p><p>Suppose the same engulfing shape appeared in the centre of a ₹90–₹120 range. The shape remains, but it is farther from a previously tested edge. That change can reduce the usefulness of the location. Neither case establishes a profitable trade. If practising a trade, write the invalidation level and the maximum simulated loss first, including a margin for fees and the possibility of getting a worse price than expected.</p></div><div class="card"><p>New test. ABC rises for weeks, then prints a small body near the day’s high and a long lower wick. What can you say now?</p><div class="tabs" id="c04test"><button>Hanging man, needs context</button><button>Guaranteed fall</button><button>Always a hammer</button></div><p id="c04feedback" aria-live="polite">Choose an answer to see the reasoning.</p></div><details class="card"><summary>Try an independent chart challenge</summary><p>Find three daily candles with long wicks on a chart. Record each open, high, low and close, its preceding direction, and its location relative to a zone. Cover the following days while you write a possible continuation and failure case. Then reveal what happened. Three examples are practice, too few to measure an advantage.</p></details></section><section class="part" id="check"><div class="copy"><div class="kicker">Check your understanding</div><h2>Try a fresh case.</h2><p>Commit to an answer, then use the feedback to check your reasoning.</p><div id="questions"></div>
+<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
+<div class="highlight"><strong>Explain it in your own words.</strong> Why could the same pin bar mean less in the middle of a range than at a tested edge?</div><details><summary>Compare your explanation</summary><p>At an edge, the wick can be considered alongside an established area of reactions. In the middle, it has less location context. Both can fail.</p></details><p class="under">What happens when price moves beyond a known zone and comes back?</p></div></section><section id="recap" class="card recap"><div class="tag">Chapter 04 · Recap</div><h2>What you learned</h2><ul><li>A candle records the open, high, low and close for its period.</li><li>Pattern names describe shapes and possible pressure. Only later candles show what happened.</li><li>Location, prior movement and subsequent candles matter.</li></ul><div class="spread"><a href="03-trend-or-range.html">← Chapter 03</a><a href="index.html">All chapters</a><a class="action" href="05-breakouts.html">Next · Chapter 05 →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 04 · Candlestick patterns</strong><a href="#top">Back to top ↑</a></div><details><summary>Sources and further reading</summary><p>Explore <a href="https://www.schwab.com/learn/story/how-to-read-stock-charts-and-trading-patterns">Schwab’s introduction to candlesticks and chart patterns</a> and <a href="https://help.ctrader.com/knowledge-base/chart-types/candlesticks-chart/">cTrader’s candlestick reference</a> for differences in pattern definitions.</p></details><details><summary>What the simulation leaves out</summary><p>Each exercise uses a separate fictional price series. Illustrations exaggerate candle shapes and omit transaction costs. Pattern definitions vary and none establishes future profitability.</p></details></footer></main><script>
+const $=id=>document.getElementById(id);
+function theme(){
+ let t=location.hash.match(/^#theme-(light|dark|auto)$/)?.[1];
+ try{t=t||localStorage.getItem('pal-theme')}catch{}
+ $('theme').value=t||'auto';applyTheme()
+}
+function applyTheme(){const t=$('theme').value;document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}
+theme();$('theme').onchange=()=>{applyTheme();try{localStorage.setItem('pal-theme',$('theme').value)}catch{}};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#theme-'))theme()});
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+function progress(){$('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body);
+const up='var(--up)',down='var(--down)',ink='var(--ink)',grid='var(--line)',gold='var(--accent)';
+const line=(x,y,X,Y,c=grid,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const label=(x,y,s,c='var(--dim)',a='middle',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function stick(x,y,o,h,l,c,w){
+ const color=c>o?up:c<o?down:ink;
+ return line(x,y(h),x,y(l),color,Math.max(1.6,w/12))+`<rect x="${x-w/2}" y="${Math.min(y(o),y(c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.4" fill="${color}"/>`
+}
+function bindTabs(id,change){[...$(id).querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{mark($(id),i);change(i)})}
+function mark(box,i){[...box.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+
+(function graphic(i,ps){
+ const y=n=>218-(n-3)*10, x=j=>20+j*21;
+ let s='';
+ for(let p of [4,8,12,16,20])s+=line(8,y(p),424,y(p),grid,1,'3 5')+label(454,y(p)+4,'₹'+(900+p));
+ for(let j=0;j<20;j+=5)s+=line(x(j),18,x(j),232,grid,1,'3 5')+label(x(j),253,'D'+(j+1));
+ if(i===5||i===7||i===8)s+=line(7,y(i===8?8:12),422,y(i===8?8:12),ink,1.4,'5 4');
+ if(i===3)s+=line(20,y(3),418,y(16.5),ink,1.6,'6 4');
+ ps.forEach((c,j)=>{const o=ps[j-1]??ps[0]+1;let l=Math.min(c,o)-.7;
+ if(i===4&&j===12)l-=3;
+ s+=stick(x(j),y,o,Math.max(c,o)+.9,l,c,12);
+ if(i===6)s+=line(x(j),230,x(j),230-[9,14,7,4,15,27,8,7,11,29,7,8,6,9,13,4,12,19,24,9][j],c>o?up:down,10);
+ });
+ if(i===9)s+=line(x(10)-10,12,x(10)-10,230,gold,2.6,'5 4')+label(109,16,'Practice')+label(323,16,'Unseen');
+ const j=[0,0,0,13,12,16,9,12,11,15,19][i];
+ if(i!==9)s+='<ellipse cx="'+x(j)+'" cy="'+y((ps[j]+ps[j-1])/2)+'" rx="16" ry="32" stroke="'+gold+'" stroke-width="3" fill="none"/>';
+ $('heroPlot').innerHTML=s;
+})(4,[16,14,13,15,12,11,10,8,10,8,6,5,4,6,8,7,10,12,11,14]);
+(function(){
+ var data=[[[110,112,103,105],[104,114,102,112]],[[104,112,102,110],[111,113,101,102]],[[100,102,91,101]],[[100,102,91,101]],[[112,114,100,102],[105,108,103,107]],[[102,114,100,112],[109,111,106,107]],[[114,115,101,102],[99,102,97,100],[101,111,100,110]],[[102,115,101,114],[116,118,113,115],[114,115,104,105]],[[106,113,99,106]],[[100,102,91,101]]];
+ var words=['A rising body covers the previous falling body. Often examined after a decline.','A falling body covers the previous rising body. Often examined after a rise.','A small body above a long lower wick after a decline. The next candle may add evidence.','The same shape after a rise is called a hanging man. Watch whether weakness follows.','A small rising body sits inside a larger falling body after a decline.','A small falling body sits inside a larger rising body after a rise.','A falling candle, a small middle body and a rising candle form a possible recovery after a decline.','A rising candle, small middle body and falling candle form a possible weakening after a rise.','The open and close are nearly equal. Long-legged, dragonfly and gravestone doji have different wick arrangements.','This lower-wick variant rejects lower prices. An upper-wick variant points the other way. Context matters.'];
+ function plot(id,a,context){
+ const view=$(id);view.setAttribute('viewBox','0 0 350 234');
+ const y=p=>196-(p-82)*4.35;let s='';
+ for(const p of [84,92,100,108,116,124])s+=line(40,y(p),342,y(p),grid,1,'3 4')+label(36,y(p)+4,'₹'+p,ink,'end',13);
+ if(context){
+ const path=context===1?[121,116,118,111,104,100]:context===2?[83,89,88,92,96,100]:[101,117,85,119,84,100];
+ for(let j=1;j<path.length;j++)s+=stick(36+j*39,y,path[j-1],Math.max(path[j-1],path[j])+1,Math.min(path[j-1],path[j])-1,path[j],21);
+ s+=line(261,12,261,199,ink,1,'3 3')+label(141,220,'Earlier days',ink)+label(302,220,'Today',ink);
+ }else s+=label(191,220,'Daily candles',ink);
+ a.forEach((r,j)=>{const x=context?301:191+(j-(a.length-1)/2)*79;s+=stick(x,y,...r,context?31:39)});
+ view.innerHTML=s;view.setAttribute('aria-label','Daily open, high, low and close in rupees. '+a.map(r=>r.join(', ')).join('. '));
+ }
+ function select(){const i=$('c04select').selectedIndex;plot('c04plot',data[i]);$('c04description').textContent=words[i];$('patternValues').textContent=data[i].map((r,j)=>'Day '+(j+1)+' · O ₹'+r[0]+'  H ₹'+r[1]+'  L ₹'+r[2]+'  C ₹'+r[3]).join('  /  ')}
+ $('c04select').addEventListener('change',select);select();
+ const patternNames=[...$('c04select').options].map(o=>o.textContent);
+ const queue=[2,4,8,7,1,3,9,6,5,0];
+ let active=0,hits=0,done=false;
+ function shuffle(xs){for(let n=xs.length-1;n>0;n--){let i=Math.floor(Math.random()*(n+1));[xs[n],xs[i]]=[xs[i],xs[n]]}return xs}
+ function drill(){
+ const k=queue[active],a=k===9?[[103,118,102,104]]:data[k],rise=[1,3,5,7].includes(k),flat=k===9||k===8;
+ const o=a[0][0],closes=(flat?[3,-3,4,-2,2,0]:rise?[-15,-10,-11,-6,-3,0]:[15,10,11,6,3,0]).map(v=>o+v);
+ const bars=closes.slice(1).map((p,i)=>[closes[i],Math.max(p,closes[i])+1,Math.min(p,closes[i])-1,p]).concat(a);
+ const floor=Math.min(...bars.map(r=>r[2]))-2,top=Math.max(...bars.map(r=>r[1]))+2;
+ const y=p=>192-166*(p-floor)/(top-floor),x=i=>60+i*38;
+ let svg='<rect x="231" width="'+(a.length*38)+'" y="16" height="181" rx="7" fill="'+gold+'" opacity=".17"/>';
+ for(const v of [floor,Math.round((floor+top)/2),top])svg+=line(41,y(v),352,y(v),grid,1,'4 4')+label(37,y(v)+4,'₹'+v,ink,'end',13);
+ bars.forEach((r,i)=>svg+=stick(x(i),y,...r,18));
+ $('shapeTest').innerHTML=svg+label(127,219,'Earlier days',ink)+label(231+19*a.length,219,'Test',ink);
+ $('shapeTest').setAttribute('aria-label','Prior trend '+(flat?'sideways':rise?'up':'down')+'. Test candles in open, high, low, close order. '+a.map(r=>r.join(', ')).join('. '));
+ $('shapeCount').textContent='Chart '+(active+1)+' of 10';$('shapeScore').textContent=hits+' correct so far';
+ $('shapeNote').textContent='';$('shapeNext').disabled=true;$('shapeNext').textContent=active===9?'New round ↺':'Next chart →';
+ const decoys=[[4,1],[0,5],[3,8],[2,8],[0,5],[1,4],[7,0],[6,1],[9,5],[8,0]][k];
+ const holder=$('shapeChoices');holder.replaceChildren();done=false;
+ shuffle([k,...decoys]).forEach(v=>{
+ let b=document.createElement('button');b.textContent=patternNames[v];holder.append(b);b.onclick=()=>{
+ if(done)return;done=true;if(v===k)hits++;
+ b.setAttribute('aria-pressed','true');$('shapeNote').textContent=(v===k?'Correct. ':'Look again. ')+patternNames[k]+'. '+(k===9?'Here a long upper wick rises above a small body. This is the upper-wick variant.':words[k]);
+ $('shapeScore').textContent=hits+' correct out of '+(active+1);$('shapeNext').disabled=false;
+ for(const other of holder.children)other.setAttribute('aria-disabled','true');
+ }})
+ }
+ $('shapeNext').onclick=()=>{if(active===9){shuffle(queue);active=0;hits=0}else active++;drill()};
+ $('shuffle').onclick=()=>{shuffle(queue);active=0;hits=0;drill()};drill();
+ function context(i){plot('c04contextplot',[[100,102,91,101]],i+1);$('c04contexttext').textContent=['After a decline, the lower-wick shape may be called a hammer.','After a rise, the same shape may be called a hanging man.','In the middle of a range, location supplies less directional context.'][i]}bindTabs('c04context',context);context(0);
+ bindTabs('c04test',function(i){$('c04feedback').textContent=['Yes. The shape and preceding rise suggest a hanging man, but the outcome is uncertain.','The next move is not guaranteed.','A similar candle after a rise is commonly called a hanging man.'][i]});
+ })();
+const checks=[["1. What is engulfed in a standard engulfing pattern?",["The previous candle body","Every previous wick","The whole trend"],0,"The second real body covers the first body. Wicks need not be engulfed."],["2. What changes a hammer into a hanging man?",["The stock name","The preceding trend and location","The colour alone"],1,"A similar lower-wick shape has different names after a decline and after a rise."],["3. What does a doji guarantee?",["An immediate reversal","A rising next candle","Nothing about the next direction"],2,"A near-equal open and close shows that period ended near its start, not what happens next."]];
+function quiz(){
+ const scores=[false,false,false];$('questions').replaceChildren();$('score').textContent='0 of 3 correct';
+ checks.forEach(([prompt,answers,key,why],i)=>{
+ const box=document.createElement('div');box.className='check';box.innerHTML='<p>'+prompt+'</p><div class="row"></div><div role="status" class="explain"></div>';
+ const options=box.querySelector('.row');const order=answers.map((_,j)=>j);for(let t=order.length-1;t>0;t--){const r=Math.floor(Math.random()*(t+1));[order[t],order[r]]=[order[r],order[t]]}order.forEach((j,pos)=>{const answer=answers[j];const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{mark(options,pos);scores[i]=j===key;box.lastElementChild.textContent=(scores[i]?'Correct. ':'Look again. ')+why;$('score').textContent=scores.filter(Boolean).length+' of 3 correct'};options.append(b)});
+ $('questions').append(box)})
+}
+$('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()};quiz();
+</script>
+</html>

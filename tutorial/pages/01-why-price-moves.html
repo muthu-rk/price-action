@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why does the price move? · Price Action Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f2;--surface:#fffefa;--ink:#152f2c;--dim:#536862;--line:#d6ded5;--up:#08795d;--down:#bf4938;--mint:#e2f2e9;--rose:#fbe9e2;--accent:#efb33e;--strong:#105843;--btn:#fff;--shadow:0 8px 30px #253e3010;--mono:ui-monospace,'SF Mono',Menlo,monospace;--serif:Georgia,'Times New Roman',serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d1b;--surface:#162926;--ink:#edf5ec;--dim:#afc5bc;--line:#354d46;--up:#64dcb4;--down:#ff9380;--mint:#1c4034;--rose:#4d302a;--strong:#8ee4bd;--btn:#103228;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main,.nav{width:min(1060px,90%);margin:auto}
+a{color:var(--up);text-underline-offset:4px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav,.row,.spread,.brand,.tabs{display:flex;align-items:center;gap:12px}
+.nav,.spread{justify-content:space-between}
+.nav{min-height:70px}.brand{font-weight:700;font-size:20px;letter-spacing:-.8px;text-decoration:none;color:var(--ink);gap:9px}
+.brand svg{width:35px}.row,.spread,.tabs{flex-wrap:wrap}
+#bar{height:3px;background:var(--up);position:absolute;bottom:-2px;width:0}
+button,select,.action{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 17px;cursor:pointer;text-decoration:none}
+button:hover:not(:disabled),select:hover,.action:hover{border-color:var(--up);color:var(--up)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+summary{cursor:pointer;font-weight:600} .menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:9px;font-size:14px;list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:246px;padding:10px;box-shadow:var(--shadow)}
+nav a{display:block;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--mint)}
+select{font-size:13px;padding:8px 10px}.nav>.row{gap:24px}
+section,article,footer{scroll-margin-top:100px}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;gap:2%;align-items:center;padding:64px 0 46px}
+.kicker,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up)}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kicker i{display:block;width:28px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(44px,6.7vw,79px)/1.01 var(--serif);letter-spacing:-.052em}
+h1{margin:21px 0 24px}h1 em{color:var(--up);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;bottom:-6px;left:2%;width:92%}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.54;letter-spacing:-.3px}
+small,.small,figcaption{font-size:14px;color:var(--dim);line-height:1.52}
+.meta{margin-top:18px;gap:8px;color:var(--dim);font-size:14px}
+svg{display:block;overflow:visible}
+.plot{width:100%;height:auto}svg text{font:500 13px var(--mono);fill:var(--dim)}
+#introchart{padding:10px 0 0}
+#introchart figcaption{padding:4px 5% 0;display:flex;justify-content:space-between;gap:5px;font:12px var(--mono)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);padding:clamp(20px,3.2vw,38px)}
+.first{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+h2{font-size:clamp(36px,4.3vw,51px);line-height:1.08;margin:12px 0 20px}
+h3{font:normal 29px/1.18 var(--serif);letter-spacing:-.6px}
+.first h3{margin:10px 0 12px;font-size:clamp(25px,2.7vw,32px)}
+.first p{font-size:16px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.choices button{font-size:16px;min-width:80px;flex:1;white-space:nowrap}
+button[aria-pressed=true],.primary,.action{background:var(--strong);color:var(--btn);border-color:var(--strong)}
+button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled),.action:hover{color:var(--btn);filter:brightness(1.1)}
+.offer{background:var(--bg);border-radius:14px;padding:20px 23px}
+.offer .spread{font-size:13px;color:var(--dim);font-weight:600}
+.ladder{margin:10px 0}.level{display:grid;grid-template-columns:54px 1fr 24px;align-items:center;gap:10px;padding:8px 0;font:600 16px var(--mono)}
+.blocks{display:flex;gap:4px}.blocks b{flex:1;height:26px;border-radius:4px;background:var(--line);transition:background .22s}
+.blocks b.free{background:var(--up)}.blocks b.taken{background:var(--rose);box-shadow:inset 0 0 0 1px var(--down)}
+.explain{padding:16px 19px;background:var(--mint);border-radius:12px;font-size:16px;line-height:1.56}
+.explain:empty{display:none}.first .explain{grid-column:1/-1;margin-top:8px}
+.part{margin:78px auto 0;max-width:900px;border-top:1px solid var(--line);padding-top:50px}
+.copy{max-width:690px;margin:auto}.copy p+p,.copy p+details{margin-top:16px}
+.part .card, .pair, .highlight{margin:28px 0}
+.tabs{gap:6px}.tabs button{font-size:14px;padding:10px 14px}
+.pill{font:600 12px var(--mono);color:var(--up);background:var(--mint);border-radius:6px;padding:6px 10px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#lab .two{margin:24px 0}label{display:block;font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--up);margin:12px 0 0;cursor:pointer}
+output{font:600 20px var(--mono);color:var(--up)}
+.changer{margin:20px 0}.changer .tabs{margin-top:7px}
+.actions{gap:8px}.actions button{padding:11px 14px}
+.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:16px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.metrics span{font-size:13px;color:var(--dim)}.metrics b{display:block;font:600 clamp(17px,2vw,24px) var(--mono);letter-spacing:-1px;margin-top:5px}
+#tape{margin-top:12px;font:14px/1.6 var(--mono);color:var(--dim)}
+.pair{gap:16px}.pair figure{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:14px}
+.pair strong{font-size:16px}.pair figcaption{margin-top:10px}
+.highlight{padding:18px 22px;border-left:3px solid var(--up);background:var(--mint)}
+#candle{max-width:660px;margin:8px auto 14px}
+#clock{flex:1;min-width:95px;margin:0}
+#ticks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:14px var(--mono);margin:16px auto;color:var(--dim)}
+#ticks span{padding:5px;background:var(--bg);border-radius:4px}#ticks .picked{color:var(--up);background:var(--mint);font-weight:700}
+#caseNote{margin-top:16px}#caseTitle{margin:15px 0 8px;font-weight:600}
+#practice .spread{gap:8px}dialog{width:min(96vw,1250px);border:none;padding:16px;border-radius:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#000b}dialog div{overflow:auto;margin-top:12px}dialog img{width:100%;min-width:960px;display:block}
+.check{border-bottom:1px solid var(--line);padding:20px 0}.check .row{margin:12px 0;gap:8px}.check p{font-weight:550}.check .explain{margin:10px 0}
+footer{margin:60px auto 0;max-width:900px;padding:28px 0 60px;border-top:1px solid var(--line)}footer details{margin:14px 0}footer p{margin:10px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:38px 0 28px}.hero h1{font-size:clamp(49px,10vw,70px)}
+#introchart{width:min(100%,490px);margin:6px auto 12px}.first,.two,.pair{grid-template-columns:1fr;gap:20px}.first .offer{grid-row:2}.first .explain{grid-row:3}.part{margin-top:52px;padding-top:36px}
+.nav>.row{gap:14px}.menu nav{right:-77px}.offer{padding:16px}.card{border-radius:15px}
+}
+@media(max-width:540px){
+body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.menu summary span{display:none}select{padding:7px 4px;font-size:12px}.kicker,.tag{font-size:11px;letter-spacing:1.2px}.hero{display:block;padding:32px 0 10px}.hero h1{margin:12px 0 18px}.meta{margin-top:10px}.first{display:flex;flex-direction:column;align-items:stretch}.first>div:first-child{display:contents}.first h3,.first .choices{margin:0}.first .choices{order:2}.first .explain{order:3;margin:0}.first{gap:12px}.level{grid-template-columns:45px 1fr 18px;font-size:14px}.blocks{gap:3px}.blocks b{height:22px}#introchart figcaption{font-size:10px}.metrics{grid-template-columns:1fr 1fr;gap:15px}.actions button,.tabs button,.check button{font-size:13px;padding:10px 12px}.explain{font-size:15px;padding:14px}.choices button{min-width:60px;padding:12px 8px}.part .card{padding:16px}#candleWrap{margin:0 -8px}.pair figure{padding:14px}.small,small,figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:540px){
+ #candleWrap{margin:0}#candle{margin:15px auto}
+ #candle text{font-size:18px!important}#candle text:last-child{font-size:16px!important}
+ #introchart svg text{font-size:15px!important}
+ #candleWrap svg text[data-compact]{font-size:13px!important}
+ .level{padding:6px 0}.pair#spot{gap:10px}
+}
+.indexLink{font-size:14px;font-weight:600;text-decoration:none}
+.goals{padding:22px 0 26px;border-block:1px solid var(--line);margin:0 0 36px}
+.goals h2{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--up);margin:0 0 15px}
+.goals ol{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:24px;padding:0;list-style:none;counter-reset:point}
+.goals li{display:flex;gap:12px;line-height:1.45;font-size:16px;counter-increment:point}
+.goals li:before{content:counter(point);align-self:flex-start;flex-shrink:0;background:var(--mint);color:var(--up);font:600 13px/26px var(--mono);width:26px;text-align:center;border-radius:50%}
+.recap{max-width:820px;margin:58px auto 0}.recap h2{font-size:37px}.recap ul{padding-left:20px}.recap li{padding:0 0 12px 4px}.recap li::marker{color:var(--up)}
+.recap .spread{border-top:1px solid var(--line);padding-top:22px;font-size:15px}.upnext{font-size:14px;margin-top:18px;color:var(--dim)}
+#course{padding:56px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}#course h1{font-size:clamp(47px,6vw,70px);margin:12px 0}#course em{color:var(--up)}#course p{max-width:60ch}
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 50px}
+.ready a{padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.ready a:hover{border-color:var(--up)}
+.ready svg{margin:15px auto;width:100%;max-width:420px}.ready h3{margin:8px 0;font-size:30px}.ready b{margin-top:auto;padding-top:18px;color:var(--up);font-size:15px}
+.ready p{font-size:16px;color:var(--dim)}#soon{max-width:900px;margin:auto}.future{display:flex;gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.future h3{font-size:24px;margin-bottom:6px}
+.labplot{margin:17px auto;width:100%;display:block;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;margin:18px 0}
+.rule{margin:18px 0}.instruction{margin:12px 0;font-size:16px}
+.under{margin-top:15px}.spaced{margin:18px 0}
+#turns button,#visits button{flex:1}
+#introchart svg{overflow:visible}
+#result:empty{display:none}
+#guess2{padding:22px 28px}
+#guess2 summary{font-size:16px}
+#guess2 p{margin-top:10px;font-size:16px}
+@media(max-width:760px){
+.goals ol,.ready{grid-template-columns:1fr;gap:14px}.goals li{font-size:15px}.goals{margin-bottom:24px;padding:18px 0}
+#course{padding-top:28px}.indexLink{font-size:13px}.future{gap:15px}.ready a{padding:20px}
+.controls{grid-template-columns:1fr;gap:8px}.recap .action{white-space:normal}.nav>.row{gap:10px}.menu nav{right:-64px}
+#turns button,#visits button{flex:auto}.recap li{font-size:16px}.labplot{margin:10px auto}#guess2{padding:16px}
+}
+@media(max-width:380px){.indexLink{display:none}.brand{font-size:15px}}
+
+.labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
+@media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+</style>
+<header><div class="nav">
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
+<div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#lab">01 · Match an order</a><a href="#depth">02 · Compare two markets</a><a href="#form">03 · Build a candle</a><a href="#practice">04 · Replay two paths</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
+<main id="top">
+<section class="hero">
+<div><div class="kicker">Chapter 01 <i></i> Market mechanics</div>
+<h1>Why does the<br><em>price move?<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1>
+<p class="lead">Every share bought is also a share sold. If those numbers always match, how can the price go up?</p>
+<div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 10 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<figure id="introchart"><svg id="heroPlot" viewBox="0 0 480 274" class="plot" role="img" aria-label="Illustrative ABC Industries candles rise from around ₹890 to ₹900. The last candle closes at ₹900."></svg><figcaption><span>ABC INDUSTRIES</span><span>1 MIN · SIMULATED</span></figcaption></figure>
+</section>
+<section class="goals" aria-label="Learning goals"><h2>What you’ll learn</h2><ol><li>Explain why a price moves even when each share has a buyer and a seller.</li><li>Build a candle from trades and spot what it leaves out.</li><li>Tell a brief move above a line from a close above it.</li></ol></section><section class="card first" id="guess">
+<div><div class="tag">Make a prediction</div>
+<h3>What will the sixth share cost?</h3>
+<p>One share is a small unit of ownership in ABC Industries. The last one sold for ₹900. You want six now. Sellers have listed their prices, and you take the cheapest shares first. Nobody changes their offer.</p>
+<div class="choices" aria-label="Price of the sixth share"><button>₹900</button><button>₹901</button><button>₹902</button></div></div>
+<div class="offer"><div class="spread"><span>Seller’s price</span><span>Shares available</span></div><div id="preview" class="ladder"></div><small>Each green block is one share.</small></div>
+<div class="explain" id="reply" role="status"></div>
+</section>
+<section class="part" id="lab">
+<div class="copy"><div class="kicker">01 <i></i> The order book</div><h2>Follow the six shares.</h2>
+<p>Imagine three people waiting to sell. Meera offers four shares at ₹900 each. Dev wants ₹901 for each of his three. Leela offers five at ₹902. A stock exchange is a marketplace that pairs buy and sell orders. It keeps a list of waiting orders called the <strong>order book</strong>.</p>
+<p>You ask to buy immediately at the best available prices. That’s a <strong>market order</strong>. The exchange matches your first four shares with Meera. You still need two, so Dev sells you two at ₹901.</p>
+<p>You bought six. Meera and Dev sold six between them. One buyer, two sellers, and the price went <em>up</em>. The number on the screen is the <strong>last traded price</strong> — the price of the most recent match.</p></div>
+<div class="card">
+<div class="spread"><h3>Match an order</h3><span class="pill">Simulation</span></div>
+<p class="small" style="margin-top:9px">Start with six. Step through one price at a time and watch the last trade.</p>
+<div class="two">
+<div><div class="tabs" id="side"><button aria-pressed="true">Buy</button><button aria-pressed="false">Sell</button></div>
+<div class="changer"><label class="spread" for="qty">Your order <output id="q">6 shares</output></label><input type="range" min="1" max="12" value="6" id="qty"></div>
+<strong style="font-size:15px" id="depthLabel">Shares at ₹900</strong><div id="stock" role="group" aria-labelledby="depthLabel" class="tabs" style="margin-top:8px"><button aria-pressed="true">4 shares</button><button aria-pressed="false">8 shares</button></div></div>
+<div class="offer"><div class="spread"><span id="who">Sellers ask</span><span>Shares left</span></div><div id="levels" class="ladder"></div><small>Solid blocks remain. Outlined blocks have traded.</small></div></div>
+<div class="row actions"><button id="step" class="primary">Next match →</button><button id="all">Fill order</button><button id="undo">Back</button><button id="reset">Reset</button></div>
+<div class="metrics"><span>Last trade<b id="last"></b></span><span>Bought<b id="bought"></b></span><span>Sold<b id="sold"></b></span><span>Average price<b id="avg"></b></span></div>
+<div aria-live="polite"><div class="explain" id="message"></div><div id="tape"></div></div>
+</div>
+<div class="copy"><p>Why didn’t all six shares cost ₹901? Each seller received their listed price for the shares that traded. The total was 4 × ₹900 + 2 × ₹901 = ₹5,402. Divide by six and you get <strong>₹900.33 per share</strong> on average, rounded to the nearest paise.</p>
+<p>Try selling six instead. In this separate example, buyers wait at ₹900, ₹899 and ₹898. You get the highest available price first. Which buyer takes your sixth share?</p></div>
+</section>
+<section class="part" id="depth"><div class="copy"><div class="kicker">02 <i></i> Change one thing</div><h2>Can six shares move the price by zero?</h2>
+<p>Keep your order at six. This time Meera offers eight shares at ₹900. Everyone else keeps the same offer. Predict the last price, then compare the two paths.</p></div>
+<details class="card" id="compare"><summary>Compare the two six-share orders</summary><div class="pair">
+<figure><strong>A · Four available at ₹900</strong><svg id="thin" class="plot" viewBox="0 0 310 165" role="img" aria-label="First four shares cost ₹900 each and the final two cost ₹901 each."></svg><figcaption>Shares 5 and 6 need Dev’s offer. Last trade ₹901.</figcaption></figure>
+<figure><strong>B · Eight available at ₹900</strong><svg id="deep" class="plot" viewBox="0 0 310 165" role="img" aria-label="All six shares trade at ₹900."></svg><figcaption>Meera sells all six and still has two left. Last trade ₹900.</figcaption></figure>
+</div><a href="#lab" id="repeat">Try B in the simulator ↑</a><p style="margin-top:15px">With eight available, all six trade at ₹900. In both cases, <strong>volume</strong> is six shares. We count each share once as it changes hands. Adding the two sides would count it twice.</p></details>
+<div class="copy"><p>The difference was the quantity waiting at the cheapest price. Traders call the quantity available at different prices <strong>market depth</strong>.</p>
+<div class="highlight"><strong>Try the boundary.</strong> If exactly four shares are available at ₹900 and you buy all four, ₹901 becomes the cheapest remaining offer. The last trade is still ₹900. Someone has to trade at ₹901 for that to become the last price.</div>
+<p>So when someone says “more buying,” ask what they measured. They may mean buyers were more willing to take the prices on offer. A rising price alone can’t tell you how many people were buying.</p></div></section>
+<section class="part" id="form"><div class="copy"><div class="kicker">03 <i></i> From trades to a chart</div><h2>Where did all those trades go?</h2>
+<p>Zoom out to one minute. Our first two trades happen at ₹900 and ₹901. Other orders arrive. The next trades are ₹902, ₹899 and ₹901. How much of that journey survives in one candle?</p>
+<p>The first trade sets the <strong>open</strong>. The highest and lowest trades set the <strong>high</strong> and <strong>low</strong>. The last trade of the minute sets the <strong>close</strong>. A candle shows these four prices, often called OHLC.</p><p>The thick <strong>body</strong> spans the open and close. Here it’s green when the close is higher and red when it’s lower. The thin lines, or <strong>wicks</strong>, reach the extremes. A flat body means the first and latest prices are equal.</p></div>
+<div class="card">
+<div class="spread"><h3>Build one candle</h3><div class="tabs" id="path"><button aria-pressed="true">Path A</button><button aria-pressed="false">Path B</button></div></div>
+<p class="small" style="margin-top:10px">Watch the thin lines as each trade arrives. Switch paths at trade 5. What changes?</p>
+<div id="candleWrap"><svg id="candle" class="plot" viewBox="0 0 530 272" role="img"></svg></div>
+<div id="ticks"></div>
+<div class="row"><button id="prevTick" aria-label="Previous trade">←</button><input id="clock" aria-label="Trades shown" type="range" min="1" max="5" value="2"><button class="primary" id="nextTick">Next trade →</button></div>
+<div id="tickNote" role="status" class="explain" style="margin-top:16px"></div>
+</div>
+<div class="copy">
+<p>On path A, ₹902 came before ₹899. On path B, ₹899 came first. Both minutes opened at ₹900 and closed at ₹901. Their finished candles are identical.</p>
+<p><strong>What can a long upper wick tell you?</strong> A trade took place above both ends of the body. The minute ended below that high. The wick cannot tell you what percentage of traders were sellers or what the next candle will do.</p></div>
+</section>
+<section class="card" style="margin-top:32px">
+<h3>Does a line on the chart move the price?</h3>
+<p style="margin:14px 0">Imagine three days closing at ₹900. Today the last trade jumps to ₹912. What happens to the average of the last three closes? Move forward one day at a time. Each new day closes at ₹912.</p>
+<svg id="averageChart" class="plot" viewBox="0 0 360 192" role="img"></svg>
+<label for="averageDays">Days at ₹912</label><input type="range" id="averageDays" min="0" max="3" value="1">
+<div id="averageResult" class="explain" role="status"></div>
+<details style="margin-top:18px"><summary>Why does the line catch up?</summary>
+<p style="margin-top:12px">The three-day simple moving average drops the oldest close and gives the newest close one third of the weight. After the jump, the average can rise twice more while price stays flat. That delay is called <strong>lag</strong>.</p>
+<p style="margin-top:12px">An indicator summarises observations. It can help you see a trend, but several indicators calculated from the same closes can repeat the same evidence. A line near ₹900 does not tell you how many buyers are waiting there. Look for actual reactions when price returns to the area.</p></details></section>
+<section class="part" id="practice"><div class="copy"><div class="kicker">04 <i></i> Chart practice</div><h2>Can you read the last candle?</h2>
+<p>Here each candle covers one trading day. The dashed line marks a price where earlier rises stalled. Traders call this area <strong>resistance</strong>. Look at the last green candle in each chart. Both reached ₹912. Only the close changes.</p>
+<p>Which candle finished above ₹910? On a green day, the top of the body marks the close.</p></div>
+<div class="pair" id="spot">
+<figure><strong>Chart A</strong><svg class="plot" id="alpha" viewBox="0 0 330 205" role="img" aria-label="The last green candle reaches ₹912 and closes at ₹908. Resistance is ₹910."></svg><button>Choose A</button></figure>
+<figure><strong>Chart B</strong><svg class="plot" id="beta" viewBox="0 0 330 205" role="img" aria-label="The last green candle reaches ₹912 and closes at ₹911. Resistance is ₹910."></svg><button>Choose B</button></figure>
+</div>
+<div class="explain" id="spotNote" role="status"></div>
+<div class="copy"><p class="small" style="margin:14px 0 32px">Illustrative charts · Same scale and daily prices apart from the final close.</p>
+<h3>Follow two possible paths</h3>
+<p class="under">Now the dashed line slopes down through two earlier highs. Start at day 15 and cover the future with the chart controls. Is the close above the line on that day? Look at the wick and the body separately.</p></div>
+<div class="card"><div class="spread"><div class="tabs" id="company"><button aria-pressed="true">Path A</button><button aria-pressed="false">Path B</button></div><button id="zoom" aria-pressed="false">Last 5 days</button></div>
+<figure><svg id="casePlot" class="labplot" role="img"></svg><figcaption>ABC Industries · Simulated daily candles. Gold marks the latest close. The dashed line falls ₹0.50 each day.</figcaption></figure>
+<div class="spread under"><button id="prevCase">← Back</button><span id="stage" class="small"></span><button class="primary" id="nextCase">Next chart →</button></div>
+<div id="caseNote" role="status" class="explain under"></div>
+<details class="under"><summary>Read the observation</summary><p id="observation" style="margin-top:10px"></p></details></div>
+<div class="copy"><details><summary>Compare the two outcomes</summary><p>In A, the price briefly traded above the line and returned below it. We call that <strong>rejection</strong>. In B, the first close below the line looked similar, but later days traded and closed above it. Staying above the area is evidence of <strong>acceptance</strong> over that period. Neither path predicts the next trade. You’ll test these ideas in <a href="05-breakouts.html">Chapter 5</a>.</p></details></div>
+</section>
+<section class="part" id="check"><div class="copy"><div class="kicker">05 <i></i> Test yourself</div><h2>Can you explain a new chart?</h2>
+<p>These examples use fresh numbers. Say why before you choose. You can retry any question.</p>
+<div id="questions"></div>
+<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
+<div class="highlight"><strong>Explain it in one sentence.</strong> A friend says, “ABC rose, so more shares must have been bought than sold.” How would you use Meera’s four shares to explain the mistake?</div>
+<details><summary>Compare your explanation</summary><p>Each share had a buyer and a seller. Once Meera’s four shares were gone, the remaining two had to trade with Dev at a higher price. That last match changed the displayed price.</p></details>
+<h3 style="margin-top:36px">A question for the next chapter</h3><p style="margin-top:10px">If a single candle hides the order of trades, what can a <em>sequence</em> of candles tell you about a stock that keeps returning to ₹900?</p>
+</div></section>
+<section id="recap" class="card recap"><div class="tag">Chapter 01 · Recap</div><h2>What you learned</h2><ul><li><strong>Price follows the last match.</strong> Six shares traded in both examples. The available quantity at ₹900 determined whether you needed the seller at ₹901.</li><li><strong>A candle keeps four prices.</strong> Two paths can share an open, high, low and close while reaching their extremes in a different order.</li><li><strong>A wick records a visit.</strong> In path A, the wick reached above resistance but the day closed below it. Path B later closed above its line.</li></ul><div class="spread"><a href="index.html">All chapters</a><a class="action" href="02-where-price-turns.html">Next · Where does price turn? →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 01 &nbsp; / &nbsp; Market mechanics</strong><a href="#top">Back to top ↑</a></div>
+<details><summary>Sources and further reading</summary><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Fidelity explains the simple moving average</a>.</p>
+<p>The <a href="https://www.nseindia.com/static/products-services/equity-market-trading-system">NSE equity trading system</a> describes how incoming orders match the best waiting prices in the continuous market. See “Order Matching Rules”. The <a href="https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar">CME Group chart guide</a> explains candle bodies and wicks.</p>
+</details>
+<details><summary>What the simulation leaves out</summary><p>ABC Industries, its trades and the check questions are invented. The simulator freezes one side of the order book, combines quantities at each price and assumes immediate execution without fees. Each setting starts a fresh example. In a real market, orders can arrive or disappear between matches. The five trades in the candle example are selected prices from an invented minute.</p><p>The two paths illustrate possible outcomes without identifying who traded or proving a strategy. No control on this page connects to a broker.</p></details>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function theme(){
+ let t=location.hash.match(/^#theme-(light|dark|auto)$/)?.[1];
+ try{t=t||localStorage.getItem('pal-theme')}catch{}
+ $('theme').value=t||'auto';applyTheme()
+}
+function applyTheme(){const t=$('theme').value;document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}
+theme();$('theme').onchange=()=>{applyTheme();try{localStorage.setItem('pal-theme',$('theme').value)}catch{}};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#theme-'))theme()});
+const menu=document.querySelector('.menu');document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+function progress(){$('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body);
+const up='var(--up)',down='var(--down)',ink='var(--ink)',grid='var(--line)',gold='var(--accent)';
+const line=(x,y,X,Y,c=grid,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const label=(x,y,s,c='var(--dim)',a='middle',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function stick(x,y,o,h,l,c,w){
+ const color=c>o?up:c<o?down:ink;
+ return line(x,y(h),x,y(l),color,Math.max(1.6,w/12))+`<rect x="${x-w/2}" y="${Math.min(y(o),y(c))}" width="${w}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" rx="1.4" fill="${color}"/>`
+}
+function hero(){
+ const y=p=>218-(p-888)*12.6;
+ let svg='';
+ for(let i=0;i<7;i++)svg+=line(24+i*62,23,24+i*62,233,grid,1,'3 5');
+ for(let p=888;p<=903;p+=3)svg+=line(10,y(p),422,y(p),p===900?up:grid,1,p===900?'5 4':'3 4')+(p!==900?label(454,y(p)+5,'₹'+p):'');
+ const prices=[890,889,891,892,890,891,894,893,892,894,896,895,897,898,896,894,895,897,896,899,898,900];
+ prices.slice(1).forEach((p,i)=>{const a=prices[i],x=24+18.6*i;svg+=stick(x,y,a,Math.max(a,p)+[1,.55,1.4,.8][i%4],Math.min(a,p)-[.6,1.2,.7][i%3],p,11.6)});
+ svg+='<rect x="428" y="53" width="52" height="26" rx="5" fill="var(--strong)"/>'+label(454,71,'₹900','var(--btn)');
+ svg+='<path d="M378 42 C397 27 418 46 412 78 C407 109 376 109 372 82 Q366 55 385 38" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>';
+ svg+=label(241,21,'Last trade',ink,'start',15)+'<path d="M337 16 Q370 15 383 31 L381 21 M383 31 L372 29" stroke="var(--ink)" fill="none" stroke-width="1.6" stroke-linejoin="round"/>';
+ ['09:15','09:20','09:25','09:30','09:35'].forEach((t,i)=>svg+=label(28+i*93,255,t));
+ $('heroPlot').innerHTML=svg
+}
+hero();
+function bindTabs(id,change){[...$(id).querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{mark($(id),i);change(i)})}
+function mark(box,i){[...box.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+let sell=0,deep=0,pos=0;
+function rows(target,ns,used,dir){
+ const width=Math.max(...ns);
+ $(target).innerHTML=ns.map((n,i)=>`<div class="level"><span>₹${900+i*dir}</span><div class="blocks" aria-hidden="true">${Array.from({length:width},(_,j)=>'<b style="'+(j>=n?'visibility:hidden':'')+'" class="'+(j<used[i]?'taken':'free')+'"></b>').join('')}</div><span>${n-used[i]}</span></div>`).join('')
+}
+rows('preview',[4,3,5],[0,0,0],1);
+const choices=document.querySelector('.choices');
+[...choices.children].forEach((b,i)=>b.onclick=()=>{mark(choices,i);$('reply').innerHTML=['₹900 covers the first four. The fifth and sixth shares need the next seller, at ₹901.','Exactly. Four shares cost ₹900 each, then two cost ₹901 each. The fifth share moves the price to ₹901. The sixth also trades there.','You would reach ₹902 on share eight. The four at ₹900 and three at ₹901 already cover seven shares. Share six costs ₹901.'][i]+' <a href="#lab">See each match ↓</a>'});
+function simulate(index){
+ const total=+$('qty').value,ns=[deep?8:4,3,5],dir=sell?-1:1,used=[0,0,0],fills=[];
+ let need=total;
+ ns.forEach((n,i)=>{if(need){const size=Math.min(n,need);fills.push({size,price:900+dir*i});need-=size}});
+ pos=Math.max(0,Math.min(index,fills.length));
+ let done=0,cost=0;const tape=fills.slice(0,pos).map(({size,price},i)=>{used[i]=size;done+=size;cost+=size*price;return size+' × ₹'+price});
+ rows('levels',ns,used,dir);
+ $('who').textContent=sell?'Buyers bid':'Sellers ask';$('q').textContent=total+(total===1?' share':' shares');
+ $('last').textContent='₹'+(fills[pos-1]?.price??900);$('bought').textContent=$('sold').textContent=done;
+ $('avg').textContent=done?'₹'+(cost/done).toFixed(2):'—';
+ $('step').disabled=$('all').disabled=done===total;$('undo').disabled=!pos;
+ const left=total-done;
+ $('message').textContent=!pos?'Ready to '+(sell?'sell ':'buy ')+$('q').textContent+'. Which price will the last share reach?':(used[pos-1]+' at ₹'+fills[pos-1].price+'. '+(left?left+(left===1?' share remains. ':' shares remain. ')+'The next available price is ₹'+fills[pos].price+'.':'Order complete. '+(pos===1?'All shares traded at the starting price.':'The final match set the last price.')));
+ $('tape').textContent=tape.length?tape.join(' + ')+' = ₹'+cost.toLocaleString('en-IN'):''
+}
+bindTabs('side',i=>{sell=i;simulate(0)});bindTabs('stock',i=>{deep=i;simulate(0)});
+$('qty').oninput=()=>simulate(0);$('step').onclick=()=>simulate(pos+1);$('all').onclick=()=>simulate(3);$('undo').onclick=()=>simulate(pos-1);
+function preset(d){sell=0;deep=d;mark($('side'),0);mark($('stock'),d);$('qty').value=6;simulate(0)}
+$('reset').onclick=()=>preset(0);$('repeat').onclick=()=>preset(1);simulate(0);
+function compare(id,n){
+ let s='';for(let i=0;i<2;i++)s+=line(52,101-62*i,300,101-62*i)+label(23,106-62*i,'₹'+(900+i));
+ for(let i=1;i<=6;i++){let x=27+i*42,y=i>n?39:101;if(i>1)s+=line(x-42,i-1>n?39:101,x,y,up,2.5);s+=dot(x,y,5,up)+label(x,129,i)}
+ $(id).innerHTML=s+label(175,155,'Share number')
+}
+compare('thin',4);compare('deep',8);
+let path=0;
+function candle(n){
+ n=Math.max(1,Math.min(n,5));$('clock').value=n;
+ const series=path?[900,899,901,902,901]:[900,901,902,899,901],p=series.slice(0,n),h=Math.max(...p),l=Math.min(...p),c=p.at(-1),y=v=>190-(v-899)*46;
+ let s=label(160,20,'Trade sequence',ink,'middle',16)+label(400,20,'1 minute',ink,'middle',16);
+ for(let v=899;v<=902;v++)s+=label(44,y(v)+5,'₹'+v,ink,'end',15)+line(50,y(v),498,y(v),grid,1,'4 4');
+ for(let i=0;i<5;i++){
+ const x=71+i*48;s+=label(x,224,i+1,ink,'middle',15);
+ if(i<n){if(i)s+=line(x-48,y(p[i-1]),x,y(p[i]),ink,2.4);s+=dot(x,y(p[i]),i===n-1?7:5,i===n-1?up:ink)}}
+ s+=label(166,252,'Trade number')+line(305,32,305,213)+stick(375,y,900,h,l,c,46);
+ const tags={};for(const [a,b] of [['H',h],['O',900],[n===5?'C':'Last',c],['L',l]])(tags[b]??=[]).push(a);
+ for(const [v,t] of Object.entries(tags))s+=line(403,y(+v),419,y(+v),ink)+label(425,y(+v)+5,t.join('/'),ink,'start',t.length>3?13:15);
+ s+=label(401,246,n===5?'Closed':'Forming',ink,'middle',15);
+ $('candle').innerHTML=s;
+ for(const text of $('candle').querySelectorAll('text'))if(text.textContent.includes('Last')&&text.textContent.length>6)text.setAttribute('data-compact','');$('candle').setAttribute('aria-label','Trades '+p.join(', ')+'. Open 900, high '+h+', low '+l+', latest '+c);
+ $('ticks').innerHTML=series.map((v,i)=>'<span class="'+(i===n-1?'picked':'')+'">'+(i<n?'₹'+v:'···')+'</span>').join('');
+ $('prevTick').disabled=n===1;$('nextTick').textContent=n===5?'Replay ↺':'Next trade →';
+ $('tickNote').textContent='Trade '+n+' of 5 · '+(n===1?'₹900 sets the open. All four marks coincide.':n===5?'Open ₹900, high ₹902, low ₹899, close ₹901. Switch paths to compare the order of the trades.':c===900?'Back at the open. The body is flat, but the wick records the earlier low.':c===h?'A new high at ₹'+c+'. The top of the body follows the latest trade.':'A new low at ₹'+c+'. The latest price is below the open, so the body turns red.')
+}
+bindTabs('path',i=>{path=i;candle(+$('clock').value)});$('clock').oninput=()=>candle(+$('clock').value);$('prevTick').onclick=()=>candle(+$('clock').value-1);$('nextTick').onclick=()=>candle(+$('clock').value===5?1:+$('clock').value+1);candle(2);
+function drawChallenge(id,close){
+ const map=p=>172-(p-900)*11;
+ let svg='';
+ for(let price of [900,905,910,912])svg+=line(5,map(price),271,map(price),price===910?ink:grid,price===910?1.5:1,price===910?'5 4':'3 4')+label(301,map(price)+5,'₹'+price,price===910?ink:'var(--dim)','middle',15);
+ const bars=[[902,906,901,905],[905,910,904,909],[909,909.5,906,907],[907,908,903,904],[904,906,903,905],[905,910,905,908],[908,909,904,905],[905,906,902,903],[903,905,901,904],[904,907,903,906],[906,912,905,close]];
+ bars.forEach((b,i)=>svg+=stick(16+i*23,map,...b,13));
+ svg+=label(16,196,'Day 1',ink,'start')+label(245,196,'Day 11',ink);
+ $(id).innerHTML=svg
+}
+drawChallenge('alpha',908);drawChallenge('beta',911);
+bindTabs('spot',i=>{
+ $('spotNote').textContent=(i?'Yes. ':'Look at the top of the thick body. ')+'A closed at ₹908. Only its wick crossed ₹910. B closed at ₹911, so part of its body finished above the line. Both days were green.';
+ for(const [id,v] of [['alpha',908],['beta',911]]){
+ drawChallenge(id,v);const y=172-(v-900)*11;
+ $(id).innerHTML+=line(246,y,209,18,ink,1.3)+dot(246,y,4,gold)+label(204,16,'Close ₹'+v,ink,'end',14);
+ }
+});
+const historyBars=[
+[903,910,901,909],[909,918,908,916],[916,917,910,911],[911,913,904,905],[905,907,900,902],
+[902,909,901,908],[908,914,906,912],[912,915,908,910],[910,912,905,906],[906,909,901,904],
+[904,907,902,906],[906,908,901,903],[903,907,902,905],[905,909,904,907],[907,914,906,910]];
+const examples=[
+ [[[910,911,904,905],[905,907,900,902]],[
+ [15,'Has the green candle finished above the line?','The wick reached ₹914, above the line at ₹911.50. The body ended at ₹910. Green tells us it finished above its ₹907 open.'],
+ [16,'Look at the latest body. Was there a recovery above resistance?','Day 16 finished at ₹905, below both yesterday’s close and today’s line at ₹911.'],
+ [17,'Has the price returned to a familiar area?','The low of ₹900 revisits the day 5 low. The close of ₹902 is above the low. Neither fact guarantees a bounce.']]],
+ [[[910,911,908,909],[909,915,908,914],[914,918,912,917]],[
+ [15,'Day 15 is identical to A. Must the same decline follow?','No. You know where the candle ended, but the next orders have yet to arrive.'],
+ [16,'How far did the close move this time?','It slipped ₹1 to ₹909. Compare that with the ₹5 drop in A. It still closed below the line.'],
+ [17,'Did just the tip of the candle cross?','The close is ₹914. The line for day 17 sits at ₹910.50, so the body finished ₹3.50 above it.'],
+ [18,'Was any part of the new candle below the line?','Even the low of ₹912 exceeded the line at ₹910. The last two closes are above the line. That’s all we can establish so far.']]]];
+let company=0,stage=0,zoom=false;
+function renderCase(){
+ const [more,list]=examples[company],[n,ask,answer]=list[stage];
+ const data=historyBars.concat(more).slice(0,n),first=zoom?n-5:0,total=zoom?5:18;
+ const w=innerWidth<640?360:700,H=288,step=(w-68)/total,x=i=>9+step*(i-first+.5),y=v=>235-(v-899)*10;
+ const target=$('casePlot');target.setAttribute('viewBox','0 0 '+w+' '+H);
+ let svg='';
+ for(const p of [900,905,910,915,920])svg+=line(5,y(p),w-58,y(p),grid,1,'3 4')+label(w-2,y(p)+5,'₹'+p,ink,'end',14);
+ for(let i=first;i<n;i++)svg+=stick(x(i),y,...data[i],Math.min(43,step*.6));
+ const limit=i=>918.5-.5*i;
+ svg+=line(x(first),y(limit(first)),x(first+total-1),y(limit(first+total-1)),ink,1.9,'5 4');
+ const last=data[n-1][3];
+ svg+=dot(x(n-1),y(last),5,gold)+label(6,268,'Day '+(first+1),ink,'start',14)+label(w-60,268,'Day '+n+' · ₹'+last,ink,'end',14);
+ target.innerHTML=svg;target.setAttribute('aria-label','Day '+n+' high ₹'+data[n-1][1]+', close ₹'+last+', resistance ₹'+limit(n-1));
+ $('caseNote').textContent=ask;$('observation').textContent=answer;$('observation').parentElement.open=false;
+ $('stage').textContent=(stage+1)+' of '+list.length;$('prevCase').disabled=!stage;
+ $('nextCase').textContent=stage===list.length-1?(company?'Restart ↺':'Try B →'):'Next chart →';
+ $('zoom').setAttribute('aria-pressed',String(zoom));$('zoom').textContent=zoom?'Full chart':'Last 5 days'
+}
+bindTabs('company',i=>{company=i;stage=0;renderCase()});
+$('prevCase').onclick=()=>{if(stage)stage--;renderCase()};
+$('nextCase').onclick=()=>{if(++stage===examples[company][1].length){stage=0;company=1-company;mark($('company'),company)}renderCase()};
+$('zoom').onclick=()=>{zoom=!zoom;renderCase()};renderCase();window.addEventListener('resize',renderCase);
+const checks=[
+['1. Five shares wait at ₹410 and three at ₹412. You buy exactly five. What is the last trade?',['₹410','₹411','₹412'],0,'All five trade at ₹410. ₹412 is the next offer. No one has traded there yet.'],
+['2. Buyers want two shares at ₹75 and nine at ₹74. You sell seven immediately. How many shares trade at ₹74?',['Two','Five','Seven'],1,'Two go to the highest bidder at ₹75. The other five trade at ₹74. The volume is seven.'],
+['3. A candle opens at ₹50, reaches ₹54 and ₹48, and closes at ₹52. Which extreme came first?',['₹54 first','₹48 first','Can’t tell'],2,'Both 50 → 54 → 48 → 52 and 50 → 48 → 54 → 52 produce this candle. You would need a finer record to tell.']];
+function quiz(){
+ const scores=[false,false,false];$('questions').replaceChildren();$('score').textContent='0 of 3 correct';
+ checks.forEach(([prompt,answers,key,why],i)=>{
+ const box=document.createElement('div');box.className='check';box.innerHTML='<p>'+prompt+'</p><div class="row"></div><div role="status" class="explain"></div>';
+ const options=box.querySelector('.row');const order=answers.map((_,j)=>j);for(let t=order.length-1;t>0;t--){const r=Math.floor(Math.random()*(t+1));[order[t],order[r]]=[order[r],order[t]]}order.forEach((j,pos)=>{const answer=answers[j];const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{mark(options,pos);scores[i]=j===key;box.lastElementChild.textContent=(scores[i]?'Correct. ':'Look again. ')+why;$('score').textContent=scores.filter(Boolean).length+' of 3 correct'};options.append(b)});
+ $('questions').append(box)})
+}
+$('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()};quiz();
+
+(() => {
+ const days=$('averageDays'),plot=$('averageChart');
+ function redraw(){
+  const n=Number(days.value),x=i=>54+i*55,y=p=>137-(p-900)*7;
+  let svg=line(54,53,335,53,grid)+line(54,137,335,137,grid)
+    +label(0,58,'₹912',ink,'start',15)+label(0,142,'₹900',ink,'start',15)
+    +label(54,22,'● Close',up,'start',15)+label(161,22,'◇ 3-day average',ink,'start',15);
+  for(let i=0;i<6;i++)svg+=label(x(i),173,'D'+(i+1),ink,'middle',15);
+  for(let i=0;i<=n+2;i++){
+   const price=i<3?900:912;
+   if(i)svg+=line(x(i-1),y(i<4?900:912),x(i),y(price),up,3);
+   svg+=dot(x(i),y(price),4,up);
+   if(i<2)continue;
+   const mean=900+4*(i-2);
+   if(i>2)svg+=line(x(i-1),y(mean-4),x(i),y(mean),ink,2,'5 4');
+   svg+='<path d="M'+x(i)+' '+(y(mean)-7)+'l7 7 -7 7 -7 -7Z" fill="none" stroke="'+ink+'" stroke-width="2"/>';
+  }
+  plot.innerHTML=svg;
+  const msg='Day '+(n+3)+' · '+n+(n===1?' day':' days')+' at ₹912. Close ₹'+(n?912:900)+'. Average = ('+[900,900,900,912,912,912].slice(n,n+3).join(' + ')+') ÷ 3 = ₹'+(900+n*4)+'.';
+  plot.setAttribute('aria-label',msg);$('averageResult').textContent=msg;
+ }
+ days.oninput=redraw;redraw();
+})();
+</script>
+</html>
