@@ -4,14 +4,19 @@ import { Script } from 'node:vm';
 
 const root = new URL('../tutorial/pages/', import.meta.url);
 const pages = new Map();
+const assets = new Set(["course.js","market.js","rules.js","replay.js"]);
 for (const file of readdirSync(root, { withFileTypes: true })) {
-  assert(file.isFile() && /^(?:index|\d\d-[a-z0-9-]+)\.html$/.test(file.name),
+  if (file.isFile() && assets.has(file.name)) {
+    new Script(readFileSync(new URL(file.name, root), 'utf8'), {filename: file.name});
+    continue;
+  }
+  assert(file.isFile() && /^(?:index|replay|\d\d-[a-z0-9-]+)\.html$/.test(file.name),
     'Unexpected file in the published directory: ' + file.name);
   pages.set(file.name, readFileSync(new URL(file.name, root), 'utf8'));
 }
 assert(pages.has('index.html'), 'Missing course index');
 const index = pages.get('index.html');
-const lessons = [...pages.keys()].filter(name => name !== 'index.html').sort();
+const lessons = [...pages.keys()].filter(name => /^\d/.test(name)).sort();
 assert(lessons.length > 0, 'Missing chapters');
 let links = 0;
 for (const [i, name] of lessons.entries()) {
@@ -23,8 +28,13 @@ for (const [i, name] of lessons.entries()) {
   }
 }
 for (const [name, html] of pages) {
-  assert(!/file:\/\/|\/Users\/|localhost:|data:image\/|<script[^>]+\bsrc=/i.test(html),
+  assert(!/file:\/\/|\/Users\/|localhost:|data:image\//i.test(html),
     'Check local paths, embedded images or remote scripts in ' + name);
+  for (const [, src] of html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)) {
+    assert(assets.has(src), 'Unexpected script source ' + src);
+    readFileSync(new URL(src, root));
+  }
+  assert(html.includes('src="course.js"'), name + ' needs progress tracking');
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   assert(scripts.length, 'Missing interactivity in ' + name);
   for (const [, js] of scripts) new Script(js, { filename: name });

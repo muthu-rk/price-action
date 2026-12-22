@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check pages, links and scripts
-        run: node scripts/check-site.mjs
+        run: node scripts/check-site.mjs && node scripts/check-replay.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
