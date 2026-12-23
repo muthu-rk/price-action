@@ -152,12 +152,15 @@ details{scroll-margin-top:92px}.guide p{max-width:82ch}.deck .card:first-child{p
 table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--mono)}th,td{padding:8px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
 [hidden]{display:none!important}.scroll{overflow-x:auto}a{overflow-wrap:anywhere}form fieldset{padding:0;border:0;min-width:0;margin:0}form label{margin-bottom:12px}fieldset:disabled{opacity:.8}
 @media(max-width:830px){.deck{grid-template-columns:1fr}.deck .card:first-child{position:static}.card{padding:16px}.nav>.row{gap:10px}#history{width:calc(100% + 18px);margin-left:-9px}}
+#volumeTest{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#volumeTest>*+*,#starter p{margin-top:12px}
+#volumeTest h3{font-size:24px}#rationale{white-space:pre-line}
 </style>
 <header><div class="nav"><a class="brand" href="index.html">← Price Action Lab</a><div class="row"><a class="indexLink" href="#record">Journal</a><select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
 <main id="top">
 <div class="kicker">Field practice <i></i> Historical prices · Paper fills</div>
 <h1>Read the <em>chart.</em></h1>
-<p class="lead">Only the first 18 sessions are visible. Find the range, compare volume and decide whether a setup qualifies. Commit before you see the next five sessions.</p>
+<p class="lead">Can you follow a rule even when the next candle would make you wish you had done the opposite? Read 18 sessions, make your decision and then uncover the next five. Your score depends on what you knew at the time.</p>
 <div class="row" style="margin-top:18px"><a href="#rules">How to score a chart</a><a href="#data">Use your own CSV</a><a href="#experiment">Test the rules</a></div>
 <div class="deck">
 <section class="card" id="chart">
@@ -167,12 +170,17 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <label for="inspect">Inspect one session · use the slider or tap a candle</label>
 <input type="range" id="inspect" min="0" max="17" value="17">
 <div class="spread"><label><input type="checkbox" id="bands"> Show prior high and low</label><button id="fresh">New chart ↻</button></div>
-<p class="small">The two groups of six candles before the gold marker set the levels. The marker is the decision day. The bars below show shares traded. The dashed line is the previous 12-day average volume.</p>
+<p class="small">The first five candles give context. Compare the next two blocks of six, then read the gold decision candle. The bars underneath count shares traded. The dashed line across them is the average for those 12 earlier sessions.</p>
 <details><summary>See the daily numbers</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th></tr></thead><tbody id="values"></tbody></table></div></details>
 </section>
 <form class="card" id="pick">
 <h3>Your read</h3>
-<p class="small">Use the <a href="#rules">scoring rules</a>. A pass can be the best answer. The two halves exclude the decision candle.</p>
+<p class="small">Which way did the highs and lows move? Was the gold day busier than usual? Choose the plan whose conditions fit, or wait. You get one point for each of these three observations.</p>
+<details id="starter"><summary>First time? Walk through an example</summary>
+<p>Imagine the two six-day blocks have highs of 100 and 104, and lows of 90 and 92. Both extremes have moved up. On the gold day, price opens at 103, touches 106 and closes at 105. Volume is 80,000 against an average of 50,000.</p>
+<p>Here the green candle closed above 104 on unusually high activity. That fits this exercise’s long breakout test. If it had closed at 103 instead, only the wick would have crossed. The volume would be just as high. What would be missing?</p>
+<p>Use the candle’s close to judge whether the break held through the session. Whether it lasts another day is a separate question.</p></details>
+<p class="small"><a href="#rules">Exact rules for the six plans</a> · <a href="07-strategy-lab.html">Review the setups</a></p>
 <fieldset id="decide">
 <label>Structure<select id="structure" required><option value="">Choose structure</option><option value="1">Higher high and low</option><option value="-1">Lower high and low</option><option value="0">Mixed or flat</option></select></label>
 <label>Decision volume<select id="activity" required><option value="">Compare with average</option><option value="1">Above average</option><option value="0">At or below average</option></select></label>
@@ -181,12 +189,17 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <button class="primary">Check my read →</button>
 </fieldset>
 <div id="verdict" role="status"></div><p id="rationale"></p>
+<div id="volumeTest" hidden>
+<h3>Change just the volume</h3><p id="volumeQuestion"></p>
+<div class="row" id="volumeAnswers"><button type="button">Plan changes</button><button type="button">Same plan</button></div>
+<p id="volumeAnswer" class="explain" role="status"></p>
+</div>
 </form>
 </div>
 <section id="planning" class="card" hidden>
 <div class="tag">Before the reveal</div><h2 id="planName"></h2><p id="terms"></p>
 <div class="inputs" id="estimates"><label>Cash cap<input id="cash" type="number" min="0" max="10000000" step="0.01" value="5000"></label><label>Loss budget<input id="loss" type="number" min="0" max="1000000" step="0.01" value="100"></label><label>Costs / share<input id="fees" type="number" min="0" max="1000" step="0.01" value="0.10"></label><label>Your share count<input id="shares" type="number" min="0" max="10000000" step="1" placeholder="Optional"></label></div>
-<p class="small" id="hint">Estimate the largest whole position allowed by cash and risk, including round-trip friction. The replay uses the calculated size. Select zero loss budget to model a pass.</p>
+<p class="small" id="hint">How many shares could you afford? How many fit the loss budget if the stop fills as planned? Enter your estimate of the smaller number. Costs include buying and selling once per share. The replay uses the calculated size. Use a zero loss budget to sit out.</p>
 <div class="row"><button id="stepDay" class="primary">Reveal one day →</button><button id="finish">Reveal all five</button></div>
 <div id="walk" hidden><svg id="after" class="plot" style="max-width:460px;margin:auto" viewBox="0 0 360 206" role="img" aria-label="Signal and the sessions revealed so far"></svg><p class="small" style="text-align:center" id="walkKey"></p></div>
 <div id="review" class="explain" role="status"></div>
@@ -204,14 +217,14 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <details class="card"><summary>Entry, stop, size and exit assumptions</summary>
 <p>Long orders trigger one cent or paise above the completed candle’s high. Shorts trigger one below its low. Range and pullback stops sit one unit beyond the opposite wick. A non-positive target or stop is ineligible. All ratios are gross. Divide the loss budget by the stop distance plus round-trip cost. Divide the cash cap by entry. Round both down and take the smaller count. Short trades use the same notional cap and assume borrowing is possible.</p>
 <p>The order lasts one day. Skip if it opens through entry. Otherwise assume a fill at the trigger if touched. If the day could have touched both entry and stop in either order, assume entry then stop. If a stop and target compete, use the stop first unless the open establishes the order. A later gap through a stop exits at the open. Favourable gaps get only the target price.</p>
-<p>On a pullback take half at the target, rounded up. Once that happens, trail the rest one unit beyond each newly confirmed three-candle swing, moving only in your favour. The middle low must be below both neighbours for a long, and the reverse applies to a short. Use only post-signal bars, update after the close and exit any remaining shares on day five. Net results deduct one round-trip cost per closed share.</p>
+<p>On a pullback take half at the target, rounded up. Once that happens, trail the rest one unit beyond each newly confirmed three-candle swing, moving only in your favour. The middle low must be below both neighbours for a long, and the reverse applies to a short. Use only bars after the decision, update after the close and exit any remaining shares on day five. Net results deduct one round-trip cost per closed share.</p>
 <p>Daily candles cannot establish precise fills, queue position or event sequence. The model ignores dividends, funding, taxes beyond the entered costs, short availability and changing spreads. A live loss can exceed the budget. See <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14">Investor.gov on order types</a> and <a href="https://www.cmegroup.com/education/courses/trade-and-risk-management/proper-position-size">CME Group on position sizing</a>.</p></details>
 <a href="#chart">Return to the chart ↑</a></section>
 <section class="part" id="experiment"><div class="kicker">Historical test</div><h2>How often did the rule qualify?</h2>
-<p>Test every eligible decision day from the 18th session through five days before the end. Each signal is simulated separately. Overlapping windows share price movements and may reuse the same capital, so the average is per filled example. It cannot tell you a portfolio return.</p>
+<p>The practice queue deliberately shows extra setups. To find out how often they actually appeared, test every eligible decision day from the 18th session through five days before the end. Each signal is simulated separately. Overlapping windows share price movements and may reuse the same capital, so the average is per filled example. It cannot tell you a portfolio return.</p>
 <div class="card"><div class="inputs"><label>Cash cap<input type="number" id="testCash" min="0" max="10000000" step=".01" value="5000"></label><label>Loss budget<input type="number" id="testLoss" min="0" max="1000000" step=".01" value="100"></label><label>Round-trip / share<input type="number" id="testCost" min="0" max="1000" step=".01" value="0.10"></label></div>
 <div class="row"><button id="test" class="primary">Run historical test</button></div><div id="summary" role="status"></div><div class="scroll" id="results"></div></div>
-<p>Change only friction and rerun. Which apparent advantage disappears? A row with zero signals means the rules found none. A small count is weak evidence. The bundled data was inspected during development. Use a separate period you have never examined for a fresh test.</p></section>
+<p>Raise only the round-trip cost, then rerun. Did the signals change? What happened to size and net results? A row with zero signals means the rules found none. A small count is weak evidence. The bundled data was inspected during development. Use a separate period you have never examined for a fresh test.</p></section>
 <section class="part" id="data"><h2>Change the market</h2><p id="source"></p>
 <p>Built-in daily data covers 506 Apple sessions from 17 February 2015 to 16 February 2017. The <a href="https://github.com/plotly/datasets/blob/6a88de1c9a95f0019566d3b568eb26444feda686/finance-charts-apple.csv">Plotly sample</a> uses USD. We use its open, high, low and close rounded to cents and its volume, excluding the adjusted-close field. Charts use historical observations. Decisions and fills are simulated.</p>
 <details class="card"><summary>Load your own daily prices</summary>

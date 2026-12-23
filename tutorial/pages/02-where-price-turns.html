@@ -152,8 +152,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <svg id="turnplot" class="labplot" role="img"></svg>
 <div class="tabs" id="turns"><button aria-pressed="true">No hints</button><button>First turn</button><button>Show all turns</button></div>
 <div class="explain under" id="turnNote" role="status"></div></div>
-<div class="copy"><p>On day 3 the lowest trade was ₹902. Six days later the price reached ₹899, then climbed away. On day 15 it turned at ₹901. <strong>None of those three lows was ₹900.</strong> An exact-price rule would miss the similarity.</p>
-<p>Traders call an area where declines have repeatedly stalled and reversed <strong>support</strong>. It gives you a place to look when the price falls again. The three turns tell you where earlier declines ended. They don’t tell you whether anyone still wants to buy there.</p>
+<details class="copy"><summary>Check the three wick tips</summary><p>On day 3 the lowest trade was ₹902. Six days later the price reached ₹899, then climbed away. On day 15 it turned at ₹901. <strong>None of those three lows was ₹900.</strong> An exact-price rule would miss the similarity.</p></details><div class="copy">
+<p>Traders call an area where declines have repeatedly stalled and reversed <strong>support</strong>. It gives you a place to look when the price falls again. Those turns tell you where earlier declines ended. They don’t tell you whether anyone still wants to buy there.</p>
 <details><summary>What could make price turn there?</summary><p>Remember the waiting orders in <a href="01-why-price-moves.html#lab">Chapter 1</a>. Suppose buyers have orders for 800 shares at ₹900. An immediate sale of 500 shares can trade entirely there. If buyers then take higher offers, the last price rises.</p><p>Change the waiting quantity to 100 shares and the next bid to ₹897 for 400 shares. The same sale now reaches ₹897. In a real market people can also cancel orders. The chart alone cannot recover the old order book or identify those buyers.</p></details></div></section>
 <section class="part" id="depth"><div class="copy"><div class="kicker">02 <i></i> Mark the area</div><h2>How wide should the mark be?</h2>
 <p>Start with the lowest of the three wick tips at ₹899. Where would you place the upper edge to include all three, with no extra space? Try to get the narrowest possible band.</p></div>
@@ -164,8 +164,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div><label class="spread" for="hi">Upper edge <output id="hiText"></output></label><input type="range" id="hi" min="894" max="910" value="900"></div></div>
 <div class="spread"><strong id="count"></strong><button id="solve">Show a worked answer</button></div>
 <div class="explain under" id="rangeNote" role="status"></div></div>
-<div class="copy"><p>₹902 − ₹899 gives a width of ₹3. Traders sometimes call this area a <strong>support box</strong>. We’re using the smallest band around three selected lows as a drawing exercise. Another reader might use closing prices or allow more room for day-to-day swings.</p>
-<p>For a fair test, write down how you chose your edges while the future is hidden. If a later close falls below the band, moving the lower edge down afterwards would erase the very evidence you wanted to test.</p></div></section>
+<details class="copy"><summary>Compare your band and reasoning</summary><p>₹902 − ₹899 gives a width of ₹3. Traders sometimes call this area a <strong>support box</strong>. We’re using the smallest band around three selected lows as a drawing exercise. Another reader might use closing prices or allow more room for day-to-day swings.</p>
+<p>For a fair test, write down how you chose your edges while the future is hidden. If a later close falls below the band, moving the lower edge down afterwards would erase the very evidence you wanted to test.</p></details></section>
 <section class="part" id="form"><div class="copy"><div class="kicker">03 <i></i> The fourth visit</div><h2>What would change your mind?</h2>
 <p>Keep ₹899–₹902 fixed for both replays. On day 19, ABC opens at ₹908, trades as high as ₹909 and falls to ₹897. That’s ₹2 below the lower edge. Can you already say where the day will finish?</p>
 <p>Both versions have the same first 18 days and the same day 19 open, high and low. Change only the close. Watch the bottom of the red body.</p></div>
@@ -176,8 +176,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <details class="under"><summary>See the two finished candles together</summary>
 <div class="pair"><figure><strong>A · Close ₹904</strong><svg class="plot" id="recover" role="img"></svg><figcaption>Only the wick extends below the band. The close is ₹2 above its upper edge.</figcaption></figure>
 <figure><strong>B · Close ₹898</strong><svg class="plot" id="fail" role="img"></svg><figcaption>The body ends ₹1 below the lower edge. The day finished outside the band.</figcaption></figure></div></details></div>
-<div class="copy"><p>Both candles are red because both closes are below the ₹908 open. Yet one recovered above support and the other finished below it. Colour answers a question about the open. The zone answers a different question about location.</p>
-<div class="highlight"><strong>Try saying only what you saw.</strong> “ABC closed below the three previous lows” can be checked on chart B. “Tomorrow it will fall again” is a forecast. What would you need to see tomorrow to challenge it?</div></div></section>
+<details class="copy"><summary>Compare the two completed days</summary><p>Both candles are red because both closes are below the ₹908 open. Yet one recovered above support and the other finished below it. Colour answers a question about the open. The zone answers a different question about location.</p>
+<div class="highlight"><strong>Try saying only what you saw.</strong> “ABC closed below the three previous lows” can be checked on chart B. “Tomorrow it will fall again” is a forecast. What would you need to see tomorrow to challenge it?</div></details></section>
 <section class="part" id="practice"><div class="copy"><div class="kicker">04 <i></i> Mark the peaks</div><h2>What if the turns are at the top?</h2>
 <p>Turn the idea upside down. A rise stalls, the price falls away, and a later rise stalls nearby. A turning point at the top is a <strong>swing high</strong>. A region where rises repeatedly stalled is called <strong>resistance</strong>.</p>
 <p>Try both charts. Pick a band with the outline visible, then switch to candles to check the tips. Do you still agree with your choice?</p></div>
@@ -188,8 +188,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div class="tabs spaced" id="bandChoices"><button></button><button></button><button></button></div>
 <div id="result" class="explain" role="status"></div>
 <div class="row under"><button id="unmark">Clear marks</button><button id="showBox">Show a reference zone</button><button id="switchView" aria-pressed="false">Show candles</button></div></div>
-<div class="copy"><p>The weekly and daily charts cover different periods. In <strong>Weekly lows</strong>, choose <strong>Show candles</strong>. Near the right, several neighbouring candles reach into the same area. If price never moved away between them, we count that cluster as a single visit.</p>
-<p>On the daily chart, some peaks fall short of the red box. When comparing charts, check how much time each candle covers and how you counted visits. A closer look can turn one broad weekly turn into several daily ones.</p></div>
+<details class="copy"><summary>Compare the visits after trying both charts</summary><p>The weekly and daily charts cover different periods. In <strong>Weekly lows</strong>, choose <strong>Show candles</strong>. Near the right, several neighbouring candles reach into the same area. If price never moved away between them, we count that cluster as a single visit.</p>
+<p>On the daily chart, some peaks fall short of the red box. When comparing charts, check how much time each candle covers and how you counted visits. A closer look can turn one broad weekly turn into several daily ones.</p></details>
 </section>
 
 <section class="part" id="check"><div class="copy"><div class="kicker">05 <i></i> Test yourself</div><h2>Mark a fresh chart.</h2>

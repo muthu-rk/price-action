@@ -128,21 +128,31 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 
 .labplot{scroll-margin-top:95px}#zoneplot{cursor:crosshair}#introchart figcaption{margin-top:6px}
 @media(max-width:540px){#bandChoices button{flex:1 1 100px}.goals li{font-size:15px}.ready h3{font-size:27px}.labplot{width:calc(100% + 12px);margin-left:-6px}}
+#indicators .card>*+*,#indicators #rsiReveal>*+*,#indicators details p{margin-top:16px}
+#indicators .card{max-width:800px;margin:28px auto}
+#indicators .plot{display:block;max-width:480px;margin:16px auto}
+#indicators [hidden]{display:none!important}
+#indicators .tabs{flex-wrap:wrap}
+#indicators .tabs button{flex:1 1 auto}
+#indicators #rsiReadOut:empty{display:none}
+#indicators .explain{line-height:1.55}
+#indicators details summary{line-height:1.45}
+@media(max-width:540px){#indicators .plot{width:calc(100% + 16px);margin-left:-8px}#indicators .tabs button{padding:10px 11px;font-size:14px}}
 </style>
 <header><div class="nav">
 <a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
 <div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
-<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#lab">01 · Match an order</a><a href="#depth">02 · Compare two markets</a><a href="#form">03 · Build a candle</a><a href="#practice">04 · Replay two paths</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#lab">01 · Match an order</a><a href="#depth">02 · Compare two markets</a><a href="#form">03 · Build a candle</a><a href="#practice">04 · Replay two paths</a><a href="#indicators">05 · Moving averages</a><a href="#rsi-lab">RSI and the next close</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
 <select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
 <main id="top">
 <section class="hero">
 <div><div class="kicker">Chapter 01 <i></i> Market mechanics</div>
 <h1>Why does the<br><em>price move?<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1>
 <p class="lead">Every share bought is also a share sold. If those numbers always match, how can the price go up?</p>
-<div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 10 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 15 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
 <figure id="introchart"><svg id="heroPlot" viewBox="0 0 480 274" class="plot" role="img" aria-label="Illustrative ABC Industries candles rise from around ₹890 to ₹900. The last candle closes at ₹900."></svg><figcaption><span>ABC INDUSTRIES</span><span>1 MIN · SIMULATED</span></figcaption></figure>
 </section>
-<section class="goals" aria-label="Learning goals"><h2>What you’ll learn</h2><ol><li>Explain why a price moves even when each share has a buyer and a seller.</li><li>Build a candle from trades and spot what it leaves out.</li><li>Tell a brief move above a line from a close above it.</li></ol></section><section class="card first" id="guess">
+<section class="goals" aria-label="Learning goals"><h2>What you’ll learn</h2><ol><li>Explain why a price moves even when each share has a buyer and a seller.</li><li>Build a candle from trades and spot what it leaves out.</li><li>Compare a close with a price level and test what two indicators can tell you.</li></ol></section><section class="card first" id="guess">
 <div><div class="tag">Make a prediction</div>
 <h3>What will the sixth share cost?</h3>
 <p>One share is a small unit of ownership in ABC Industries. The last one sold for ₹900. You want six now. Sellers have listed their prices, and you take the cheapest shares first. Nobody changes their offer.</p>
@@ -153,8 +163,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <section class="part" id="lab">
 <div class="copy"><div class="kicker">01 <i></i> The order book</div><h2>Follow the six shares.</h2>
 <p>Imagine three people waiting to sell. Meera offers four shares at ₹900 each. Dev wants ₹901 for each of his three. Leela offers five at ₹902. A stock exchange is a marketplace that pairs buy and sell orders. It keeps a list of waiting orders called the <strong>order book</strong>.</p>
-<p>You ask to buy immediately at the best available prices. That’s a <strong>market order</strong>. The exchange matches your first four shares with Meera. You still need two, so Dev sells you two at ₹901.</p>
-<p>You bought six. Meera and Dev sold six between them. One buyer, two sellers, and the price went <em>up</em>. The number on the screen is the <strong>last traded price</strong> — the price of the most recent match.</p></div>
+<p>You ask to buy immediately at the best available prices. That’s a <strong>market order</strong>. The last traded price is the price of the most recent match. Watch whose offer sets it each time.</p><details><summary>Check the six-share prediction</summary><p>The exchange matches your first four shares with Meera. You still need two, so Dev sells you two at ₹901.</p>
+<p>You bought six. Meera and Dev sold six between them. One buyer, two sellers, and the price went <em>up</em>. To buy all six you had to accept the next seller’s higher price.</p></details></div>
 <div class="card">
 <div class="spread"><h3>Match an order</h3><span class="pill">Simulation</span></div>
 <p class="small" style="margin-top:9px">Start with six. Step through one price at a time and watch the last trade.</p>
@@ -167,7 +177,7 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div class="metrics"><span>Last trade<b id="last"></b></span><span>Bought<b id="bought"></b></span><span>Sold<b id="sold"></b></span><span>Average price<b id="avg"></b></span></div>
 <div aria-live="polite"><div class="explain" id="message"></div><div id="tape"></div></div>
 </div>
-<div class="copy"><p>Why didn’t all six shares cost ₹901? Each seller received their listed price for the shares that traded. The total was 4 × ₹900 + 2 × ₹901 = ₹5,402. Divide by six and you get <strong>₹900.33 per share</strong> on average, rounded to the nearest paise.</p>
+<div class="copy"><details><summary>Why might the average cost differ from the last trade?</summary><p>Each seller received their listed price for the shares that traded. The total was 4 × ₹900 + 2 × ₹901 = ₹5,402. Divide by six and you get <strong>₹900.33 per share</strong> on average, rounded to the nearest paise.</p></details>
 <p>Try selling six instead. In this separate example, buyers wait at ₹900, ₹899 and ₹898. You get the highest available price first. Which buyer takes your sixth share?</p></div>
 </section>
 <section class="part" id="depth"><div class="copy"><div class="kicker">02 <i></i> Change one thing</div><h2>Can six shares move the price by zero?</h2>
@@ -191,18 +201,9 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div id="tickNote" role="status" class="explain" style="margin-top:16px"></div>
 </div>
 <div class="copy">
-<p>On path A, ₹902 came before ₹899. On path B, ₹899 came first. Both minutes opened at ₹900 and closed at ₹901. Their finished candles are identical.</p>
+<details><summary>What changed when the trades came in a different order?</summary><p>On path A, ₹902 came before ₹899. On path B, ₹899 came first. Both minutes opened at ₹900 and closed at ₹901. Their finished candles are identical.</p></details>
 <p><strong>What can a long upper wick tell you?</strong> A trade took place above both ends of the body. The minute ended below that high. The wick cannot tell you what percentage of traders were sellers or what the next candle will do.</p></div>
 </section>
-<section class="card" style="margin-top:32px">
-<h3>Does a line on the chart move the price?</h3>
-<p style="margin:14px 0">Imagine three days closing at ₹900. Today the last trade jumps to ₹912. What happens to the average of the last three closes? Move forward one day at a time. Each new day closes at ₹912.</p>
-<svg id="averageChart" class="plot" viewBox="0 0 360 192" role="img"></svg>
-<label for="averageDays">Days at ₹912</label><input type="range" id="averageDays" min="0" max="3" value="1">
-<div id="averageResult" class="explain" role="status"></div>
-<details style="margin-top:18px"><summary>Why does the line catch up?</summary>
-<p style="margin-top:12px">The three-day simple moving average drops the oldest close and gives the newest close one third of the weight. After the jump, the average can rise twice more while price stays flat. That delay is called <strong>lag</strong>.</p>
-<p style="margin-top:12px">An indicator summarises observations. It can help you see a trend, but several indicators calculated from the same closes can repeat the same evidence. A line near ₹900 does not tell you how many buyers are waiting there. Look for actual reactions when price returns to the area.</p></details></section>
 <section class="part" id="practice"><div class="copy"><div class="kicker">04 <i></i> Chart practice</div><h2>Can you read the last candle?</h2>
 <p>Here each candle covers one trading day. The dashed line marks a price where earlier rises stalled. Traders call this area <strong>resistance</strong>. Look at the last green candle in each chart. Both reached ₹912. Only the close changes.</p>
 <p>Which candle finished above ₹910? On a green day, the top of the body marks the close.</p></div>
@@ -221,7 +222,62 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <details class="under"><summary>Read the observation</summary><p id="observation" style="margin-top:10px"></p></details></div>
 <div class="copy"><details><summary>Compare the two outcomes</summary><p>In A, the price briefly traded above the line and returned below it. We call that <strong>rejection</strong>. In B, the first close below the line looked similar, but later days traded and closed above it. Staying above the area is evidence of <strong>acceptance</strong> over that period. Neither path predicts the next trade. You’ll test these ideas in <a href="05-breakouts.html">Chapter 5</a>.</p></details></div>
 </section>
-<section class="part" id="rsi-lab"><div class="copy"><div class="kicker">Explore <i></i> Indicators</div><h2>Can a high reading stay high?</h2><p>An indicator is a calculation from market data. RSI, short for relative strength index, summarises recent closing-price gains and losses on a scale from 0 to 100. A reading above 70 is often called overbought, but that label does not promise that the next price will fall. Predict what happens to both price and RSI as the next five simulated ABC closes appear.</p><p>This example uses 14 daily changes and Wilder smoothing. For the first reading, average gains and average losses are each the total over those 14 changes divided by 14. RSI = 100 × average gain ÷ (average gain + average loss). Each following day updates each average as (previous average × 13 + today’s gain or loss) ÷ 14. The example begins with a ₹100 close and changes of +2, +2, −1, +2, +1, +2, −1, +2, +1, +2, +1, −1, +2, +2. Those 14 changes give gains ₹19, losses ₹3 and RSI 86.36. An all-zero period would require a separately stated convention.</p></div><div class="card"><p>Before advancing, choose your prediction.</p><div class="tabs" id="rsiGuess"><button type="button">Price must fall next</button><button type="button">RSI can stay above 70</button></div><p id="rsiGuessOut" aria-live="polite">Choose a prediction, then step through the invented closes.</p><svg class="labplot" id="rsiPlot" viewBox="0 0 360 230" role="img" aria-label="Simulated ABC daily close and calculated RSI after each step"></svg><button type="button" id="rsiAdvance" disabled>Reveal next close</button> <button type="button" id="rsiReset">Reset</button><p id="rsiResult" class="explain" aria-live="polite"></p><details><summary>See the calculation for the first revealed day</summary><p>The next change is +₹2. The initial gain average is 19/14 and loss average is 3/14. The next averages are ((19/14) × 13 + 2) / 14 and ((3/14) × 13 + 0) / 14. Their RSI is approximately 87.58. Each subsequent point uses the same smoothing on the actual revealed change. Values are rounded for display.</p></details><p>Repeated high readings describe this history. They can persist in a strong rise and do not prove what the next candle will do. This is an invented path, not a trading rule or a prediction.</p></div></section><section class="part" id="check"><div class="copy"><div class="kicker">05 <i></i> Test yourself</div><h2>Can you explain a new chart?</h2>
+<section class="part" id="indicators">
+<div class="copy"><div class="kicker">05 <i></i> Reading indicators</div>
+<h2>What does a line add to the candles?</h2>
+<p>Imagine covering the candles and leaving just one line on the screen. A friend points to its rising end and says, “The price is still going up.” What would you check before agreeing?</p>
+<p>A chart can turn a list of closing prices into another number. Traders call that number an <strong>indicator</strong>. First we’ll test what a rising line says about <em>today</em>. Then we’ll test a claim about <em>tomorrow</em>.</p></div>
+<div class="card" id="meanLab">
+<h3>Can the average rise while price stands still?</h3>
+<p>ABC closed at ₹900 for three days, then jumped to ₹912. The solid line marks each close. The dashed line adds the last three closes and divides by three. That gives the <strong>three-day moving average</strong>.</p>
+<p>On day 4 the last three closes are ₹900, ₹900 and ₹912. Their average is ₹904. Suppose day 5 closes at ₹912 again. Where will the average land?</p>
+<div class="tabs" id="meanGuess"><button>₹904</button><button>₹908</button><button>₹912</button></div>
+<svg id="averageChart" class="plot" viewBox="0 0 360 192" role="img"></svg>
+<label for="averageDays">Days at ₹912</label><input type="range" id="averageDays" min="0" max="3" value="1">
+<div id="averageResult" class="explain" role="status"></div>
+<p id="meanNote" aria-live="polite">Choose an answer or move the slider to check which three closes are included.</p>
+<details id="meanLesson"><summary>Why the line takes time to catch up</summary>
+<p>Each day, one price falls out of the calculation and a new one takes its place. On day 5 an old ₹900 leaves and another ₹912 comes in. That adds ₹12 to the total, or ₹4 to the average. The same thing happens on day 6.</p>
+<p>The line smooths out short jumps, which can make a trend easier to see. The delay is called <strong>lag</strong>. Check the closes before treating a rising average as evidence of a fresh rise.</p></details>
+</div>
+<div class="copy" id="rsi-lab" style="scroll-margin-top:100px">
+<div class="kicker">One more test <i></i> Momentum</div>
+<h2>“Overbought.” Must the price fall?</h2>
+<p>Now test a stronger claim. Can a calculation based on past trades tell us which way tomorrow’s orders will move price? On a different stretch of ABC’s chart, the stock closes at <strong>₹116</strong>. The screen reads <strong>RSI 86.36</strong>. A friend says, “It’s gone up too far. Tomorrow it has to fall.” Is that a conclusion the number can support?</p>
+<p>RSI stands for <strong>relative strength index</strong>. It compares the size of recent gains with the size of recent losses from one close to the next. It runs from 0 to 100. Bigger gains relative to losses push the reading higher. Traders often call readings above 70 <strong>overbought</strong>.</p>
+<p>In the last 14 daily changes, the upward moves added up to ₹19 and the downward moves to ₹3. Starting at ₹100, that puts ABC at ₹116. Which claim about the next close does that history justify?</p>
+</div>
+<div class="card" id="rsiCard">
+<div class="spread"><strong>Today · ₹116</strong><span class="pill">RSI 86.36</span></div>
+<div class="tabs" id="rsiGuess"><button>It must fall</button><button>It must rise</button><button>Either is possible</button></div>
+<p id="rsiGuessOut" role="status">Make a call first. Then compare two possible tomorrows with identical price history.</p>
+<div id="rsiReveal" hidden>
+<figure><svg id="rsiFork" role="img" class="plot" viewBox="0 0 360 212"></svg>
+<figcaption>Both versions of tomorrow open at ₹116, touch ₹119 and ₹113, and test the same ₹117 level. Only the close changes.</figcaption></figure>
+<p id="rsiWhy" class="explain"></p><p>A reading of 86.36 does not mean an 86% chance of a fall. Tomorrow’s orders have yet to arrive.</p>
+<p>Suppose earlier rises had stalled at ₹117. Which path actually closed above that level? Use the end of the body, then check the reading under each candle.</p>
+<div id="rsiRead" class="tabs"><button>Path A</button><button>Path B</button><button>Both</button></div>
+<p id="rsiReadOut" role="status"></p>
+<h3>Follow the next few closes</h3>
+<p>The paths now continue with different daily changes. Does either reading cross the dashed line at 70? If so, does that happen before or after the first fall?</p>
+<svg class="plot" id="rsiPlot" viewBox="0 0 360 272" role="img"></svg>
+<div class="row"><button id="rsiBack">← Back</button><button class="primary" id="rsiAdvance">Reveal next close →</button></div>
+<p id="rsiResult" class="explain" role="status"></p>
+</div>
+<div class="row"><button id="rsiSkip">Explore both paths</button><button id="rsiReset" hidden>Reset</button></div>
+<details id="rsiMath"><summary>How the two readings are calculated</summary>
+<p>The first 14 changes in rupees are +2, +2, −1, +2, +1, +2, −1, +2, +1, +2, +1, −1, +2, +2. Count each loss by its size. Divide total gains and total losses separately by 14, including zeroes on days with no gain or no loss.</p>
+<p>For the first reading, the common divisor cancels. RSI = 100 × 19 ÷ (19 + 3) = 86.36. This is a ratio of past changes.</p>
+<p>For later readings, Wilder’s smoothing gives the previous average a weight of 13 and the latest change a weight of 1. Divide their weighted sum by 14. Do this separately for gains and losses, then calculate 100 × average gain ÷ (average gain + average loss).</p>
+<p>With a ₹2 rise, the new gain average is (13 × 19/14 + 2) ÷ 14 and the loss average is (13 × 3/14 + 0) ÷ 14. RSI becomes 87.58. With a ₹2 fall, add 2 to the loss side instead. RSI becomes 78.66. The old gains still carry weight.</p></details>
+</div>
+<div class="copy"><details id="rsiLesson"><summary>What does this change when you read a chart?</summary>
+<p>RSI can tell you that recent gains have dominated. A strong rise can keep it above 70 for days. A down day can leave it above 70 too. The word “overbought” describes recent momentum. It cannot tell you what the company is worth or when the rise will end.</p>
+<p>Remember Meera’s shares. Tomorrow’s price depends on the orders that actually meet. Today’s RSI cannot show whether more sellers will appear at ₹117 or whether buyers will take every share offered there. Check what price does at that level. Even a close above it leaves the next day open.</p>
+<p>These two invented paths disprove “must fall” and “must rise.” They tell us nothing about how often either happens. Testing a probability needs many observations and a rule fixed in advance, as you’ll see in <a href="09-strategy-testing.html">Chapter 9</a>.</p></details>
+<p class="highlight">When a chart label catches your eye, ask which trades went into it. A candle, an average and RSI can all describe the same move. Counting them as three independent reasons can give you false confidence.</p></div>
+</section>
+<section class="part" id="check"><div class="copy"><div class="kicker">06 <i></i> Test yourself</div><h2>Can you explain a new chart?</h2>
 <p>These examples use fresh numbers. Say why before you choose. You can retry any question.</p>
 <div id="questions"></div>
 <div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
@@ -229,8 +285,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <details><summary>Compare your explanation</summary><p>Each share had a buyer and a seller. Once Meera’s four shares were gone, the remaining two had to trade with Dev at a higher price. That last match changed the displayed price.</p></details>
 <h3 style="margin-top:36px">A question for the next chapter</h3><p style="margin-top:10px">If a single candle hides the order of trades, what can a <em>sequence</em> of candles tell you about a stock that keeps returning to ₹900?</p>
 </div></section>
-<section id="recap" class="card recap"><div class="tag">Chapter 01 · Recap</div><h2>What you learned</h2><ul><li><strong>Price follows the last match.</strong> Six shares traded in both examples. The available quantity at ₹900 determined whether you needed the seller at ₹901.</li><li><strong>A candle keeps four prices.</strong> Two paths can share an open, high, low and close while reaching their extremes in a different order.</li><li><strong>A wick records a visit.</strong> In path A, the wick reached above resistance but the day closed below it. Path B later closed above its line.</li></ul><div class="spread"><a href="index.html">All chapters</a><a class="action" href="02-where-price-turns.html">Next · Where does price turn? →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 01 &nbsp; / &nbsp; Market mechanics</strong><a href="#top">Back to top ↑</a></div>
-<details><summary>Sources and further reading</summary><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI">Fidelity explains RSI and why readings can remain high during strong trends</a>.</p><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Fidelity explains the simple moving average</a>.</p>
+<section id="recap" class="card recap"><div class="tag">Chapter 01 · Recap</div><h2>What you learned</h2><ul><li><strong>Price follows the last match.</strong> Six shares traded in both examples. The available quantity at ₹900 determined whether you needed the seller at ₹901.</li><li><strong>A candle keeps four prices.</strong> Two paths can share an open, high, low and close while reaching their extremes in a different order.</li><li><strong>A wick records a visit.</strong> In path A, the wick reached above resistance but the day closed below it. Path B later closed above its line.</li><li><strong>Check the prices behind the line.</strong> A moving average can rise while the close stays flat. A high RSI means recent gains dominated losses. Tomorrow’s orders can still move price either way.</li></ul><div class="spread"><a href="index.html">All chapters</a><a class="action" href="02-where-price-turns.html">Next · Where does price turn? →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 01 &nbsp; / &nbsp; Market mechanics</strong><a href="#top">Back to top ↑</a></div>
+<details><summary>Sources and further reading</summary><p><a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi">StockCharts shows the calculation and smoothing steps</a>.</p><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI">Fidelity explains RSI and why readings can remain high during strong trends</a>.</p><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Fidelity explains the simple moving average</a>.</p>
 <p>The <a href="https://www.nseindia.com/static/products-services/equity-market-trading-system">NSE equity trading system</a> describes how incoming orders match the best waiting prices in the continuous market. See “Order Matching Rules”. The <a href="https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar">CME Group chart guide</a> explains candle bodies and wicks.</p>
 </details>
 <details><summary>What the simulation leaves out</summary><p>ABC Industries, its trades and the check questions are invented. The simulator freezes one side of the order book, combines quantities at each price and assumes immediate execution without fees. Each setting starts a fresh example. In a real market, orders can arrive or disappear between matches. The five trades in the candle example are selected prices from an invented minute.</p><p>The two paths illustrate possible outcomes without identifying who traded or proving a strategy. No control on this page connects to a broker.</p></details>
@@ -382,10 +438,91 @@ bindTabs('company',i=>{company=i;stage=0;renderCase()});
 $('prevCase').onclick=()=>{if(stage)stage--;renderCase()};
 $('nextCase').onclick=()=>{if(++stage===examples[company][1].length){stage=0;company=1-company;mark($('company'),company)}renderCase()};
 $('zoom').onclick=()=>{zoom=!zoom;renderCase()};renderCase();window.addEventListener('resize',renderCase);
-(function(){
- const changes=[2,2,-1,2,1,2,-1,2,1,2,1,-1,2,2,2,-1,2,1,2],closes=[100];changes.forEach(v=>closes.push(closes.at(-1)+v));let gain=19/14,loss=3/14,rsi=[100*gain/(gain+loss)];changes.slice(14).forEach(v=>{gain=(gain*13+Math.max(v,0))/14;loss=(loss*13+Math.max(-v,0))/14;rsi.push(100*gain/(gain+loss))});let step=0,guessed=false;
- function draw(){let out=line(45,20,45,95)+line(45,95,335,95)+line(45,120,45,195)+line(45,195,335,195);let py=v=>95-(v-115)*5,ry=v=>195-(v-60)*2;out+=label(21,24,'₹130',ink,'middle',11)+label(21,95,'₹115',ink,'middle',11)+label(20,125,'RSI',ink,'middle',11)+line(45,ry(70),335,ry(70),gold,1,'4 3')+label(26,ry(70)+4,'70',ink,'middle',11);for(let i=0;i<=step;i++){let x=60+i*52;out+=dot(x,py(closes[14+i]),4,up)+dot(x,ry(rsi[i]),4,ink);if(i){out+=line(x-52,py(closes[13+i]),x,py(closes[14+i]),up,2)+line(x-52,ry(rsi[i-1]),x,ry(rsi[i]),ink,2)}out+=label(x,215,'D'+(15+i),ink,'middle',11)}$('rsiPlot').innerHTML=out;$('rsiResult').textContent='Day '+(15+step)+' close ₹'+closes[14+step]+'; calculated RSI '+rsi[step].toFixed(2)+'. '+(step?'Change today ₹'+changes[13+step]+'. ':'Initial reading from 14 changes. ')+(step===5?'All six readings in this path remain above 70.':'');$('rsiAdvance').disabled=!guessed||step===5;}
- bindTabs('rsiGuess',function(i){guessed=true;$('rsiGuessOut').textContent=i?'Yes, a high RSI can persist. Step through to see this path.':'A high RSI cannot tell us the next close. Step through this path to test that claim.';draw()});$('rsiAdvance').onclick=()=>{if(step<5)step++;draw()};$('rsiReset').onclick=()=>{step=0;guessed=false;mark($('rsiGuess'),-1);$('rsiGuessOut').textContent='Choose a prediction, then step through the invented closes.';draw()};draw();
+(() => {
+ const changes=[2,2,-1,2,1,2,-1,2,1,2,1,-1,2,2];
+ const gain=changes.reduce((sum,n)=>sum+Math.max(n,0),0)/14;
+ const loss=changes.reduce((sum,n)=>sum+Math.max(-n,0),0)/14;
+ const close=100+changes.reduce((sum,n)=>sum+n,0);
+ function pathAfter(deltas){
+   let g=gain,l=loss,price=close;
+   const values=[{price,rsi:100*g/(g+l)}];
+   for(const n of deltas){
+     price+=n;
+     g=(13*g+Math.max(n,0))/14;
+     l=(13*l+Math.max(-n,0))/14;
+     values.push({price,rsi:100*g/(g+l)});
+   }
+   return values;
+ }
+ const paths=[pathAfter([2,-1,2,1,2]),pathAfter([-2,-2,-2,1,-2])];
+ let day=1;
+ const colors=[up,down];
+ function compare(){
+   const y=p=>34+(119-p)*18;
+   let s='';
+   for(const p of [119,117,116,113]){
+     s+=line(51,y(p),350,y(p),p===117?ink:grid,1.2,'4 4')+label(44,y(p)+4,'₹'+p,ink,'end',14);
+   }
+   paths.forEach((path,i)=>{
+     const x=122+i*156,point=path[1];
+     s+=label(x,18,'Path '+(i?'B':'A'),ink,'middle',15)+stick(x,y,116,119,113,point.price,32);
+     s+=label(x,168,'Close ₹'+point.price,ink,'middle',15)+label(x,193,'RSI '+point.rsi.toFixed(2),ink,'middle',15);
+   });
+   $('rsiFork').innerHTML=s;
+   $('rsiFork').setAttribute('aria-label','Both open at ₹116, high ₹119, low ₹113. A closes at ₹118 with RSI 87.58. B closes at ₹114 with RSI 78.66.');
+ }
+ function render(){
+   const x=i=>56+i*54,py=v=>116-(v-108)*5.1,ry=v=>237-(v-50)*2.1;
+   let s=label(6,16,'Close',ink,'start',14)+label(6,143,'RSI',ink,'start',14);
+   for(const v of [108,116,124])s+=line(50,py(v),343,py(v),grid)+label(44,py(v)+4,'₹'+v,ink,'end',14);
+   for(const v of [50,70,90])s+=line(50,ry(v),343,ry(v),v===70?ink:grid,1.2,'4 4')+label(44,ry(v)+4,v,ink,'end',14);
+   for(let j=0;j<=5;j++)s+=label(x(j),263,j?'+'+j:'Now',ink,'middle',14);
+   paths.forEach((path,i)=>{
+     for(const [field,y] of [['price',py],['rsi',ry]]){
+       for(let j=0;j<=day;j++){
+         const cy=y(path[j][field]);
+         if(j)s+=line(x(j-1),y(path[j-1][field]),x(j),cy,colors[i],2.4,i?'6 3':'');
+         s+=dot(x(j),cy,3.6,j?colors[i]:ink);
+       }
+       s+=label(x(day)+9,y(path[day][field])+5,i?'B':'A',ink,'start',14);
+     }
+   });
+   $('rsiPlot').innerHTML=s;
+   const b=paths[1][day],a=paths[0][day];
+   const message='Day +'+day+' · A ₹'+a.price+' (RSI '+a.rsi.toFixed(2)+') · B ₹'+b.price+' (RSI '+b.rsi.toFixed(2)+'). ';
+   $('rsiPlot').setAttribute('aria-label',message+'A uses a solid line and B a dashed line.');
+   $('rsiResult').textContent=message+[
+     '', 'One rose and one fell. Earlier gains still outweigh losses in both.',
+     'B has fallen twice. The earlier gains still keep its reading above 70.',
+     'B moved below 70 only after the third fall. The first fall came earlier.',
+     'B gained ₹1 today. One rise cannot erase all the recent declines.',
+     'A stayed above 70 for all five days. Even its small drop on day +2 left the reading high.'
+   ][day];
+   $('rsiBack').disabled=day===1;$('rsiAdvance').disabled=day===5;
+ }
+ function reveal(i){
+   $('rsiGuessOut').textContent=[
+     'Test “must fall” against path A. What would just one higher close show?',
+     'Test “must rise” against path B. What would just one lower close show?',
+     'Compare the two closes to see how both directions fit the same starting number.',
+     'Compare the two closes. Start with the wick tips, then read the bodies.'
+   ][i];
+   $('rsiWhy').textContent='A added a ₹2 gain. B added a ₹2 loss. Earlier gains still dominate both calculations, so both readings stayed above 70. The same starting RSI allowed either outcome.';
+   $('rsiLesson').open=true;$('rsiReveal').hidden=false;$('rsiReset').hidden=false;$('rsiSkip').hidden=true;
+   day=1;mark($('rsiRead'),-1);$('rsiReadOut').textContent='';compare();render();
+ }
+ bindTabs('rsiGuess',reveal);
+ $('rsiSkip').onclick=()=>reveal(3);
+ bindTabs('rsiRead',i=>{
+   $('rsiReadOut').textContent=['Yes. A closed at ₹118.','B reached ₹119 but fell back to ₹114.','Both reached ₹119. Only A finished above ₹117.'][i]+' Check the close against the line. RSI alone cannot tell which body finished above it.';
+ });
+ $('rsiAdvance').onclick=()=>{if(day<5){day++;render()}};
+ $('rsiBack').onclick=()=>{if(day>1){day--;render()}};
+ $('rsiReset').onclick=()=>{
+   mark($('rsiGuess'),-1);$('rsiReveal').hidden=true;$('rsiReset').hidden=true;$('rsiSkip').hidden=false;
+   $('rsiLesson').open=false;$('rsiMath').open=false;$('rsiGuessOut').textContent='Make a call first. Then compare two possible tomorrows with identical price history.';
+   $('rsiGuess').firstElementChild.focus();
+ };
 })();
 const checks=[
 ['1. Five shares wait at ₹410 and three at ₹412. You buy exactly five. What is the last trade?',['₹410','₹411','₹412'],0,'All five trade at ₹410. ₹412 is the next offer. No one has traded there yet.'],
@@ -421,7 +558,18 @@ $('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()}
   const msg='Day '+(n+3)+' · '+n+(n===1?' day':' days')+' at ₹912. Close ₹'+(n?912:900)+'. Average = ('+[900,900,900,912,912,912].slice(n,n+3).join(' + ')+') ÷ 3 = ₹'+(900+n*4)+'.';
   plot.setAttribute('aria-label',msg);$('averageResult').textContent=msg;
  }
- days.oninput=redraw;redraw();
+ bindTabs('meanGuess',i=>{
+   days.value=2;redraw();$('meanLesson').open=true;
+   $('meanNote').textContent=[
+    'The close stayed flat. The three days in the average changed, though. A ₹900 dropped out and a ₹912 took its place, lifting the average by ₹4.',
+    'Yes. Replacing ₹900 with ₹912 adds ₹12 to the total. Spread over three days, that raises the average by ₹4.',
+    'One ₹900 close is still in the calculation. Move forward one more day to see when all three closes reach ₹912.'
+   ][i]+' This delay is called lag.';
+ });
+ days.oninput=()=>{
+  mark($('meanGuess'),-1);redraw();
+  $('meanNote').textContent=['Three equal closes give an average of ₹900.','The close jumps ₹12. Just one of three prices changed, so the average rises ₹4.','The close is unchanged. A ₹912 replaces a ₹900, so the average rises by another ₹4.','All three closes now equal ₹912. The average has caught up. This delay is called lag.'][Number(days.value)];
+ };redraw();
 })();
 </script>
 <script src="course.js"></script>

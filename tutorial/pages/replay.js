@@ -23,7 +23,8 @@
     $('instrument').textContent=ticker+' · Daily · '+(unit==='$'?'USD':'INR');
     $('source').textContent='Active series · '+ticker+' · '+rows.length+' sessions. The practice queue favours qualifying signals, mixes in passes and repeats only after exhaustion within this session. Use the full test for frequencies.';
     $('asof').textContent=rows[plan.i][0];
-    $('pick').reset();$('decide').disabled=false;
+    $('pick').reset();$('volumeTest').hidden=true;$('volumeAnswer').textContent='';
+    for(const button of $('volumeAnswers').children)button.removeAttribute('aria-pressed');$('decide').disabled=false;
     $('walk').hidden=true;$('planning').hidden=true;$('bands').checked=false;
     $('verdict').textContent=$('rationale').textContent=$('review').textContent=$('notice').textContent='';
     $('save').disabled=true;$('stepDay').disabled=$('finish').disabled=false;
@@ -65,18 +66,58 @@
       draw();
     };
     const [dt,o,high,low,c,v]=bars[focus];
-    $('readout').textContent=dt+' · Open '+cash(o)+' · High '+cash(high)+' · Low '+cash(low)+' · Close '+cash(c)+' · '+format(v)+' shares · Prior mean '+format(Math.round(plan.avg))+($('bands').checked?' · Levels '+cash(plan.floor)+' to '+cash(plan.top):'');
+    $('readout').textContent=dt+' · Open '+cash(o)+' · High '+cash(high)+' · Low '+cash(low)+' · Close '+cash(c)+' · '+format(v)+' shares · Decision baseline '+format(Number(plan.avg.toFixed(2)))+($('bands').checked?' · Levels '+cash(plan.floor)+' to '+cash(plan.top):'');
     chart.setAttribute('aria-label',$('readout').textContent+'. Full values follow in the daily table.');
     $('values').innerHTML=bars.map(b=>'<tr>'+b.map((v,j)=>'<td>'+(j===0?v:j===5?format(v):cash(v))+'</td>').join('')+'</tr>').join('');
   }
-  function explain(p){
+  function explain(p,guess){
+    const [,o,h,l,c,v]=rows[p.i];
     const halves=[rows.slice(p.i-12,p.i-6),rows.slice(p.i-6,p.i)];
-    const levels=halves.map(a=>cash(Math.max(...a.map(b=>b[2])))+' / '+cash(Math.min(...a.map(b=>b[3]))));
-    let why='High / low moved from '+levels[0]+' to '+levels[1]+'. Volume was '+format(rows[p.i][5])+' versus a mean of '+format(Math.round(p.avg))+'. ';
-    if(p.outside)return why+(p.kind===3?'A directional close cleared the old boundary with above-average volume.':!p.volume?'Price finished outside, but volume did not exceed the baseline.':'The body did not point in the direction of the break.');
-    if(!p.reversal)return why+'Inside the extremes, this candle misses the required wick or engulfing and close test.';
-    if(!p.kind)return why+(p.trend?'The reversal does not meet both the trend direction and the six-day pullback conditions.':'The reversal did not enter and reclaim the outer fifth.');
-    return why+(p.kind===1?'Reclaimed the range edge. ':'Reversal in a pullback. ')+'Gross reward / risk is '+p.ratio.toFixed(3)+' against '+(p.kind===1?'a strict > 2':'a ≥ 1.5')+' test. '+(p.id?'The plan qualifies.':'Pass on these prices.');
+    const highs=halves.map(a=>cash(Math.max(...a.map(b=>b[2]))));
+    const lows=halves.map(a=>cash(Math.min(...a.map(b=>b[3]))));
+    const trend=p.trend===1?'both rose':p.trend===-1?'both fell':'the extremes were mixed or flat';
+    const observations=[
+      (guess[0]===p.trend?'':'Check both extremes. ')+'Highs '+highs.join(' → ')+'. Lows '+lows.join(' → ')+'. So '+trend+'.',
+      (guess[1]===Number(p.volume)?'':'Exclude the gold day from the average. ')+format(v)+' shares '+(p.volume?'exceeded':'did not exceed')+' the earlier mean of '+format(Number(p.avg.toFixed(2)))+'.'
+    ];
+    let cause='';
+    if(p.outside){
+      cause='The close at '+cash(c)+(p.outside>0?' cleared '+cash(p.top):' fell below '+cash(p.floor))+'. ';
+      cause+=p.kind===3?'The body moved in that direction and volume cleared the baseline.':p.dir!==p.outside?'The candle body did not move in the direction of the break.':'Volume failed the activity test.';
+    }else if(!p.reversal){
+      cause='The close stayed within '+cash(p.floor)+'–'+cash(p.top)+'. ';
+      if(!p.dir)cause+='The open and close matched, so there is no directional body.';
+      else if(!p.strong)cause+='The close at '+cash(c)+' missed the '+(p.dir>0?'upper':'lower')+' third of the candle ('+cash(l)+'–'+cash(h)+').';
+      else cause+='The '+(p.dir>0?'lower':'upper')+' wick of '+cash(p.wick)+' is shorter than the '+cash(Math.abs(c-o))+' body, which did not engulf an opposite body either.';
+    }else if(!p.kind){
+      if(!p.trend)cause='A reversal shape alone is insufficient. This candle had to reach '+cash(p.level)+' and finish back '+(p.dir>0?'above':'below')+' it. Its low was '+cash(l)+', high '+cash(h)+' and close '+cash(c)+'.';
+      else if(p.trend!==p.dir)cause='The reversal points against the earlier structure. This pullback rule only goes with the trend.';
+      else cause='Check the pullback near '+cash(p.swing)+'. The wick must test that level or come within '+cash(p.width)+', respect the older extreme and close back toward the prior target. This candle missed at least one condition.';
+    }else{
+      cause=(p.kind===1?'Price reached the outer fifth and closed back across '+cash(p.level)+'. ':'The reversal followed a pullback near '+cash(p.swing)+'. ')+
+      'At '+cash(p.entry)+' the potential gain to '+cash(p.target)+' is '+cash((p.target-p.entry)*p.dir)+' per share. Risk to '+cash(p.stop)+' is '+cash(p.risk)+'. Their ratio is '+p.ratio.toFixed(3)+'. This rule needs '+(p.kind===1?'more than 2.':'at least 1.5.');
+    }
+    if(p.kind&&(p.target<=0||p.stop<=0))cause+=' This example would need a non-positive target or stop, so it is excluded.';
+    observations.push((guess[2]===p.id?'Your plan fits. ':'You chose '+names[guess[2]]+'. The rule gives '+names[p.id]+'. ')+cause);
+    return observations.join('\n\n');
+  }
+  function volumeExercise(p){
+    // Copy only visible history. Never change the underlying series or the scored trade.
+    const visible=rows.slice(p.i-12,p.i+1);
+    const altVolume=p.volume?Math.floor(p.avg):Math.floor(p.avg)+Math.max(1,Math.ceil(p.avg*.25));
+    visible[12]=[...visible[12].slice(0,5),altVolume];
+    const alt=read(visible,12);
+    $('volumeTest').hidden=false;
+    $('volumeQuestion').textContent='Keep every price fixed. Suppose '+format(altVolume)+' shares traded on the gold day instead of '+format(rows[p.i][5])+'. Would that change the plan from '+names[p.id]+'?';
+    for(const [index,button] of [...$('volumeAnswers').children].entries()){
+      button.onclick=()=>{
+        for(const b of $('volumeAnswers').children)b.setAttribute('aria-pressed',String(b===button));
+        const changed=alt.id!==p.id;
+        let reason='The close stayed within the prior extremes. Volume alone cannot create a breakout. The other two setups here use price conditions.';
+        if(p.outside)reason=changed?'The close and direction still pass. Moving across the volume threshold changes the breakout decision.':'The price or exit conditions already rule out this break. Changing activity alone cannot rescue it.';
+        $('volumeAnswer').textContent=(changed===(index===0)?'Correct. ':'Look again. ')+names[p.id]+' → '+names[alt.id]+'. '+reason+' The replay keeps the actual volume.';
+      };
+    }
   }
   $('pick').onsubmit=e=>{
     e.preventDefault();if(locked)return;
@@ -86,7 +127,7 @@
     const marks=guesses.map((n,j)=>n===actual[j]),n=marks.filter(Boolean).length;
     const line=marks.map((ok,j)=>['Structure','Activity','Setup'][j]+(ok?' ✓':' ×')).join(' · ');
     $('verdict').textContent=n+'/3 · '+line;
-    $('rationale').textContent=explain(p);
+    $('rationale').textContent=explain(p,guesses);volumeExercise(p);
     assessment=ticker+' '+rows[p.i][0]+' · '+line+'\nYour read · '+$('structure').selectedOptions[0].text+' · '+$('activity').selectedOptions[0].text+' · '+names[guesses[2]]+'\n'+$('reason').value.trim()+'\nRule · '+names[p.id]+' · '+$('rationale').textContent;
     window.dispatchEvent(new CustomEvent('lab-result',{detail:{id:'history',correct:n,total:3,marks}}));
     $('planning').hidden=false;
@@ -135,14 +176,15 @@
     const guess=$('shares').value;
     let text='Day '+days+' of 5 · '+rows[plan.i+days][0]+' closed at '+cash(rows[plan.i+days][4])+'.\n';
     if(plan.id)text+=(guess===''?'':Number(guess)===qty?'Size correct. ':'Your estimate was '+guess+'. ')+'Size '+qty+' shares · cash limit '+Math.floor(Math.round($('cash').value*100)/plan.entry)+' · risk limit '+Math.floor(Math.round($('loss').value*100)/(plan.risk+cost))+' · cost '+cash(cost)+' each.\n';
-    if(!r.filled)text+=r.note;
+    if(!r.filled)text+=!plan.id?'The rule said wait. This outcome was hidden at decision time.':!qty?'Even one share exceeds a limit. No simulated position.':r.note;
     else{
       text+='Assumed entry '+cash(plan.entry)+'. ';
       for(const f of r.log)text+='Day '+f.d+' · '+f.why+' · '+f.n+' at '+cash(f.px)+'. ';
       if(r.left)text+=r.left+' open · active stop '+cash(r.stop)+'. ';
       text+='Realised net '+cash(r.net)+'.';
-      if(r.uncertain)text+=' Intraday order unknown. We assumed the adverse sequence.';
+      if(r.uncertain)text+=' The day’s high and low include competing order levels. We cannot see which came first, so this example assumes the less favourable sequence.';
     }
+    if(days===5)text+='\nReview your original evidence. '+(r.filled?'Would you make the same decision if the result had the opposite sign?':plan.id?'The signal qualified. Which condition prevented a fill?':'Which condition was missing at the time? A later move cannot supply it retroactively.');
     $('review').textContent=text;drawOutcome();
     $('stepDay').disabled=$('finish').disabled=days===5;$('save').disabled=days!==5;
     $('stepDay').textContent='Reveal day '+Math.min(5,days+1)+' →';

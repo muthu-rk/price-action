@@ -92,10 +92,16 @@
     const n=80+Math.floor(Math.random()*100), k=2+Math.floor(Math.random()*6), yes=Math.random()<.5;
     const base=k*10, stop=n-k, gain=2*k+Number(yes);
     switch(chapter){
-      case 1:return ['An order buys '+(k+2)+' shares. Only '+k+' are offered at ₹'+n+', then ten at ₹'+(n+1)+'. Which price is the last trade?', '₹'+(n+1),'₹'+n,'The lowest offer covers '+k+' shares. The remaining two trade one rupee higher.'];
+      case 1:{
+        const level=n+1,close=n+(yes?2:-2);
+        return ['Yesterday RSI was 82. Today price opened at ₹'+n+', reached ₹'+(n+3)+' and closed at ₹'+close+'. A friend says the high RSI proved price would fall. What can the candle establish about ₹'+level+'?',
+          yes?'It closed above the level':'It crossed but closed below',
+          yes?'It crossed but closed below':'It closed above the level',
+          'The high reached ₹'+(n+3)+'. The close of ₹'+close+' was '+(yes?'above':'below')+' ₹'+level+'. '+(yes?'Here price rose despite the high RSI.':'A correct guess about one fall does not prove a forecasting rule.')];
+      }
       case 2:return ['Three separate declines turn at ₹'+(n-2)+', ₹'+n+' and ₹'+(n+1)+'. Which is the narrowest band containing all three tips?', '₹'+(n-2)+'–₹'+(n+1),'₹'+(n-1)+'–₹'+(n+2),'Start at the lowest tip and end at the highest. A later visit may still break through.'];
       case 3:return ['Highs rose from ₹'+(n+8)+' to ₹'+(n+12)+'. Lows moved from ₹'+n+' to ₹'+(n+(yes?3:-3))+'. What do these swings show?',yes?'Both rising':'Mixed structure',yes?'Mixed structure':'Both rising',yes?'Both highs and lows rose over this interval.':'The higher high conflicts with a lower low.'];
-      case 4:return ['After a '+(yes?'decline':'rise')+', a small body closes near the high with a lower wick four times the body. Which contextual label fits?',yes?'Hammer':'Hanging man',yes?'Hanging man':'Hammer','The lead-in changes the interpretation. The shape alone cannot establish a reversal.'];
+      case 4:return ['After a '+(yes?'decline':'rise')+', a small body closes near the high with a lower wick four times the body. Which contextual label fits?',yes?'Hammer':'Hanging man',yes?'Hanging man':'Hammer','The same lower wick is called a hammer after a decline and a hanging man after a rise. Neither guarantees a reversal.'];
       case 5:return ['Price trades above resistance at ₹'+n+' and closes at ₹'+(n+(yes?2:-2))+'. What is observable at that close?',yes?'Close beyond the level':'Return below the level',yes?'Return below the level':'Close beyond the level','Compare the close with ₹'+n+'. A later candle can change the interpretation.'];
       case 6:return ['A '+k+'-day rise trades '+base+'k shares in total. A two-day fall trades '+(yes?24:16)+'k. Which has higher daily activity?',yes?'The fall':'The rise',yes?'The rise':'The fall','The rise averages 10k shares per day and the fall '+(yes?12:8)+'k. Totals alone hide the different durations.'];
       case 7:return ['A range long has entry ₹'+n+', stop ₹'+stop+' and target ₹'+(n+gain)+'. Does it clear the strict gross reward filter?',yes?'Passes the filter':'Skip the setup',yes?'Skip the setup':'Passes the filter','The reward is ₹'+gain+' for ₹'+k+' risk. The range exercise needs more than twice risk. Equality fails.'];
@@ -105,7 +111,12 @@
     }
   }
   const section=element('section',undefined,'card');section.id='transfer';
-  by('recap').before(section);
+  by('check').after(section);
+  const directions=element('p','Four questions. You can change an answer to explore the feedback. Only your first answer to each question counts toward progress.','small');
+  directions.style.marginTop='14px';
+  by('questions').before(directions);
+  by('restart').textContent='Restart all four';
+  by('score').before(element('span','Current answers · Questions 1–3','small'));
   let first=[];
   function draw(){
     first=[];section.replaceChildren();
@@ -130,9 +141,11 @@
     first[i]=success;
     const count=first.filter(v=>v!==undefined).length,hits=first.filter(Boolean).length;
     by('skillScore').textContent='First answers · '+count+' of 4 attempted · '+hits+' correct.';
+    if(count<4)by('skillScore').textContent+=' Still open · '+[0,1,2,3].filter(j=>first[j]===undefined).map(j=>'Q'+(j+1)).join(', ')+'.';
     if(count===4){
+      const misses=first.map((ok,j)=>ok?'':'Q'+(j+1)).filter(Boolean);
       const ok=record({id:chapter,correct:hits,total:4});
-      by('skillScore').textContent+=' '+(hits===4?'All four correct. Try an unfamiliar chart.':'Review the explanation, then retry.')+(ok?' Latest attempt saved in this browser.':' Storage unavailable.');
+      by('skillScore').textContent+=' '+(hits===4?'All four correct. Try an unfamiliar chart.':'Review '+misses.join(', ')+' before retrying.')+(ok?' Latest attempt saved in this browser.':' Storage unavailable.');
     }
   }
   by('questions').addEventListener('click',e=>{
