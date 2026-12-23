@@ -93,13 +93,19 @@
     const base=k*10, stop=n-k, gain=2*k+Number(yes);
     switch(chapter){
       case 1:{
-        const level=n+1,close=n+(yes?2:-2);
-        return ['Yesterday RSI was 82. Today price opened at ₹'+n+', reached ₹'+(n+3)+' and closed at ₹'+close+'. A friend says the high RSI proved price would fall. What can the candle establish about ₹'+level+'?',
-          yes?'It closed above the level':'It crossed but closed below',
-          yes?'It crossed but closed below':'It closed above the level',
-          'The high reached ₹'+(n+3)+'. The close of ₹'+close+' was '+(yes?'above':'below')+' ₹'+level+'. '+(yes?'Here price rose despite the high RSI.':'A correct guess about one fall does not prove a forecasting rule.')];
+        const move=yes?'rose':'fell',close=n+(yes?2:-2);
+        return ['ABC '+move+' from ₹'+n+' to ₹'+close+'. Its three-day average and RSI also '+move+'. A friend counts three independent clues about tomorrow. What would you check first?',
+          'Do both lines use the same closing prices?',
+          'Which line casts the deciding vote?',
+          'The ₹'+close+' close goes into the average and its ₹2 change goes into RSI. One move can shift both, so agreement alone cannot tell you what the next order will do.'];
       }
-      case 2:return ['Three separate declines turn at ₹'+(n-2)+', ₹'+n+' and ₹'+(n+1)+'. Which is the narrowest band containing all three tips?', '₹'+(n-2)+'–₹'+(n+1),'₹'+(n-1)+'–₹'+(n+2),'Start at the lowest tip and end at the highest. A later visit may still break through.'];
+      case 2:{
+        const low=n-2,high=n+1,close=yes?high+1:low-1;
+        return ['Earlier declines turned near ₹'+low+'–₹'+high+'. Price now dips to ₹'+(low-2)+' and closes at ₹'+close+'. Which note could another reader verify on the chart?',
+          yes?'The close recovered above the band':'The close finished below the band',
+          yes?'The original buyers returned':'The original buyers cancelled their orders',
+          'Compare ₹'+close+' with the original edges. The chart shows a close '+(yes?'above ₹'+high:'below ₹'+low)+'. It cannot identify the buyers. Watch whether a later close crosses back through the band.'];
+      }
       case 3:return ['Highs rose from ₹'+(n+8)+' to ₹'+(n+12)+'. Lows moved from ₹'+n+' to ₹'+(n+(yes?3:-3))+'. What do these swings show?',yes?'Both rising':'Mixed structure',yes?'Mixed structure':'Both rising',yes?'Both highs and lows rose over this interval.':'The higher high conflicts with a lower low.'];
       case 4:return ['After a '+(yes?'decline':'rise')+', a small body closes near the high with a lower wick four times the body. Which contextual label fits?',yes?'Hammer':'Hanging man',yes?'Hanging man':'Hammer','The same lower wick is called a hammer after a decline and a hanging man after a rise. Neither guarantees a reversal.'];
       case 5:return ['Price trades above resistance at ₹'+n+' and closes at ₹'+(n+(yes?2:-2))+'. What is observable at that close?',yes?'Close beyond the level':'Return below the level',yes?'Return below the level':'Close beyond the level','Compare the close with ₹'+n+'. A later candle can change the interpretation.'];

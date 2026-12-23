@@ -198,14 +198,15 @@
   };
   $('test').onclick=()=>{
     const inputs=values(['testCash','testLoss','testCost']);if(!inputs)return;
-    const bins=names.map(()=>({signals:0,filled:0,net:0,ambiguous:0}));
+    const bins=names.map(()=>({signals:0,filled:0,shares:0,net:0,ambiguous:0}));
     for(let i=17;i<rows.length-5;i++){
       const p=read(rows,i),group=bins[p.id];group.signals++;
-      const r=simulate(rows,p,size(p,...inputs),inputs[2],5);
-      if(r.filled){group.net+=r.net;group.filled++;if(r.uncertain)group.ambiguous++}
+      const shares=size(p,...inputs);
+      const r=simulate(rows,p,shares,inputs[2],5);
+      if(r.filled){group.shares+=shares;group.net+=r.net;group.filled++;if(r.uncertain)group.ambiguous++}
     }
-    $('summary').textContent=(rows.length-22)+' windows · '+bins[0].signals+' passes. A qualifying setup can still expire, gap past entry or allow zero shares. “Unclear” counts fills with ambiguous intraday order. Net is after the entered friction.';
-    $('results').innerHTML='<table><thead><tr><th>Setup</th><th>Signals</th><th>Filled</th><th>Unclear</th><th>Mean net</th></tr></thead><tbody>'+bins.slice(1).map((b,j)=>'<tr><td>'+names[j+1]+'</td><td>'+b.signals+'</td><td>'+b.filled+'</td><td>'+b.ambiguous+'</td><td>'+(b.filled?cash(b.net/b.filled):'—')+'</td></tr>').join('')+'</tbody></table>';
+    $('summary').textContent=(rows.length-22)+' windows · '+bins[0].signals+' passes. A qualifying setup can still expire, gap past entry or allow zero shares. “Unclear” counts fills with ambiguous intraday order. Mean shares and mean net are per filled trade. Net includes the entered costs.';
+    $('results').innerHTML='<table><thead><tr><th>Setup</th><th>Signals</th><th>Filled</th><th>Unclear</th><th>Mean shares</th><th>Mean net</th></tr></thead><tbody>'+bins.slice(1).map((b,j)=>'<tr><td>'+names[j+1]+'</td><td>'+b.signals+'</td><td>'+b.filled+'</td><td>'+b.ambiguous+'</td><td>'+(b.filled?(b.shares/b.filled).toFixed(1):'—')+'</td><td>'+(b.filled?cash(b.net/b.filled):'—')+'</td></tr>').join('')+'</tbody></table>';
   };
   for(const id of ['testCash','testLoss','testCost'])$(id).oninput=()=>{$('summary').textContent='Inputs changed. Run the test again.';$('results').replaceChildren()};
   function replaceSeries(data,symbol,name){
