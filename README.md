@@ -4,11 +4,11 @@
 
 Ten visual lessons cover price formation, support and resistance, trend structure, candlesticks, volume, strategy rules, sizing and decision review. Each skill check records the first answers to three questions and an application case. A separate 132-chart recognition bank includes near misses. The progress panel shows the latest complete chapter scores and tracks historical chart reads.
 
-## Chapter 1 videos
+## Course videos
 
-The three narrated lessons in Chapter 1 cover order matching, candle formation and the limits of a finished candle. Each has a timed transcript below the player. A scene link jumps into the video. The chapter remains usable without playback.
+The 24 narrated videos follow the exercises across ten chapters and historical replay. Follow the links in each chapter’s learning goals to watch a worked example. Try the first four sample trades in Chapter 9 and the final ABC case in Chapter 10 before watching their reviews. The replay video uses Apple on 15 September 2016. The live exercise draws a chart at random.
 
-The published MP4 files and matching posters live in `tutorial/pages/videos/`. Each lesson has a dark version and a `-light` version. Keep the timing identical when updating them. The player in `films.js` uses the transcript for captions, loads video on demand and preserves playback position across theme changes. The earlier standalone pilot sits outside the published directory.
+The MP4 files and matching posters live in `tutorial/pages/videos/`. Videos 01–03 have dark and `-light` versions with identical timing. Videos 04–24 each use one light version in both themes. The player in `films.js` uses the timed transcript below each video for captions and scene links. Videos load on demand and play one at a time. You can complete every exercise without watching them.
 
 ## Historical practice
 

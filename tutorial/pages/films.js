@@ -1,4 +1,4 @@
-// Only the selected theme is loaded. An inline caption track also works offline.
+// Inline caption tracks also work offline.
 (() => {
  const root = document.documentElement;
  const players = [...document.querySelectorAll('.film video')];
@@ -23,6 +23,8 @@
     video.play().catch(() => video.focus());
    });
   });
+  // Only Chapter 1 has two versions. Keep the other players untouched on a theme change.
+  if (!video.dataset.dark || !video.dataset.light) continue;
   let restore;
   function setSource() {
    const file = root.dataset.theme === 'light' ? video.dataset.light : video.dataset.dark;
