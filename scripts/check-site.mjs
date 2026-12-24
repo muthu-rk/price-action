@@ -1,11 +1,22 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { Script } from 'node:vm';
 
 const root = new URL('../tutorial/pages/', import.meta.url);
 const pages = new Map();
-const assets = new Set(["course.js","market.js","rules.js","replay.js"]);
+const assets = new Set(["course.js","market.js","rules.js","replay.js","films.js"]);
+const videos = new Set();
 for (const file of readdirSync(root, { withFileTypes: true })) {
+  if (file.isDirectory() && file.name === 'videos') {
+    for (const item of readdirSync(new URL('videos/', root), {withFileTypes:true})) {
+      const path = 'videos/' + item.name;
+      assert(item.isFile() && /^[a-z0-9-]+\.(mp4|jpg)$/.test(item.name),
+        'Unexpected video asset: ' + path);
+      assert(statSync(new URL(path, root)).size > 0, 'Empty asset: ' + path);
+      videos.add(path);
+    }
+    continue;
+  }
   if (file.isFile() && assets.has(file.name)) {
     new Script(readFileSync(new URL(file.name, root), 'utf8'), {filename: file.name});
     continue;
@@ -19,6 +30,8 @@ const index = pages.get('index.html');
 const lessons = [...pages.keys()].filter(name => /^\d/.test(name)).sort();
 assert(lessons.length > 0, 'Missing chapters');
 let links = 0;
+const films = new Set();
+const referenced = new Set();
 for (const [i, name] of lessons.entries()) {
   assert(name.startsWith(String(i + 1).padStart(2, '0') + '-'), 'Check numbering for ' + name);
   assert(index.includes('href="' + name + '"'), 'Missing from index: ' + name);
@@ -38,6 +51,22 @@ for (const [name, html] of pages) {
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   assert(scripts.length, 'Missing interactivity in ' + name);
   for (const [, js] of scripts) new Script(js, { filename: name });
+  for (const [tag] of html.matchAll(/<video\b[^>]*>/gi)) {
+    if (name === lessons[0]) films.add(tag);
+    assert(html.includes('src="films.js"'), name + ' needs video controls');
+    const attrs = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]+)"/g)].map(m => m.slice(1)));
+    assert.equal(attrs.preload, 'none', 'Keep chapter videos on demand');
+    assert.equal(attrs.src, attrs['data-dark']);
+    for (const variant of ['data-dark','data-light']) {
+      const file = attrs[variant];
+      assert(file && file.endsWith('.mp4'), 'Missing video variant in ' + name);
+      for (const path of [file, file.replace(/\.mp4$/, '.jpg')]) {
+        assert(videos.has(path), 'Missing video asset: ' + path);
+        referenced.add(path);
+      }
+    }
+    assert.equal(attrs.poster, attrs.src.replace(/\.mp4$/, '.jpg'));
+  }
   for (const [, href] of html.matchAll(/<a\s[^>]*?\bhref=["']([^"']+)["']/gi)) {
     if (href.startsWith('https://')) continue;
     const [target, section] = href.split('#');
@@ -46,4 +75,6 @@ for (const [name, html] of pages) {
     links++;
   }
 }
-console.log('Checked ' + pages.size + ' pages, inline script syntax and ' + links + ' local links.');
+assert.equal(films.size, 3, 'Expected three Chapter 1 films');
+assert.deepEqual(videos, referenced, 'Remove unreferenced video assets');
+console.log('Checked ' + pages.size + ' pages, scripts, ' + links + ' local links and ' + videos.size + ' video assets.');

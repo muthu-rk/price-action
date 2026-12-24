@@ -160,8 +160,11 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <main id="top">
 <div class="kicker">Field practice <i></i> Historical prices · Paper fills</div>
 <h1>Read the <em>chart.</em></h1>
-<p class="lead">Can you follow a rule even when the next candle would make you wish you had done the opposite? Read 18 sessions, make your decision and then uncover the next five. Your score depends on what you knew at the time.</p>
+<p class="lead">Can you follow a rule even when the next candle would make you wish you had done the opposite? Use 18 completed sessions to choose a paper plan. Then uncover five more. Your score depends on what you knew at the time.</p>
 <div class="row" style="margin-top:18px"><a href="#rules">How to score a chart</a><a href="#data">Use your own CSV</a><a href="#experiment">Test the rules</a></div>
+<div class="highlight"><strong>Before you choose</strong>
+<p>The built-in chart switches from fictional ABC in rupees to Apple in US dollars. The orders are still simulated. Here we use 12 earlier sessions for volume and a later price trigger for every entry. Those rules differ from the five-day example in Chapter 7.</p>
+<p>Read left to right. Skip the first five candles for the calculation. Compare the highest and lowest prices on days 6–11 with those on days 12–17. Judge day 18 against all twelve. For a range or pullback, plan to enter one cent or one paise beyond the signal high for a long or below its low for a short. Put the stop one cent or one paise beyond the opposite end of that candle. <a href="#rules">Check distances and thresholds</a> before deciding. If you are new here, <a href="#starter">try a worked example</a> or <a href="10-paper-trading.html#final-case">start with the ₹910 case</a>.</p></div>
 <div class="deck">
 <section class="card" id="chart">
 <div class="spread"><span id="instrument" class="tag"></span><span class="pill" id="asof"></span></div>
@@ -170,7 +173,7 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <label for="inspect">Inspect one session · use the slider or tap a candle</label>
 <input type="range" id="inspect" min="0" max="17" value="17">
 <div class="spread"><label><input type="checkbox" id="bands"> Show prior high and low</label><button id="fresh">New chart ↻</button></div>
-<p class="small">The first five candles give context. Compare the next two blocks of six, then read the gold decision candle. The bars underneath count shares traded. The dashed line across them is the average for those 12 earlier sessions.</p>
+<p class="small">Gold marks the decision day. Check the wick tips for highs and lows, then the body for the close. The bars underneath count shares traded. The dashed line across them is the average for those 12 earlier sessions.</p>
 <details><summary>See the daily numbers</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th></tr></thead><tbody id="values"></tbody></table></div></details>
 </section>
 <form class="card" id="pick">
@@ -178,8 +181,8 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <p class="small">Which way did the highs and lows move? Was the gold day busier than usual? Choose the plan whose conditions fit, or wait. You get one point for each of these three observations.</p>
 <details id="starter"><summary>First time? Walk through an example</summary>
 <p>Imagine the two six-day blocks have highs of 100 and 104, and lows of 90 and 92. Both extremes have moved up. On the gold day, price opens at 103, touches 106 and closes at 105. Volume is 80,000 against an average of 50,000.</p>
-<p>Here the green candle closed above 104 on unusually high activity. That fits this exercise’s long breakout test. If it had closed at 103 instead, only the wick would have crossed. The volume would be just as high. What would be missing?</p>
-<p>Use the candle’s close to judge whether the break held through the session. Whether it lasts another day is a separate question.</p></details>
+<p>What if the close were 103 instead of 105? Keep the high of 106 and the volume unchanged. Would the same rule still fit?</p>
+<p>At 105 the rising candle finishes above 104 on above-average volume. That qualifies for a long breakout. At 103 the price has returned inside and the open equals the close. This exercise skips that flat body. The extra volume cannot supply the missing close.</p></details>
 <p class="small"><a href="#rules">Exact rules for the six plans</a> · <a href="07-strategy-lab.html">Review the setups</a></p>
 <fieldset id="decide">
 <label>Structure<select id="structure" required><option value="">Choose structure</option><option value="1">Higher high and low</option><option value="-1">Lower high and low</option><option value="0">Mixed or flat</option></select></label>
@@ -188,52 +191,70 @@ table{width:100%;text-align:right;border-collapse:collapse;font:14px/1.5 var(--m
 <label>Evidence and what would change your mind<textarea id="reason" rows="3" maxlength="1200" placeholder="Which level matters? What did the candle do there?"></textarea></label>
 <button class="primary">Check my read →</button>
 </fieldset>
-<div id="verdict" role="status"></div><p id="rationale"></p>
+<div id="verdict" role="status"></div>
+<p id="rationale"></p>
 <div id="volumeTest" hidden>
-<h3>Change just the volume</h3><p id="volumeQuestion"></p>
+<h3>Change just the volume</h3>
+<p id="volumeQuestion"></p>
 <div class="row" id="volumeAnswers"><button type="button">Plan changes</button><button type="button">Same plan</button></div>
 <p id="volumeAnswer" class="explain" role="status"></p>
 </div>
 </form>
 </div>
 <section id="planning" class="card" hidden>
-<div class="tag">Before the reveal</div><h2 id="planName"></h2><p id="terms"></p>
+<div class="tag">Before the reveal</div>
+<h2 id="planName"></h2>
+<p id="terms"></p>
 <div class="inputs" id="estimates"><label>Cash cap<input id="cash" type="number" min="0" max="10000000" step="0.01" value="5000"></label><label>Loss budget<input id="loss" type="number" min="0" max="1000000" step="0.01" value="100"></label><label>Costs / share<input id="fees" type="number" min="0" max="1000" step="0.01" value="0.10"></label><label>Your share count<input id="shares" type="number" min="0" max="10000000" step="1" placeholder="Optional"></label></div>
 <p class="small" id="hint">How many shares could you afford? How many fit the loss budget if the stop fills as planned? Enter your estimate of the smaller number. Costs include buying and selling once per share. The replay uses the calculated size. Use a zero loss budget to sit out.</p>
 <div class="row"><button id="stepDay" class="primary">Reveal one day →</button><button id="finish">Reveal all five</button></div>
-<div id="walk" hidden><svg id="after" class="plot" style="max-width:460px;margin:auto" viewBox="0 0 360 206" role="img" aria-label="Signal and the sessions revealed so far"></svg><p class="small" style="text-align:center" id="walkKey"></p></div>
+<div id="walk" hidden><svg id="after" class="plot" style="max-width:460px;margin:auto" viewBox="0 0 360 206" role="img" aria-label="Signal and the sessions revealed so far"></svg>
+<p class="small" style="text-align:center" id="walkKey"></p></div>
 <div id="review" class="explain" role="status"></div>
+<div id="debrief" hidden>
+<h3>Read your note again</h3>
+<p id="originalRead"></p>
+<p>Which observation would still be true if the last five candles had gone the other way?</p><label for="afterNote">What would you keep or change for a fresh case?</label><textarea id="afterNote" maxlength="1200" rows="3" placeholder="Keep the original reason intact. Add one thing you learned."></textarea></div>
 <div class="row"><button id="save" disabled>Save to journal</button><button id="again">Try another chart</button><span class="small" id="notice" role="status"></span></div>
 </section>
-<section class="part guide" id="rules"><div class="kicker">Scoring guide</div><h2>What counts as evidence?</h2>
-<p>This drill turns the <a href="07-strategy-lab.html">six Chapter 7 plans</a> into one repeatable test. A broad interpretation like “healthy pullback” needs an exact definition before a computer can grade it. These particular cutoffs are practice assumptions. Compared with Chapter 7, this version measures volume over 12 days, accepts either a wick or an engulfing body under the rules below, uses a one-unit break of the signal candle even for breakouts and confirms swings from three candles. This is a separate test of those choices. A sound alternative reading can disagree with them.</p>
+<section class="part guide" id="rules"><div class="kicker">Scoring guide</div>
+<h2>What counts as evidence?</h2>
+<p>This drill turns the <a href="07-strategy-lab.html">six Chapter 7 plans</a> into one repeatable test. A broad interpretation like “healthy pullback” needs an exact definition before a computer can grade it. These particular cutoffs are practice assumptions. Compared with Chapter 7, this version measures volume over 12 days, accepts either a wick or an engulfing body under the rules below, uses a break of the signal candle by one cent or one paise even for breakouts and confirms swings from three candles. This is a separate test of those choices. A sound alternative reading can disagree with them.</p>
 <ol>
 <li><strong>Map the prior 12 days.</strong> Compare the highest high and lowest low of each six-day half. Both higher means rising, both lower means falling. Otherwise treat it as a possible range. For example, highs of 100 then 104 and lows of 90 then 91 give a rising structure.</li>
-<li><strong>Check the break first.</strong> A green close above the 12-day high or a red close below the low needs volume above the prior 12-day mean. A break without both conditions is a pass. For this test the stop sits one cent or paise inside the broken level and the target is twice the planned risk away.</li>
-<li><strong>Inside the range, look for a reversal.</strong> A green candle must close in its top third and have a lower wick at least as large as its body, or cover the prior red body while closing in the top third. Mirror this for a red candle. A flat body fails.</li>
+<li><strong>Check the break first.</strong> A green close above the 12-day high or a red close below the low needs volume above the prior 12-day mean. If price closes outside without both conditions, choose Wait. For this test the stop sits one cent or paise inside the broken level and the target is twice the planned risk away.</li>
+<li><strong>Inside the range, look for a reversal.</strong> A green candle must close in its top third. Either its lower wick must be at least as long as its body or its body must cover the prior red body. Mirror this for a red candle. The second body can match the edges of the first. A flat body fails. A close exactly on a 12-day boundary still counts as inside.</li>
+<li><strong>Measure the distances.</strong> One unit here means one cent or one paise. For a long, entry is one unit above the signal high. For a short it is one unit below the low. For range and pullback plans, put the stop one unit below the low for a long or above the high for a short. Compare the distance from entry to target with the distance from entry to stop, before costs.</li>
 <li><strong>Range trade.</strong> With mixed structure, price must enter the bottom fifth of the range and close above that band for a long, or enter the top fifth and close below it for a short. Target the far extreme. Require potential reward strictly above twice risk.</li>
 <li><strong>Pullback.</strong> In rising structure, test the newer six-day low or come within one fifth of the full range. Stay above or at the earlier low and close back above the newer low, below the prior high. Target that high. Mirror for a downtrend. Require at least 1.5 times risk. Widths round down to the smallest currency unit.</li>
 </ol>
-<details class="card"><summary>Entry, stop, size and exit assumptions</summary>
-<p>Long orders trigger one cent or paise above the completed candle’s high. Shorts trigger one below its low. Range and pullback stops sit one unit beyond the opposite wick. A non-positive target or stop is ineligible. All ratios are gross. Divide the loss budget by the stop distance plus round-trip cost. Divide the cash cap by entry. Round both down and take the smaller count. Short trades use the same notional cap and assume borrowing is possible.</p>
+<p><strong>When the shape fits but the distances fail.</strong> Suppose the two blocks have the same high of $110 and low of $100. Today opens at $102, touches $100, reaches $104 and closes at $103. The close is in the top third and above the $100–$102 lower band. The $2 lower wick exceeds the $1 body.</p>
+<p>Entry at $104.01 and a stop at $99.99 put $4.02 at risk per share. The $110 target leaves $5.99, short of twice the risk ($8.04). Choose Wait. If both earlier highs were $114 instead, the $9.99 room would clear the test. The close at $103 would still be above the wider band ending at $102.80.</p>
+<details class="card"><summary>Size, fills and exits</summary>
+<p>A zero or negative target or stop rules out the trade. Divide the loss budget by the stop distance plus round-trip cost. Divide the cash cap by entry. Round both down and take the smaller count. Short trades use the same notional cap and assume borrowing is possible.</p>
 <p>The order lasts one day. Skip if it opens through entry. Otherwise assume a fill at the trigger if touched. If the day could have touched both entry and stop in either order, assume entry then stop. If a stop and target compete, use the stop first unless the open establishes the order. A later gap through a stop exits at the open. Favourable gaps get only the target price.</p>
 <p>On a pullback take half at the target, rounded up. Once that happens, trail the rest one unit beyond each newly confirmed three-candle swing, moving only in your favour. The middle low must be below both neighbours for a long, and the reverse applies to a short. Use only bars after the decision, update after the close and exit any remaining shares on day five. Net results deduct one round-trip cost per closed share.</p>
 <p>Daily candles cannot establish precise fills, queue position or event sequence. The model ignores dividends, funding, taxes beyond the entered costs, short availability and changing spreads. A live loss can exceed the budget. See <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14">Investor.gov on order types</a> and <a href="https://www.cmegroup.com/education/courses/trade-and-risk-management/proper-position-size">CME Group on position sizing</a>.</p></details>
 <a href="#chart">Return to the chart ↑</a></section>
-<section class="part" id="experiment"><div class="kicker">Historical test</div><h2>How often did the rule qualify?</h2>
+<section class="part" id="experiment"><div class="kicker">Historical test</div>
+<h2>How often did the rule qualify?</h2>
 <p>The practice queue deliberately shows extra setups. To find out how often they actually appeared, test every eligible decision day from the 18th session through five days before the end. Each signal is simulated separately. Overlapping windows share price movements and may reuse the same capital, so the average is per filled example. It cannot tell you a portfolio return.</p>
 <div class="card"><div class="inputs"><label>Cash cap<input type="number" id="testCash" min="0" max="10000000" step=".01" value="5000"></label><label>Loss budget<input type="number" id="testLoss" min="0" max="1000000" step=".01" value="100"></label><label>Round-trip / share<input type="number" id="testCost" min="0" max="1000" step=".01" value="0.10"></label></div>
 <div class="row"><button id="test" class="primary">Run historical test</button></div><div id="summary" role="status"></div><div class="scroll" id="results"></div></div>
 <p>Note the signals, mean shares and mean net for one row with fills. Raise only the round-trip cost and rerun. Which numbers changed? Higher costs use more of the loss budget per share, so fewer shares may fit even when the chart signal stays the same. A row with zero signals means the rules found none. A small count is weak evidence. The bundled data was inspected during development. Use a separate period you have never examined for a fresh test.</p></section>
-<section class="part" id="data"><h2>Change the market</h2><p id="source"></p>
+<section class="part" id="data">
+<h2>Change the market</h2>
+<p id="source"></p>
 <p>Built-in daily data covers 506 Apple sessions from 17 February 2015 to 16 February 2017. The <a href="https://github.com/plotly/datasets/blob/6a88de1c9a95f0019566d3b568eb26444feda686/finance-charts-apple.csv">Plotly sample</a> uses USD. We use its open, high, low and close rounded to cents and its volume, excluding the adjusted-close field. Charts use historical observations. Decisions and fills are simulated.</p>
 <details class="card"><summary>Load your own daily prices</summary>
 <p>Choose a CSV with 23–20,000 daily rows, one instrument and six columns in this order. Use ISO dates and numbers without thousands separators. Check for splits, missing sessions and consistent price adjustments before practice. Loading another series starts a new exercise. The file stays in this tab.</p>
 <p class="axis" style="overflow-wrap:anywhere">Date,Open,High,Low,Close,Volume<br>2024-01-02,105,108,102,107,126450</p>
 <label>Currency<select id="currency"><option value="₹">INR</option><option value="$">USD</option></select></label>
 <label>Daily CSV<input type="file" id="file" accept=".csv,text/csv"></label>
-<div class="row"><button id="import">Load CSV</button><button id="restore">Restore AAPL</button></div><p id="fileMsg" role="status"></p></details></section>
-<section class="part" id="record"><h2>Practice journal</h2><div id="journal"></div></section>
+<div class="row"><button id="import">Load CSV</button><button id="restore">Restore AAPL</button></div>
+<p id="fileMsg" role="status"></p></details></section>
+<section class="part" id="record">
+<h2>Practice journal</h2><div id="journal"></div></section>
 <footer class="spread"><a href="index.html">All chapters</a><a href="10-paper-trading.html">Paper trading</a><a href="#top">Back to top ↑</a></footer></main>
 <script>
 const $=id=>document.getElementById(id);

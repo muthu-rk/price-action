@@ -3,6 +3,21 @@
   const by=id=>document.getElementById(id);
   const key='price-action-lab.v2.';
   const topics=['Order matching','Price zones','Swing structure','Candle patterns','Acceptance','Relative volume','Trading plans','Risk and size','Testing rules','Decision discipline'];
+  function openDestination(){
+    const node=by(location.hash.slice(1));
+    if(!node)return;
+    let changed=false;
+    for(let el=node;el;el=el.parentElement){
+      if(el.tagName==='DETAILS'&&!el.open){el.open=true;changed=true}
+    }
+    if(changed)requestAnimationFrame(()=>node.scrollIntoView({block:'start'}));
+  }
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[href^="#"]');
+    if(anchor && anchor.hash===location.hash)openDestination();
+  });
+  window.addEventListener('hashchange',openDestination);
+  openDestination();
   const root=by('journal');
   let available=true;
   function get(k,fallback){
@@ -76,6 +91,7 @@
   }};
   const css=element('style');
   css.textContent='#journal{overflow-wrap:anywhere}#journal>*+*,#journal details>*+*,#transfer>*+*{margin-top:16px}#transfer{margin:28px auto 0;max-width:820px}#transfer h3{font-size:27px}#transfer .row button{text-align:left}#transfer .small{font-size:14px}#transfer .row{flex-wrap:wrap}';
+  css.textContent+='.detour{max-width:900px;margin:26px auto;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);scroll-margin-top:88px}.detour summary{color:var(--up)}.detour[open]>summary{margin-bottom:20px}.detour .part{margin-top:0;border:0;padding-top:12px}.detour>.card{box-shadow:none}.detour p+p{margin-top:14px}.menu nav{max-height:calc(100dvh - 100px);overflow:auto}#case-study,#transfer,details[id]{scroll-margin-top:94px}#transfer .row{gap:10px}#transfer .row button{white-space:normal}#transfer .row:last-child{justify-content:space-between}#debrief{margin:20px 0}#debrief p{margin:12px 0}#debrief textarea{width:100%}@media(max-width:540px){.detour{padding:14px 10px}.detour>.card{padding:14px}.detour .part>.card{padding:12px}#transfer{padding:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}';
   document.head.append(css);
   results();journal();
   window.addEventListener('pageshow',()=>{results();journal()});
@@ -89,15 +105,15 @@
   if(!by('questions'))return;
   const chapter=parseInt(location.pathname.split('/').pop(),10);
   function newCase(){
-    const n=80+Math.floor(Math.random()*100), k=2+Math.floor(Math.random()*6), yes=Math.random()<.5;
+    const n=80+Math.floor(Math.random()*100), k=chapter===6?3+Math.floor(Math.random()*5):2+Math.floor(Math.random()*6), yes=Math.random()<.5;
     const base=k*10, stop=n-k, gain=2*k+Number(yes);
     switch(chapter){
       case 1:{
-        const move=yes?'rose':'fell',close=n+(yes?2:-2);
-        return ['ABC '+move+' from ₹'+n+' to ₹'+close+'. Its three-day average and RSI also '+move+'. A friend counts three independent clues about tomorrow. What would you check first?',
-          'Do both lines use the same closing prices?',
-          'Which line casts the deciding vote?',
-          'The ₹'+close+' close goes into the average and its ₹2 change goes into RSI. One move can shift both, so agreement alone cannot tell you what the next order will do.'];
+        const close=n+(yes?1:-1),open=n+4;
+        return ['ABC opened at ₹'+open+', reached ₹'+(n+6)+', dipped to ₹'+(n-2)+' and closed at ₹'+close+'. Did this red candle finish above the ₹'+n+' mark?',
+          yes?'Yes':'No',
+          yes?'No':'Yes',
+          'A red body runs from the open down to the close. Compare ₹'+close+' with ₹'+n+'. The high only tells you where price visited.',[open,n+6,n-2,close,n]];
       }
       case 2:{
         const low=n-2,high=n+1,close=yes?high+1:low-1;
@@ -110,23 +126,24 @@
       case 4:return ['After a '+(yes?'decline':'rise')+', a small body closes near the high with a lower wick four times the body. Which contextual label fits?',yes?'Hammer':'Hanging man',yes?'Hanging man':'Hammer','The same lower wick is called a hammer after a decline and a hanging man after a rise. Neither guarantees a reversal.'];
       case 5:return ['Price trades above resistance at ₹'+n+' and closes at ₹'+(n+(yes?2:-2))+'. What is observable at that close?',yes?'Close beyond the level':'Return below the level',yes?'Return below the level':'Close beyond the level','Compare the close with ₹'+n+'. A later candle can change the interpretation.'];
       case 6:return ['A '+k+'-day rise trades '+base+'k shares in total. A two-day fall trades '+(yes?24:16)+'k. Which has higher daily activity?',yes?'The fall':'The rise',yes?'The rise':'The fall','The rise averages 10k shares per day and the fall '+(yes?12:8)+'k. Totals alone hide the different durations.'];
-      case 7:return ['A range long has entry ₹'+n+', stop ₹'+stop+' and target ₹'+(n+gain)+'. Does it clear the strict gross reward filter?',yes?'Passes the filter':'Skip the setup',yes?'Skip the setup':'Passes the filter','The reward is ₹'+gain+' for ₹'+k+' risk. The range exercise needs more than twice risk. Equality fails.'];
+      case 7:return ['A range long has entry ₹'+n+', stop ₹'+stop+' and target ₹'+(n+gain)+'. Does it clear the strict reward test before costs?',yes?'Qualifies':'Wait',yes?'Wait':'Qualifies','The reward is ₹'+gain+' for ₹'+k+' risk. The range exercise needs more than twice risk. Equality fails.'];
       case 8:return ['A share costs ₹'+n+'. Your cash cap is ₹'+(n*base)+'. Risk including costs is ₹'+k+' per share and the loss budget is ₹'+(k*(base+(yes?3:-3)))+'. How many shares fit?',String(yes?base:base-3),String(yes?base+3:base),'The cash cap allows '+base+'. The loss budget allows '+(base+(yes?3:-3))+'. Take the smaller count.'];
       case 9:return ['Three trades gross +₹'+(k+3)+', −₹'+k+' and ₹0. Friction is ₹'+(yes?1:2)+' per trade. What is net expectancy?',yes?'₹0':'−₹1',yes?'−₹1':'₹0','The gross total is ₹3. Subtract all three costs, then divide by three trades.'];
       case 10:return ['A paper rule needs a crossing from at or below ₹100 to above ₹100. Closes were ₹'+(yes?99:101)+' then ₹103. The following session fell sharply. What matched the original rule?',yes?'Plan the trade':'Pass',yes?'Pass':'Plan the trade','The first close was '+(yes?'below':'already above')+' ₹100. Only the two known closes count.'];
     }
   }
-  const section=element('section',undefined,'card');section.id='transfer';
-  by('check').after(section);
+  const section=element('div',undefined,'card');section.id='transfer';
+  by('restart').parentElement.after(section);
   const directions=element('p','Four questions. You can change an answer to explore the feedback. Only your first answer to each question counts toward progress.','small');
   directions.style.marginTop='14px';
   by('questions').before(directions);
   by('restart').textContent='Restart all four';
   by('score').before(element('span','Current answers · Questions 1–3','small'));
+  const restart=by('restart');
   let first=[];
   function draw(){
     first=[];section.replaceChildren();
-    const [question,correct,other,why]=newCase();
+    const [question,correct,other,why,chart]=newCase();
     const choices=element('div',undefined,'row'),feedback=element('p',undefined,'explain'),score=element('p','Complete the three questions above and this case. Your first answer on each counts.','small');
     score.id='skillScore';score.setAttribute('role','status');feedback.setAttribute('role','status');
     for(const value of Math.random()<.5?[correct,other]:[other,correct]){
@@ -137,10 +154,23 @@
         mark(3,value===correct);
       };choices.append(b);
     }
-    const again=element('button','Retry all four'),link=element('a','View progress →');link.href='index.html#progress';
-    again.onclick=()=>by('restart').click();
-    const row=element('div',undefined,'row');row.append(again,link);
-    section.append(element('div','Skill check · Question 4 of 4','tag'),element('h3','Apply it to a new case'),element('p',question),choices,feedback,score,row);
+    const link=element('a','View progress →');link.href='index.html#progress';
+
+    const row=element('div',undefined,'row');row.append(restart,link);
+    section.append(element('div','Question 4 of 4 · Apply it','tag'),element('p',question));
+    if(chart){
+      const [open,high,low,close,level]=chart;
+      const figure=element('div');
+      const y=v=>138-(v-low)*14;
+      figure.setAttribute('role','img');
+      figure.setAttribute('aria-label','Red candle from ₹'+open+' to ₹'+close+' with a dashed line at ₹'+level+'. High ₹'+high+', low ₹'+low+'.');
+      figure.innerHTML='<svg class="plot" style="max-width:320px;margin:auto" viewBox="0 0 300 166">'+
+        line(32,y(level),228,y(level),ink,1.5,'4 4')+label(236,y(level)+4,'₹'+level,ink,'start',14)+
+        stick(148,y,open,high,low,close,34)+label(120,y(open)+5,'Open ₹'+open,ink,'end',13)+
+        label(120,y(close)+5,'Close ₹'+close,ink,'end',13)+'</svg>';
+      section.append(figure);
+    }
+    section.append(choices,feedback,score,row);
   }
   function mark(i,success){
     if(i<0||first[i]!==undefined)return;

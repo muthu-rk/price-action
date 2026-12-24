@@ -25,6 +25,7 @@
     $('asof').textContent=rows[plan.i][0];
     $('pick').reset();$('volumeTest').hidden=true;$('volumeAnswer').textContent='';
     for(const button of $('volumeAnswers').children)button.removeAttribute('aria-pressed');$('decide').disabled=false;
+    $('debrief').hidden=true;$('afterNote').value='';$('afterNote').readOnly=false;
     $('walk').hidden=true;$('planning').hidden=true;$('bands').checked=false;
     $('verdict').textContent=$('rationale').textContent=$('review').textContent=$('notice').textContent='';
     $('save').disabled=true;$('stepDay').disabled=$('finish').disabled=false;
@@ -182,9 +183,13 @@
       for(const f of r.log)text+='Day '+f.d+' · '+f.why+' · '+f.n+' at '+cash(f.px)+'. ';
       if(r.left)text+=r.left+' open · active stop '+cash(r.stop)+'. ';
       text+='Realised net '+cash(r.net)+'.';
-      if(r.uncertain)text+=' The day’s high and low include competing order levels. We cannot see which came first, so this example assumes the less favourable sequence.';
+      if(r.uncertain)text+=' The same day reached competing levels. When the order is unclear, this exercise assumes entry before the stop and the stop before the target.';
     }
     if(days===5)text+='\nReview your original evidence. '+(r.filled?'Would you make the same decision if the result had the opposite sign?':plan.id?'The signal qualified. Which condition prevented a fill?':'Which condition was missing at the time? A later move cannot supply it retroactively.');
+    if(days===5){
+      $('originalRead').textContent=$('reason').value.trim()||'No reason recorded. Reconstruct the evidence from the decision day alone.';
+      $('debrief').hidden=false;
+    }
     $('review').textContent=text;drawOutcome();
     $('stepDay').disabled=$('finish').disabled=days===5;$('save').disabled=days!==5;
     $('stepDay').textContent='Reveal day '+Math.min(5,days+1)+' →';
@@ -192,7 +197,8 @@
   }
   $('stepDay').onclick=()=>reveal(false);$('finish').onclick=()=>reveal(true);
   $('save').onclick=()=>{
-    const ok=window.lab.save(assessment+'\n'+$('terms').textContent+'\n'+$('review').textContent);
+    const ok=window.lab.save(assessment+'\n'+$('terms').textContent+'\n'+$('review').textContent+'\nAfter the reveal · '+($('afterNote').value.trim()||'—'));
+    $('afterNote').readOnly=ok;
     $('notice').textContent=ok?'Saved on this browser.':'Storage unavailable. Copy your notes before leaving.';
     $('save').disabled=ok;
   };
@@ -205,8 +211,8 @@
       const r=simulate(rows,p,shares,inputs[2],5);
       if(r.filled){group.shares+=shares;group.net+=r.net;group.filled++;if(r.uncertain)group.ambiguous++}
     }
-    $('summary').textContent=(rows.length-22)+' windows · '+bins[0].signals+' passes. A qualifying setup can still expire, gap past entry or allow zero shares. “Unclear” counts fills with ambiguous intraday order. Mean shares and mean net are per filled trade. Net includes the entered costs.';
-    $('results').innerHTML='<table><thead><tr><th>Setup</th><th>Signals</th><th>Filled</th><th>Unclear</th><th>Mean shares</th><th>Mean net</th></tr></thead><tbody>'+bins.slice(1).map((b,j)=>'<tr><td>'+names[j+1]+'</td><td>'+b.signals+'</td><td>'+b.filled+'</td><td>'+b.ambiguous+'</td><td>'+(b.filled?(b.shares/b.filled).toFixed(1):'—')+'</td><td>'+(b.filled?cash(b.net/b.filled):'—')+'</td></tr>').join('')+'</tbody></table>';
+    $('summary').textContent=(rows.length-22)+' windows · '+bins[0].signals+' passes. A qualifying setup can still expire, gap past entry or allow zero shares. “Overlap” flags fills where entry and stop or stop and target shared a day and the open alone did not settle the sequence. Some closes can resolve it. Mean shares and mean net are per filled trade. Net includes the entered costs.';
+    $('results').innerHTML='<table><thead><tr><th>Setup</th><th>Signals</th><th>Filled</th><th>Overlap</th><th>Mean shares</th><th>Mean net</th></tr></thead><tbody>'+bins.slice(1).map((b,j)=>'<tr><td>'+names[j+1]+'</td><td>'+b.signals+'</td><td>'+b.filled+'</td><td>'+b.ambiguous+'</td><td>'+(b.filled?(b.shares/b.filled).toFixed(1):'—')+'</td><td>'+(b.filled?cash(b.net/b.filled):'—')+'</td></tr>').join('')+'</tbody></table>';
   };
   for(const id of ['testCash','testLoss','testCost'])$(id).oninput=()=>{$('summary').textContent='Inputs changed. Run the test again.';$('results').replaceChildren()};
   function replaceSeries(data,symbol,name){

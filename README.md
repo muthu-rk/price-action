@@ -4,6 +4,12 @@
 
 Ten visual lessons cover price formation, support and resistance, trend structure, candlesticks, volume, strategy rules, sizing and decision review. Each skill check records the first answers to three questions and an application case. A separate 132-chart recognition bank includes near misses. The progress panel shows the latest complete chapter scores and tracks historical chart reads.
 
+## Chapter 1 videos
+
+The three narrated lessons in Chapter 1 cover order matching, candle formation and the limits of a finished candle. Each has a timed transcript below the player. A scene link jumps into the video. The chapter remains usable without playback.
+
+The published MP4 files and matching posters live in `tutorial/pages/videos/`. Each lesson has a dark version and a `-light` version. Keep the timing identical when updating them. The player in `films.js` uses the transcript for captions, loads video on demand and preserves playback position across theme changes. The earlier standalone pilot sits outside the published directory.
+
 ## Historical practice
 
 The bundled sample contains 506 AAPL daily observations from February 2015 to February 2017. The source is the [Plotly finance chart CSV](https://github.com/plotly/datasets/blob/6a88de1c9a95f0019566d3b568eb26444feda686/finance-charts-apple.csv). The MIT notice accompanies the data in `market.js`. Prices use unadjusted open, high, low and close columns rounded to cents. The replay also accepts local daily CSV files in rupees or dollars. See the data panel for the format.

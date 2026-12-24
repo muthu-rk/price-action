@@ -144,22 +144,44 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 .sharedInput{text-align:center;font:600 16px/1.5 var(--mono);padding:12px;background:var(--mint);border-radius:10px}
 #bothLines .pair{margin-top:12px}
 #bothLines b{display:block;color:var(--up);font:600 25px/1.5 var(--mono);margin-top:8px}
+.goals a{display:block;width:fit-content;margin-top:8px;font-size:14px;font-weight:600}
+.film{max-width:860px;margin:36px auto;scroll-margin-top:92px}
+.film figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 15px;margin-bottom:14px;color:var(--ink)}
+.film figcaption strong{font:normal clamp(24px,3vw,32px)/1.2 var(--serif);letter-spacing:-.5px}
+.film time{margin-left:auto;font:14px var(--mono);color:var(--dim)}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+.film video::cue{font-size:80%;background:rgba(0,0,0,.87);color:white}
+.film details{margin-top:10px;border-bottom:1px solid var(--line);padding:4px 0 13px}
+.film summary{font-size:15px;color:var(--up);padding:5px 0}
+.film .passage{max-width:690px;margin:20px auto;font-size:16px}
+.film .passage button{margin-bottom:7px;border:0;background:var(--mint);color:var(--up);padding:8px 12px}
+.film .passage button:hover{text-decoration:underline}
+@media(max-width:660px){.film figcaption strong{order:3;width:100%}.film video{border-radius:9px}}
+
 </style>
 <header><div class="nav">
 <a href="index.html" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--strong)"/><path stroke="var(--btn)" stroke-width="1.6" d="M10 14v15M18 6v22M26 8v14"/><path stroke="var(--btn)" stroke-width="4.8" d="M10 18v7M18 11v12M26 11v7"/></svg>Price Action Lab</a>
 <div class="row"><a class="indexLink" href="index.html">Chapters</a><details class="menu"><summary aria-label="Chapter sections"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 4h16M1 9h16M1 14h16"/></svg><span>On this page</span></summary>
-<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#lab">01 · Match an order</a><a href="#depth">02 · Compare two markets</a><a href="#form">03 · Build a candle</a><a href="#practice">04 · Replay two paths</a><a href="#indicators">05 · Moving averages</a><a href="#rsi-lab">RSI and the next close</a><a href="#shared-close">One close, two indicators</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#sources">Sources &amp; limits</a></nav></details>
+<nav><a href="index.html">All chapters ↗</a><a href="#top">The puzzle</a><a href="#lab">01 · Match an order</a><a href="#depth">02 · Compare two markets</a><a href="#form">03 · Build a candle</a><a href="#practice">04 · Read the close</a><a href="#check">Test yourself</a><a href="#recap">What you learned</a><a href="#paths">Optional · Sloping line</a><a href="#indicators">Optional · Moving averages</a><a href="#rsi-lab">RSI and the next close</a><a href="#shared-close">One close, two indicators</a><a href="#sources">Sources &amp; limits</a></nav></details>
 <select aria-label="Colour theme" id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div><div id="bar"></div></header>
 <main id="top">
 <section class="hero">
 <div><div class="kicker">Chapter 01 <i></i> Market mechanics</div>
 <h1>Why does the<br><em>price move?<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1>
 <p class="lead">Every share bought is also a share sold. If those numbers always match, how can the price go up?</p>
-<p style="margin-top:16px">Follow a trade into a candle, then into two lines calculated from closing prices. When the price and both lines rise together, have you really seen three separate clues?</p>
-<div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 15 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
+<p style="margin-top:16px">Follow an order for six shares into a chart. How much of the story will you still be able to see?</p>
+<div class="row meta"><a href="#videos">3 videos · 11 min</a> ·
+<a href="#check">Try the skill check ↓</a> · <a href="#recap">Recap</a></div></div>
 <figure id="introchart"><svg id="heroPlot" viewBox="0 0 480 274" class="plot" role="img" aria-label="Illustrative ABC Industries candles rise from around ₹890 to ₹900. The last candle closes at ₹900."></svg><figcaption><span>ABC INDUSTRIES</span><span>1 MIN · SIMULATED</span></figcaption></figure>
 </section>
-<section class="goals" aria-label="Learning goals"><h2>What you’ll learn</h2><ol><li>Explain why a price moves even when each share has a buyer and a seller.</li><li>Build a candle from trades and spot what it leaves out.</li><li>Trace two indicators back to the same prices and explain what each adds.</li></ol></section><section class="card first" id="guess">
+<section class="goals" id="videos" aria-label="Learning goals">
+<h2>What you’ll learn</h2>
+<ol>
+<li><div>Explain why a price moves even when each share has a buyer and a seller.<a href="#video-1">Watch the order book · 2:52</a></div></li>
+<li><div>Build a candle from five trades and see how its body and wicks change.<a href="#video-2">Watch a candle form · 4:34</a></div></li>
+<li><div>Tell a visit above a price from a finish above it, even on a red candle.<a href="#video-3">Compare two paths · 3:40</a></div></li>
+</ol></section>
+<section class="card first" id="guess">
 <div><div class="tag">Make a prediction</div>
 <h3>What will the sixth share cost?</h3>
 <p>One share is a small unit of ownership in ABC Industries. The last one sold for ₹900. You want six now. Sellers have listed their prices, and you take the cheapest shares first. Nobody changes their offer.</p>
@@ -167,13 +189,28 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div class="offer"><div class="spread"><span>Seller’s price</span><span>Shares available</span></div><div id="preview" class="ladder"></div><small>Each green block is one share.</small></div>
 <div class="explain" id="reply" role="status"></div>
 </section>
+<figure class="film" id="video-1">
+<figcaption><span class="tag">Video 01</span><strong id="title-1">Why does the price rise?</strong><time datetime="PT172S">2:52</time></figcaption>
+<video controls playsinline preload="none" aria-labelledby="title-1" data-dark="videos/six-shares.mp4" data-light="videos/six-shares-light.mp4" poster="videos/six-shares.jpg" src="videos/six-shares.mp4"></video>
+<details><summary>Transcript and scene links</summary>
+<div class="passage"><button type="button" data-seek="0.80">0:01 · One buyer and one seller</button><p><span data-cue="1.0 7.0">If every share you buy has a seller, how can the price rise?</span> <span data-cue="7.8 12.4">We&#x27;re tracking the price of the most recent trade.</span> <span data-cue="12.4 16.3">For ABC, that&#x27;s ₹900.</span> <span data-cue="17.1 20.7">You want six shares now, cheapest first.</span> <span data-cue="21.5 24.9">For this example, nobody changes their offer.</span></p></div>
+<div class="passage"><button type="button" data-seek="26.55">0:26 · Meet the sellers</button><p><span data-cue="26.75 31.35">Meera offers four shares at ₹900 each.</span> <span data-cue="32.15 36.15">Dev offers three at ₹901.</span> <span data-cue="36.95 40.95">Leela offers five at ₹902.</span> <span data-cue="41.75 46.15">What will your sixth share cost? Take a moment.</span></p></div>
+<div class="passage"><button type="button" data-seek="55.55">0:55 · Follow six shares</button><p><span data-cue="55.75 60.25">So, who sells you the sixth share? Let&#x27;s count.</span> <span data-cue="61.05 66.65">Meera sells you all four of hers. You still need two.</span> <span data-cue="67.45 73.25">Dev sells you two shares, at ₹901 each.</span> <span data-cue="74.05 78.65">Dev has one left. Leela still has all five.</span> <span data-cue="80.95 85.95">Six bought, six sold. So why did the price rise?</span> <span data-cue="86.75 94.35">You ran out of cheaper shares and paid a rupee more for each of Dev’s two shares.</span></p></div>
+<div class="passage"><button type="button" data-seek="97.35">1:37 · Change one offer</button><p><span data-cue="97.55 103.05">Now change one thing. Give Meera eight shares instead of four.</span> <span data-cue="103.85 108.65">Buy six again. Meera can sell you all six.</span> <span data-cue="109.45 114.95">Two remain with Meera. The last trade stays at ₹900.</span> <span data-cue="115.75 120.75">Same six shares traded. Only the first order reached Dev.</span></p></div>
+<div class="passage"><button type="button" data-seek="122.95">2:03 · Buy exactly four</button><p><span data-cue="123.15 127.63">Go back to Meera&#x27;s original four. Buy exactly four.</span> <span data-cue="127.63 132.75">What&#x27;s the last price? And what&#x27;s the cheapest offer left?</span> <span data-cue="141.95 147.35">Dev now has the cheapest offer at ₹901.</span> <span data-cue="148.15 152.15">But the last trade is still ₹900.</span></p></div>
+<div class="passage"><button type="button" data-seek="155.10">2:35 · The last trade</button><p><span data-cue="155.3 160.5">The last price changes when someone trades at a different price.</span> <span data-cue="161.3 167.25">A candle sums up a minute of trading in one chart symbol.</span> <span data-cue="167.25 169.9">Which details does it keep?</span></p></div>
+</details>
+</figure>
 <section class="part" id="lab">
-<div class="copy"><div class="kicker">01 <i></i> The order book</div><h2>Follow the six shares.</h2>
+<div class="copy"><div class="kicker">01 <i></i> The order book</div>
+<h2>Follow the six shares.</h2>
 <p>Imagine three people waiting to sell. Meera offers four shares at ₹900 each. Dev wants ₹901 for each of his three. Leela offers five at ₹902. A stock exchange is a marketplace that pairs buy and sell orders. It keeps a list of waiting orders called the <strong>order book</strong>.</p>
-<p>You ask to buy immediately at the best available prices. That’s a <strong>market order</strong>. The last traded price is the price of the most recent match. Watch whose offer sets it each time.</p><details><summary>Check the six-share prediction</summary><p>The exchange matches your first four shares with Meera. You still need two, so Dev sells you two at ₹901.</p>
-<p>You bought six. Meera and Dev sold six between them. One buyer, two sellers, and the price went <em>up</em>. To buy all six you had to accept the next seller’s higher price.</p></details></div>
+<p>You ask to buy immediately at the best available prices. That’s a <strong>market order</strong>. The last traded price is the price of the most recent match. Watch whose offer sets it each time.</p>
+<details><summary>What if you refuse to pay more than ₹900?</summary>
+<p>With these offers frozen, only four shares are available at that price. Setting a maximum purchase price is a <strong>limit order</strong>. The remaining two may never trade.</p></details></div>
 <div class="card">
-<div class="spread"><h3>Match an order</h3><span class="pill">Simulation</span></div>
+<div class="spread">
+<h3>Match an order</h3><span class="pill">Simulation</span></div>
 <p class="small" style="margin-top:9px">Start with six. Step through one price at a time and watch the last trade.</p>
 <div class="two">
 <div><div class="tabs" id="side"><button aria-pressed="true">Buy</button><button aria-pressed="false">Sell</button></div>
@@ -184,56 +221,126 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div class="metrics"><span>Last trade<b id="last"></b></span><span>Bought<b id="bought"></b></span><span>Sold<b id="sold"></b></span><span>Average price<b id="avg"></b></span></div>
 <div aria-live="polite"><div class="explain" id="message"></div><div id="tape"></div></div>
 </div>
-<div class="copy"><details><summary>Why might the average cost differ from the last trade?</summary><p>Each seller received their listed price for the shares that traded. The total was 4 × ₹900 + 2 × ₹901 = ₹5,402. Divide by six and you get <strong>₹900.33 per share</strong> on average, rounded to the nearest paise.</p></details>
-<p>Try selling six instead. In this separate example, buyers wait at ₹900, ₹899 and ₹898. You get the highest available price first. Which buyer takes your sixth share?</p></div>
+<div class="copy">
+<details><summary>Why might the average cost differ from the last trade?</summary>
+<p>Each seller received their listed price for the shares that traded. The total was 4 × ₹900 + 2 × ₹901 = ₹5,402. Divide by six and you get <strong>₹900.33 per share</strong> on average, rounded to the nearest paise.</p></details>
+<p>Four shares at ₹900 used up Meera’s offer. The next two came from Dev at ₹901. Six bought, six sold. The last price rose because the buyer accepted the next price on the list. Even one buyer can do that.</p>
+<p>Try selling six instead. In this separate example, buyers wait at ₹900, ₹899 and ₹898. You get the highest available price first. Which buyer takes your sixth share?</p>
+<details><summary>Check the sale</summary>
+<p>With four shares wanted at ₹900, the next two sell for ₹899 each. If eight are wanted at ₹900, all six sell there.</p></details></div>
 </section>
-<section class="part" id="depth"><div class="copy"><div class="kicker">02 <i></i> Change one thing</div><h2>Can six shares move the price by zero?</h2>
+<section class="part" id="depth">
+<div class="copy"><div class="kicker">02 <i></i> Change one thing</div>
+<h2>Can six shares move the price by zero?</h2>
 <p>Keep your order at six. This time Meera offers eight shares at ₹900. Everyone else keeps the same offer. Predict the last price, then compare the two paths.</p></div>
 <details class="card" id="compare"><summary>Compare the two six-share orders</summary><div class="pair">
 <figure><strong>A · Four available at ₹900</strong><svg id="thin" class="plot" viewBox="0 0 310 165" role="img" aria-label="First four shares cost ₹900 each and the final two cost ₹901 each."></svg><figcaption>Shares 5 and 6 need Dev’s offer. Last trade ₹901.</figcaption></figure>
 <figure><strong>B · Eight available at ₹900</strong><svg id="deep" class="plot" viewBox="0 0 310 165" role="img" aria-label="All six shares trade at ₹900."></svg><figcaption>Meera sells all six and still has two left. Last trade ₹900.</figcaption></figure>
-</div><a href="#lab" id="repeat">Try B in the simulator ↑</a><p style="margin-top:15px">With eight available, all six trade at ₹900. In both cases, <strong>volume</strong> is six shares. We count each share once as it changes hands. Adding the two sides would count it twice.</p></details>
-<div class="copy"><p>Six shares changed hands in each case. With four available at ₹900, the next two had to trade at ₹901. With eight available, all six traded at ₹900. The difference was the quantity waiting at the cheapest price. Traders call the quantity available at different prices <strong>market depth</strong>.</p>
+</div><a href="#lab" id="repeat">Try B in the simulator ↑</a>
+<p style="margin-top:15px">With eight available, all six trade at ₹900. In both cases, <strong>volume</strong> is six shares. We count each share once as it changes hands. Adding the two sides would count it twice.</p></details>
+<div class="copy">
+<p>The number of shares traded, or <strong>volume</strong>, was six in each case. A share changes hands once, even though two people are involved. With four available at ₹900, the next two had to trade at ₹901. With eight available, all six traded at ₹900. The difference was the quantity waiting at the cheapest price. Traders call the quantity available at different prices <strong>market depth</strong>.</p>
 <div class="highlight"><strong>Try the boundary.</strong> If exactly four shares are available at ₹900 and you buy all four, ₹901 becomes the cheapest remaining offer. The last trade is still ₹900. Someone has to trade at ₹901 for that to become the last price.</div>
 <p>So when someone says “more buying,” ask what they measured. They may mean buyers were more willing to take the prices on offer. A rising price alone can’t tell you how many people were buying.</p></div></section>
-<section class="part" id="form"><div class="copy"><div class="kicker">03 <i></i> From trades to a chart</div><h2>Where did all those trades go?</h2>
+<section class="part" id="form">
+<div class="copy"><div class="kicker">03 <i></i> From trades to a chart</div>
+<h2>Where did all those trades go?</h2>
 <p>Zoom out to one minute. Our first two trades happen at ₹900 and ₹901. Other orders arrive. The next trades are ₹902, ₹899 and ₹901. How much of that journey survives in one candle?</p>
-<p>The first trade sets the <strong>open</strong>. The highest and lowest trades set the <strong>high</strong> and <strong>low</strong>. The last trade of the minute sets the <strong>close</strong>. A candle shows these four prices, often called OHLC.</p><p>The thick <strong>body</strong> spans the open and close. Here it’s green when the close is higher and red when it’s lower. The thin lines, or <strong>wicks</strong>, reach the extremes. A flat body means the first and latest prices are equal.</p></div>
+</div>
+<figure class="film" id="video-2">
+<figcaption><span class="tag">Video 02</span><strong id="title-2">How is a candle born?</strong><time datetime="PT274S">4:34</time></figcaption>
+<video controls playsinline preload="none" aria-labelledby="title-2" data-dark="videos/build-a-candle.mp4" data-light="videos/build-a-candle-light.mp4" poster="videos/build-a-candle.jpg" src="videos/build-a-candle.mp4"></video>
+<details><summary>Transcript and scene links</summary>
+<div class="passage"><button type="button" data-seek="0.90">0:01 · Five trades in one minute</button><p><span data-cue="1.1 6.6">Remember how your order for 6 shares matched at 2 different prices?</span> <span data-cue="7.4 11.6">Now imagine 3 more trades before the minute ends.</span> <span data-cue="12.4 17.5">Your chart has space for one candle for that whole minute.</span> <span data-cue="18.3 22.95">How much of that story can one candle tell you?</span></p></div>
+<div class="passage"><button type="button" data-seek="25.35">0:25 · The open</button><p><span data-cue="25.55 29.75">The first trade goes through at ₹900.</span> <span data-cue="30.55 34.75">That first price has a name. It&#x27;s the open.</span> <span data-cue="35.55 41.05">So far, ₹900 is also the highest, lowest and latest price.</span> <span data-cue="41.85 46.05">That&#x27;s why all you see is one flat mark.</span> <span data-cue="46.85 51.3">The open stays fixed until the next minute begins.</span></p></div>
+<div class="passage"><button type="button" data-seek="53.10">0:53 · Building the body</button><p><span data-cue="53.3 60.1">The next match between a buyer and a seller happens at ₹901.</span> <span data-cue="60.9 65.5">See that thick green strip stretching up from ₹900?</span> <span data-cue="66.3 70.9">That&#x27;s the body. It&#x27;s green because we&#x27;re above the open.</span> <span data-cue="71.7 78.5">Another buyer and seller trade at ₹902, and the body grows taller.</span></p></div>
+<div class="passage"><button type="button" data-seek="80.95">1:21 · The upper wick</button><p><span data-cue="81.15 85.35">Let&#x27;s freeze here and imagine a different fourth trade.</span> <span data-cue="86.15 91.25">What if the price slipped back to ₹901?</span> <span data-cue="92.05 98.35">The body would shrink, leaving a thin line up to ₹902.</span> <span data-cue="99.15 103.75">That&#x27;s the upper wick. It keeps the high in view.</span> <span data-cue="104.55 108.35">Now let&#x27;s rewind to ₹902.</span></p></div>
+<div class="passage"><button type="button" data-seek="110.80">1:51 · Crossing the open</button><p><span data-cue="111 117.8">Our actual fourth trade goes all the way down to ₹899.</span> <span data-cue="118.6 124.5">We&#x27;ve crossed below the open of ₹900, so the body turns red.</span> <span data-cue="125.3 132.1">Its top sits at ₹900 and its bottom at ₹899.</span> <span data-cue="132.9 138">The thin line still reaches up to ₹902.</span> <span data-cue="138.8 144.3">Remember that low, too. It stays marked even if the price recovers.</span></p></div>
+<div class="passage"><button type="button" data-seek="146.75">2:26 · Predict the last trade’s effect</button><p><span data-cue="146.95 150.35">There&#x27;s one trade left in our minute.</span> <span data-cue="151.15 156.25">Suppose that last trade goes through at ₹901.</span> <span data-cue="157.05 160.45">What colour will the finished body be?</span> <span data-cue="161.25 167.15">Will you see a wick above it, below it, or on both sides?</span> <span data-cue="167.95 170.05">Take a moment.</span></p></div>
+<div class="passage"><button type="button" data-seek="179.50">2:59 · Read the four prices</button><p><span data-cue="179.7 185.2">Which colour did you pick? It&#x27;s green, with wicks on both sides.</span> <span data-cue="186 193.6">The body runs from the open at ₹900 to the close at ₹901.</span> <span data-cue="194.4 202.9">The wicks reach the high of ₹902 and the low of ₹899.</span> <span data-cue="203.7 209.35">Remember these four prices. Open, high, low, and close.</span></p></div>
+<div class="passage"><button type="button" data-seek="210.35">3:30 · Zoom out to five minutes</button><p><span data-cue="210.55 216.05">Now let&#x27;s turn 5 consecutive one-minute candles into a single five-minute candle.</span> <span data-cue="216.85 221.95">Where did those 5 minutes begin? At the first candle&#x27;s open.</span> <span data-cue="222.75 227.85">Find the highest high and the lowest low across all 5.</span> <span data-cue="228.65 232.85">The last candle&#x27;s close tells you where we finished.</span></p></div>
+<div class="passage"><button type="button" data-seek="235.30">3:55 · Try four new trades</button><p><span data-cue="235.5 242.3">Try these 4 trades in order. ₹50, ₹53, ₹49 and ₹49 again.</span> <span data-cue="243.1 245.6">Which wick would you see?</span> <span data-cue="255 260.9">The red body goes from ₹50 down to ₹49, already the low.</span> <span data-cue="261.7 265.9">So there&#x27;s only an upper wick, reaching ₹53.</span> <span data-cue="266.7 270.9">Can we always tell whether the high came first?</span></p></div>
+</details>
+</figure>
+<div class="copy">
+<p>The first trade sets the <strong>open</strong>. The highest and lowest trades set the <strong>high</strong> and <strong>low</strong>. The last trade of the minute sets the <strong>close</strong>. A candle shows these four prices, often called OHLC.</p>
+<p>The thick <strong>body</strong> spans the open and close. Here it’s green when the close is higher and red when it’s lower. The thin lines, or <strong>wicks</strong>, reach the extremes. A flat body means the first and latest prices are equal.</p></div>
 <div class="card">
-<div class="spread"><h3>Build one candle</h3><div class="tabs" id="path"><button aria-pressed="true">Path A</button><button aria-pressed="false">Path B</button></div></div>
+<div class="spread">
+<h3>Build one candle</h3><div class="tabs" id="path"><button aria-pressed="true">Path A</button><button aria-pressed="false">Path B</button></div></div>
 <p class="small" style="margin-top:10px">Watch the thin lines as each trade arrives. Switch paths at trade 5. What changes?</p>
 <div id="candleWrap"><svg id="candle" class="plot" viewBox="0 0 530 272" role="img"></svg></div>
 <div id="ticks"></div>
 <div class="row"><button id="prevTick" aria-label="Previous trade">←</button><input id="clock" aria-label="Trades shown" type="range" min="1" max="5" value="2"><button class="primary" id="nextTick">Next trade →</button></div>
 <div id="tickNote" role="status" class="explain" style="margin-top:16px"></div>
 </div>
+<figure class="film" id="video-3">
+<figcaption><span class="tag">Video 03</span><strong id="title-3">What does a candle hide?</strong><time datetime="PT220S">3:40</time></figcaption>
+<video controls playsinline preload="none" aria-labelledby="title-3" data-dark="videos/hidden-trades.mp4" data-light="videos/hidden-trades-light.mp4" poster="videos/hidden-trades.jpg" src="videos/hidden-trades.mp4"></video>
+<details><summary>Transcript and scene links</summary>
+<div class="passage"><button type="button" data-seek="0.90">0:01 · Which price came first?</button><p><span data-cue="1.1 8.6">Our green candle opened at ₹900. It closed one rupee higher.</span> <span data-cue="9.1 17.1">Its 2 wicks tell us the price reached ₹902 and ₹899.</span> <span data-cue="17.9 20.8">Now imagine you&#x27;ve missed that minute.</span> <span data-cue="21.6 26.7">Could you tell from the finished candle which price came first?</span></p></div>
+<div class="passage"><button type="button" data-seek="29.15">0:29 · Two paths, one candle</button><p><span data-cue="29.35 33.15">Watch the first 3 trades on path A.</span> <span data-cue="33.95 36.45">We reached the high first.</span> <span data-cue="37.25 42.75">On path B, the same 5 prices arrive in a different order.</span> <span data-cue="43.55 46.95">This time we reached the low first.</span> <span data-cue="47.75 51.95">All 4 prices that shape the candle are identical.</span></p></div>
+<div class="passage"><button type="button" data-seek="54.40">0:54 · Recovering the sequence</button><p><span data-cue="54.6 59.2">To settle the order, you could read the individual trades.</span> <span data-cue="60 65.1">Shorter candles help if the 2 visits fall in separate candles.</span> <span data-cue="65.9 71">An upper wick tells you the minute ended below its high.</span> <span data-cue="71.8 78.4">The wick tells us nothing about how many people sold, or what happens next.</span></p></div>
+<div class="passage"><button type="button" data-seek="79.75">1:19 · A line at ₹104</button><p><span data-cue="79.95 84.15">Here&#x27;s a question we can answer from the candle.</span> <span data-cue="84.95 91.25">Imagine a horizontal line at ₹104 across 2 green one-minute candles.</span> <span data-cue="92.05 100.55">Both opened at ₹100, with a high of ₹106 and a low of ₹99.</span> <span data-cue="101.35 106.45">Look closely at the 2 bodies. Where does each one end?</span></p></div>
+<div class="passage"><button type="button" data-seek="108.90">1:49 · Where did each minute finish?</button><p><span data-cue="109.1 115.4">Both candles went above our line at ₹104 during the minute.</span> <span data-cue="116.2 119.1">Which one actually finished above it?</span> <span data-cue="119.9 125.4">Would you check the wick&#x27;s tip or an edge of the body?</span> <span data-cue="126.2 130.4">See if you can point to the exact spot.</span> <span data-cue="131.2 133.3">Take a moment.</span></p></div>
+<div class="passage"><button type="button" data-seek="142.75">2:22 · Read the red candle</button><p><span data-cue="142.95 149.25">Which finished above ₹104? The second, at ₹105.</span> <span data-cue="150.05 154.25">On green candles, the body&#x27;s top gives the close.</span> <span data-cue="155.05 164.35">A red candle opens at ₹106, reaches ₹107 and dips to ₹103.</span> <span data-cue="165.15 169.75">Which edge of this red body gives you the close?</span> <span data-cue="179.15 185.05">The lower edge of its body gives the close, ₹105.</span> <span data-cue="185.85 190.45">Even this red candle closed above ₹104.</span></p></div>
+<div class="passage"><button type="button" data-seek="192.90">3:13 · Try a daily chart</button><p><span data-cue="193.1 198.6">To check where a candle finished, compare its close with the line.</span> <span data-cue="199.4 204.5">We&#x27;ve used the last trade as the close in these examples.</span> <span data-cue="205.3 211.6">On daily charts, use the reported close. It can differ from the last trade.</span> <span data-cue="212.4 216.6">Now try the ₹910 exercise yourself.</span></p></div>
+</details>
+</figure>
 <div class="copy">
-<details><summary>What changed when the trades came in a different order?</summary><p>On path A, ₹902 came before ₹899. On path B, ₹899 came first. Both minutes opened at ₹900 and closed at ₹901. Their finished candles are identical.</p></details>
+<div>
+<p>On path A, ₹902 came before ₹899. On path B, ₹899 came first. Both minutes opened at ₹900 and closed at ₹901. Their finished candles are identical. To recover the order of those visits you would need the trades themselves or a finer chart that separates them.</p></div>
 <p><strong>What can a long upper wick tell you?</strong> A trade took place above both ends of the body. The minute ended below that high. The wick cannot tell you what percentage of traders were sellers or what the next candle will do.</p></div>
 </section>
-<section class="part" id="practice"><div class="copy"><div class="kicker">04 <i></i> Chart practice</div><h2>Can you read the last candle?</h2>
-<p>Here each candle covers one trading day. The dashed line marks a price where earlier rises stalled. Traders call this area <strong>resistance</strong>. Look at the last green candle in each chart. Both reached ₹912. Only the close changes.</p>
-<p>Which candle finished above ₹910? On a green day, the top of the body marks the close.</p></div>
+<section class="part" id="practice">
+<div class="copy"><div class="kicker">04 <i></i> Chart practice</div>
+<h2>Can you read the last candle?</h2>
+<p>Now each candle covers a day. In these examples we use the final trade as the close. On a real daily chart, use the reported close. <a href="https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Data_details_CM_1.pdf#page=2">India’s National Stock Exchange (NSE) distinguishes the official close from the last trade</a>. They can differ.</p>
+<p>Follow the dashed line at ₹910. Earlier rises stalled there. Both final candles reached ₹912. Only the close changes.</p>
+<p>Which candle finished above ₹910? Pick the part of the candle that settles it before you choose.</p></div>
 <div class="pair" id="spot">
 <figure><strong>Chart A</strong><svg class="plot" id="alpha" viewBox="0 0 330 205" role="img" aria-label="The last green candle reaches ₹912 and closes at ₹908. Resistance is ₹910."></svg><button>Choose A</button></figure>
 <figure><strong>Chart B</strong><svg class="plot" id="beta" viewBox="0 0 330 205" role="img" aria-label="The last green candle reaches ₹912 and closes at ₹911. Resistance is ₹910."></svg><button>Choose B</button></figure>
 </div>
 <div class="explain" id="spotNote" role="status"></div>
-<div class="copy"><p class="small" style="margin:14px 0 32px">Illustrative charts · Same scale and daily prices apart from the final close.</p>
+<div class="copy">
+<p class="small" style="margin:14px 0 32px">Illustrative charts · Same scale and daily prices apart from the final close.</p>
+<p>A reached ₹912 but finished at ₹908. B reached the same high and finished at ₹911. Both finished above their open, so both are green. Only B finished above the mark.</p></div>
+<details class="detour" id="paths"><summary>After Chapter 3 · Try a sloping line and two possible futures</summary>
+<div class="copy">
 <h3>Follow two possible paths</h3>
-<p class="under">Now the dashed line slopes down through two earlier highs. Start at day 15 and cover the future with the chart controls. Is the close above the line on that day? Look at the wick and the body separately.</p></div>
+<p class="under">A line through two earlier peaks marks a falling boundary called resistance. Only the first 15 days are visible. Is the close above the line on that day? Look at the wick and the body separately.</p></div>
 <div class="card"><div class="spread"><div class="tabs" id="company"><button aria-pressed="true">Path A</button><button aria-pressed="false">Path B</button></div><button id="zoom" aria-pressed="false">Last 5 days</button></div>
 <figure><svg id="casePlot" class="labplot" role="img"></svg><figcaption>ABC Industries · Simulated daily candles. Gold marks the latest close. The dashed line falls ₹0.50 each day.</figcaption></figure>
 <div class="spread under"><button id="prevCase">← Back</button><span id="stage" class="small"></span><button class="primary" id="nextCase">Next chart →</button></div>
 <div id="caseNote" role="status" class="explain under"></div>
-<details class="under"><summary>Read the observation</summary><p id="observation" style="margin-top:10px"></p></details></div>
-<div class="copy"><details><summary>Compare the two outcomes</summary><p>In A, the price briefly traded above the line and returned below it. We call that <strong>rejection</strong>. In B, the first close below the line looked similar, but later days traded and closed above it. Staying above the area is evidence of <strong>acceptance</strong> over that period. Neither path predicts the next trade. You’ll test these ideas in <a href="05-breakouts.html">Chapter 5</a>.</p></details></div>
+<details class="under"><summary>Read the observation</summary>
+<p id="observation" style="margin-top:10px"></p></details></div>
+<div class="copy">
+<details><summary>Compare the two outcomes</summary>
+<p>In A, the price briefly traded above the line and returned below it. We call that <strong>rejection</strong>. In B, the first close below the line looked similar, but later days traded and closed above it. Staying above the area is evidence of <strong>acceptance</strong> over that period. Neither path predicts the next trade. You’ll test these ideas in <a href="05-breakouts.html">Chapter 5</a>.</p></details></div></details>
 </section>
+
+<section class="part" id="check">
+<div class="copy"><div class="kicker">05 <i></i> Test yourself</div>
+<h2>Can you explain a new chart?</h2>
+<p>These examples use fresh numbers. Say why before you choose. You can retry any question.</p>
+<div id="questions"></div>
+<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
+<div class="highlight"><strong>Explain it in one sentence.</strong> A friend says, “ABC rose, so more shares must have been bought than sold.” How would you use Meera’s four shares to explain the mistake?</div>
+<details><summary>Compare your explanation</summary>
+<p>Each share had a buyer and a seller. Once Meera’s four shares were gone, the remaining two had to trade with Dev at a higher price. That last match changed the displayed price.</p></details>
+<h3 style="margin-top:36px">A question for the next chapter</h3>
+<p style="margin-top:10px">If a single candle hides the order of trades, what can a <em>sequence</em> of candles tell you about a stock that keeps returning to ₹900?</p>
+</div></section>
+<section id="recap" class="card recap"><div class="tag">Chapter 01 · Recap</div>
+<h2>What you learned</h2><ul><li><strong>Price follows the last match.</strong> Six shares traded in both examples. The available quantity at ₹900 determined whether you needed the seller at ₹901.</li><li><strong>A candle keeps four prices.</strong> Two paths can share an open, high, low and close while reaching their extremes in a different order.</li><li><strong>A visit and a finish can differ.</strong> Both charts reached ₹912. Only B closed above ₹910. The candle cannot tell us whether the next day will stay there.</li></ul><div class="spread"><a href="index.html">All chapters</a><a class="action" href="02-where-price-turns.html">Next · Where does price turn? →</a></div></section>
+<details id="lines" class="detour"><summary>Optional after Chapter 6 · Can two indicators count the same move twice?</summary>
 <section class="part" id="indicators">
-<div class="copy"><div class="kicker">05 <i></i> Reading indicators</div>
+<div class="copy"><div class="kicker">Optional study <i></i> Reading indicators</div>
 <h2>Where do the lines on a chart come from?</h2>
 <p>Imagine covering the candles and leaving just one line on the screen. A friend points to its rising end and says, “The price is still going up.” What would you check before agreeing?</p>
-<p>Take the last trade from each day’s candle in our example. You now have a list of daily closes. A chart can calculate a new number from that list each day and join the dots. Traders call a measure like this an <strong>indicator</strong>.</p>
+<p>Read the close from each day’s candle. You now have a list of daily closes. A chart can calculate a new number from that list each day and join the dots. Traders call a measure like this an <strong>indicator</strong>.</p>
 <p><strong>Both indicators here are derived from closing prices.</strong> The moving average asks where prices have been centred. RSI asks how much ground the stock gained compared with what it lost. Could either calculation tell us what buyers will pay tomorrow?</p></div>
 <div class="card" id="meanLab">
 <h3>Can the average rise while price stands still?</h3>
@@ -262,7 +369,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div id="rsiReveal" hidden>
 <figure><svg id="rsiFork" role="img" class="plot" viewBox="0 0 360 212"></svg>
 <figcaption>Both versions of tomorrow open at ₹116, touch ₹119 and ₹113, and test the same ₹117 level. Only the close changes.</figcaption></figure>
-<p id="rsiWhy" class="explain"></p><p>A reading of 86.36 does not mean an 86% chance of a fall. Tomorrow’s orders have yet to arrive.</p>
+<p id="rsiWhy" class="explain"></p>
+<p>A reading of 86.36 does not mean an 86% chance of a fall. Tomorrow’s orders have yet to arrive.</p>
 <p>Suppose earlier rises had stalled at ₹117. Which path actually closed above that level? Use the end of the body, then check the reading under each candle.</p>
 <div id="rsiRead" class="tabs"><button>Path A</button><button>Path B</button><button>Both</button></div>
 <p id="rsiReadOut" role="status"></p>
@@ -279,7 +387,8 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <p>For later readings, Wilder’s smoothing gives the previous average a weight of 13 and the latest change a weight of 1. Divide their weighted sum by 14. Do this separately for gains and losses, then calculate 100 × average gain ÷ (average gain + average loss).</p>
 <p>With a ₹2 rise, the new gain average is (13 × 19/14 + 2) ÷ 14 and the loss average is (13 × 3/14 + 0) ÷ 14. RSI becomes 87.58. With a ₹2 fall, add 2 to the loss side instead. RSI becomes 78.66. The old gains still carry weight.</p></details>
 </div>
-<div class="copy"><details id="rsiLesson"><summary>What does this change when you read a chart?</summary>
+<div class="copy">
+<details id="rsiLesson"><summary>What does this change when you read a chart?</summary>
 <p>RSI can tell you that recent gains have dominated. A strong rise can keep it above 70 for days. A down day can leave it above 70 too. The word “overbought” describes recent momentum. It cannot tell you what the company is worth or when the rise will end.</p>
 <p>Remember Meera’s shares. Tomorrow’s price depends on the orders that actually meet. Today’s RSI cannot show whether more sellers will appear at ₹117 or whether buyers will take every share offered there. Check what price does at that level. Even a close above it leaves the next day open.</p>
 <p>These two invented paths disprove “must fall” and “must rise.” They tell us nothing about how often either happens. Testing a probability needs many observations and a rule fixed in advance, as you’ll see in <a href="09-strategy-testing.html">Chapter 9</a>.</p></details>
@@ -296,23 +405,21 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 </div>
 <p class="explain" id="sharedReading"></p>
 </div></div>
-<div class="copy"><p class="highlight"><strong>How many independent clues?</strong> One price history feeds all three displays. A higher close can lift both lines. A high RSI tells you recent gains dominated losses. It leaves tomorrow’s direction open. Counting the close, the average and RSI as three independent votes for a further rise would count the same move several times.</p>
+<div class="copy">
+<p class="highlight"><strong>How many independent clues?</strong> One price history feeds all three displays. A higher close can lift both lines. A high RSI tells you recent gains dominated losses. It leaves tomorrow’s direction open. Counting the close, the average and RSI as three independent votes for a further rise would count the same move several times.</p>
 <p>When a line catches your eye, ask what went into it. You could rebuild both of these lines from the closes alone. Other indicators can use different inputs, such as the share counts in <a href="06-volume.html#s1">Chapter 6</a>.</p>
-<p>Now go back to the candle. Did it finish above the price you were watching, or only visit it? In <a href="02-where-price-turns.html#lab">Chapter 2</a> you’ll use earlier turns to decide which prices to watch.</p></div>
-</section>
-<section class="part" id="check"><div class="copy"><div class="kicker">06 <i></i> Test yourself</div><h2>Can you explain a new chart?</h2>
-<p>These examples use fresh numbers. Say why before you choose. You can retry any question.</p>
-<div id="questions"></div>
-<div class="spread" style="margin-top:20px"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
-<div class="highlight"><strong>Explain it in one sentence.</strong> A friend says, “ABC rose, so more shares must have been bought than sold.” How would you use Meera’s four shares to explain the mistake?</div>
-<details><summary>Compare your explanation</summary><p>Each share had a buyer and a seller. Once Meera’s four shares were gone, the remaining two had to trade with Dev at a higher price. That last match changed the displayed price.</p></details>
-<h3 style="margin-top:36px">A question for the next chapter</h3><p style="margin-top:10px">If a single candle hides the order of trades, what can a <em>sequence</em> of candles tell you about a stock that keeps returning to ₹900?</p>
-</div></section>
-<section id="recap" class="card recap"><div class="tag">Chapter 01 · Recap</div><h2>What you learned</h2><ul><li><strong>Price follows the last match.</strong> Six shares traded in both examples. The available quantity at ₹900 determined whether you needed the seller at ₹901.</li><li><strong>A candle keeps four prices.</strong> Two paths can share an open, high, low and close while reaching their extremes in a different order.</li><li><strong>A wick records a visit.</strong> In path A, the wick reached above resistance but the day closed below it. Path B later closed above its line.</li><li><strong>Two lines share one source.</strong> The average smooths closing prices. RSI compares gains and losses between closes. Both use the same closes. Their agreement can reflect a single move and cannot tell you who will trade next.</li></ul><div class="spread"><a href="index.html">All chapters</a><a class="action" href="02-where-price-turns.html">Next · Where does price turn? →</a></div></section><footer id="sources" class="small"><div class="spread"><strong>Chapter 01 &nbsp; / &nbsp; Market mechanics</strong><a href="#top">Back to top ↑</a></div>
-<details><summary>Sources and further reading</summary><p><a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi">StockCharts shows the calculation and smoothing steps</a>.</p><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI">Fidelity explains RSI and why readings can remain high during strong trends</a>.</p><p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Fidelity explains the simple moving average</a>.</p>
+<p><a href="#check">Return to the candle exercise ↑</a> · <a href="06-volume.html#s4">Continue the Chapter 6 exercise →</a></p></div>
+</section></details>
+<footer id="sources" class="small"><div class="spread"><strong>Chapter 01 &nbsp; / &nbsp; Market mechanics</strong><a href="#top">Back to top ↑</a></div>
+<details><summary>Sources and further reading</summary>
+<p><a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi">StockCharts shows the calculation and smoothing steps</a>.</p>
+<p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI">Fidelity explains RSI and why readings can remain high during strong trends</a>.</p>
+<p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Fidelity explains the simple moving average</a>.</p>
 <p>The <a href="https://www.nseindia.com/static/products-services/equity-market-trading-system">NSE equity trading system</a> describes how incoming orders match the best waiting prices in the continuous market. See “Order Matching Rules”. The <a href="https://www.cmegroup.com/education/courses/technical-analysis/chart-types-candlestick-line-bar">CME Group chart guide</a> explains candle bodies and wicks.</p>
 </details>
-<details><summary>What the simulation leaves out</summary><p>ABC Industries, its trades and the check questions are invented. The simulator freezes one side of the order book, combines quantities at each price and assumes immediate execution without fees. Each setting starts a fresh example. In a real market, orders can arrive or disappear between matches. The five trades in the candle example are selected prices from an invented minute.</p><p>The two paths illustrate possible outcomes without identifying who traded or proving a strategy. No control on this page connects to a broker.</p></details>
+<details><summary>What the simulation leaves out</summary>
+<p>ABC Industries, its trades and the check questions are invented. The simulator freezes one side of the order book, combines quantities at each price and assumes immediate execution without fees. Each setting starts a fresh example. In a real market, orders can arrive or disappear between matches. The five trades in the candle example are selected prices from an invented minute.</p>
+<p>The two paths illustrate possible outcomes without identifying who traded or proving a strategy. No control on this page connects to a broker.</p></details>
 </footer>
 </main>
 <script>
@@ -606,5 +713,6 @@ $('restart').onclick=()=>{quiz();$('questions').querySelector('button').focus()}
  };redraw();
 })();
 </script>
+<script src="films.js"></script>
 <script src="course.js"></script>
 </html>

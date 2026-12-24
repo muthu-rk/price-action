@@ -141,21 +141,27 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <div><div class="kicker">Chapter 02 <i></i> Support &amp; resistance</div>
 <h1>Where does<br><em>price turn?<svg viewBox="0 0 320 12" aria-hidden="true"><path d="M2 9 Q145 -3 317 6 Q113 4 4 12Z" fill="var(--accent)"/></svg></em></h1>
 <p class="lead">ABC keeps turning up near ₹900. If it falls back there, can you count on buyers to step in again?</p>
-<div class="row meta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" fill="none"/><path d="M8 4v4l3 2" stroke="currentColor" fill="none"/></svg>About 12 minutes &nbsp;·&nbsp; Interactive chapter</div></div>
-<figure id="introchart"><svg id="heroPlot" viewBox="0 0 480 274" class="plot" role="img" aria-label="Three falls end near ₹900 on separate days. The next visit is hidden."></svg><figcaption><span>ABC INDUSTRIES</span><span>1 DAY · SIMULATED</span></figcaption></figure>
+<div class="row meta"><a href="#check">Try the skill check ↓</a> · <a href="#recap">Recap</a></div></div>
+<figure id="introchart"><svg id="heroPlot" viewBox="0 0 480 274" class="plot" role="img" aria-label="A sequence of daily candles revisits ₹900. The next visit is hidden."></svg><figcaption><span>ABC INDUSTRIES</span><span>1 DAY · SIMULATED</span></figcaption></figure>
 </section>
-<section class="goals" aria-label="Learning goals"><h2>What you’ll learn</h2><ol><li>Spot separate visits to the same price area.</li><li>Explain why earlier turns can’t show how many shares buyers still want.</li><li>Draw a zone, compare the next close with it and repeat at the highs.</li></ol></section>
+<section class="goals" aria-label="Learning goals">
+<h2>What you’ll learn</h2><ol><li>Spot separate visits to the same price area.</li><li>Explain why earlier turns can’t show how many shares buyers still want.</li><li>Draw a zone, compare the next close with it and repeat at the highs.</li></ol></section>
 <details class="card" id="guess2"><summary>Quick recall · A day opens at ₹903, dips to a low of ₹899 and closes at ₹905. Where is ₹899 on the candle?</summary>
 <p>The bottom of the lower wick marks ₹899. The body ends at the open and close. If the open had instead been ₹899, the body reaches the low and there is no lower wick. <a href="01-why-price-moves.html#form">Rebuild a candle in Chapter 1</a>.</p></details>
-<section class="part" id="lab"><div class="copy"><div class="kicker">01 <i></i> Find the turns</div><h2>Which days belong together?</h2>
+<section class="part" id="lab">
+<div class="copy"><div class="kicker">01 <i></i> Find the turns</div>
+<h2>Which days belong together?</h2>
 <p>Imagine you are looking at ABC after the market closes on day 18. Trace the candles from left to right. Look for a fall, a low, then a rise away from that low. We’ll call each such turn a <strong>swing low</strong>.</p>
-<p>Count the separate trips down towards ₹900. How many times did the lowest trade land <em>exactly</em> on ₹900?</p></div>
-<div class="card"><div class="spread"><h3>Read the wick tips</h3><span class="pill">18 trading days</span></div>
+<p>Count the separate trips down towards ₹900. Would you catch each turn if you only marked trades at exactly ₹900? Count before showing the labels.</p></div>
+<div class="card"><div class="spread">
+<h3>Read the wick tips</h3><span class="pill">18 trading days</span></div>
 <svg id="turnplot" class="labplot" role="img"></svg>
 <div class="tabs" id="turns"><button aria-pressed="true">No hints</button><button>First turn</button><button>Show all turns</button></div>
 <div class="explain under" id="turnNote" role="status"></div></div>
-<details class="copy"><summary>Check the wick tips</summary><p>On day 3 the lowest trade was ₹902. Six days later the price reached ₹899, then climbed away. On day 15 it turned at ₹901. <strong>None of those three lows was ₹900.</strong> An exact-price rule would miss the similarity.</p></details><div class="copy">
-<p>Traders call an area where declines have repeatedly stalled and reversed <strong>support</strong>. It gives you a place to look when the price falls again. Those turns tell you where earlier declines ended. They don’t tell you whether anyone still wants to buy there.</p>
+<details class="copy"><summary>Check the wick tips</summary>
+<p>On day 3 the lowest trade was ₹902. Six days later the price reached ₹899, then climbed away. On day 15 it turned at ₹901. <strong>None of those three lows was ₹900.</strong> An exact-price rule would miss the similarity.</p></details>
+<div class="copy">
+<p>The three dips ended at ₹902, ₹899 and ₹901. An exact ₹900 rule misses all three. Traders call an area where declines have repeatedly stalled and reversed <strong>support</strong>. It gives you a place to look when the price falls again. Those turns tell you where earlier declines ended. They don’t tell you whether anyone still wants to buy there.</p>
 </div>
 <div class="card" id="waiting">
 <h3>Same trade. How many shares can you still sell at ₹900?</h3>
@@ -165,58 +171,80 @@ body{font-size:16px}.nav{min-height:58px}.brand{font-size:16px;gap:6px}.brand sv
 <p>Freeze all other orders. If someone immediately sells 100 more shares, will both charts still show the same price?</p>
 <div class="tabs" id="sellAgain"><button aria-pressed="true">First 500 shares</button><button>Sell another 100 in both</button></div>
 <div class="explain" role="status" id="saleResult">A and B both last traded at ₹900. Only A still has buyers waiting there.</div></div>
-<div class="copy"><p>In A the next 100 can still sell at ₹900. In B they must reach ₹897. Yesterday’s candle could look identical in both. It records completed trades, so it cannot tell you who bought, what was left waiting or which orders have since been cancelled.</p>
-<p class="highlight"><strong>What should you mark, then?</strong> Mark where the earlier falls stopped. <a href="#depth">Draw a band around those lows</a> before the next visit. Keep it fixed and <a href="#form">compare the next close</a> with its edges. That gives you a way to check for a recovery even if every original buyer has gone.</p></div></section>
-<section class="part" id="depth"><div class="copy"><div class="kicker">02 <i></i> Mark the area</div><h2>How wide should the mark be?</h2>
+<div class="copy">
+<p>In A the next 100 can still sell at ₹900. In B they must reach ₹897. Yesterday’s candle could look identical in both. It records completed trades, so it cannot tell you who bought, what was left waiting or which orders have since been cancelled.</p>
+<p class="highlight"><strong>Which mark could you defend tomorrow?</strong> Mark where the earlier falls stopped. <a href="#depth">Draw a band around those lows</a> before the next visit. Keep it fixed and <a href="#form">compare the next close</a> with its edges. That gives you a way to check for a recovery even if every original buyer has gone.</p></div></section>
+<section class="part" id="depth">
+<div class="copy"><div class="kicker">02 <i></i> Mark the area</div>
+<h2>How wide should the mark be?</h2>
 <p>Start with the lowest of the three wick tips at ₹899. Where would you place the upper edge to include all three, with no extra space? Try to get the narrowest possible band.</p></div>
-<div class="card"><div class="spread"><h3>Draw a support zone</h3><button id="resetBand">Reset</button></div>
+<div class="card"><div class="spread">
+<h3>Draw a support zone</h3><button id="resetBand">Reset</button></div>
 <p class="instruction">Move the two edges. Tap the chart to move the nearer edge, or use the sliders for ₹1 steps.</p>
 <svg id="zoneplot" class="labplot" role="img"></svg>
 <div class="controls"><div><label class="spread" for="lo">Lower edge <output id="loText"></output></label><input type="range" id="lo" min="894" max="910" value="899"></div>
 <div><label class="spread" for="hi">Upper edge <output id="hiText"></output></label><input type="range" id="hi" min="894" max="910" value="900"></div></div>
 <div class="spread"><strong id="count"></strong><button id="solve">Show a worked answer</button></div>
 <div class="explain under" id="rangeNote" role="status"></div></div>
-<details class="copy"><summary>Compare your band and reasoning</summary><p>₹902 − ₹899 gives a width of ₹3. Traders sometimes call this area a <strong>support box</strong>. We’re using the smallest band around three selected lows as a drawing exercise. Another reader might use closing prices or allow more room for day-to-day swings.</p>
+<details class="copy"><summary>Compare your band and reasoning</summary>
+<p>₹902 − ₹899 gives a width of ₹3. Traders sometimes call this area a <strong>support box</strong>. We’re using the smallest band around three selected lows as a drawing exercise. Another reader might use closing prices or allow more room for day-to-day swings.</p>
 <p>For a fair test, write down how you chose your edges while the future is hidden. If a later close falls below the band, moving the lower edge down afterwards would erase the very evidence you wanted to test.</p></details></section>
-<section class="part" id="form"><div class="copy"><div class="kicker">03 <i></i> The fourth visit</div><h2>What would change your mind?</h2>
+<section class="part" id="form">
+<div class="copy"><div class="kicker">03 <i></i> The fourth visit</div>
+<h2>What would change your mind?</h2>
 <p>Keep ₹899–₹902 fixed for both replays. On day 19, ABC opens at ₹908, trades as high as ₹909 and falls to ₹897. That’s ₹2 below the lower edge. Can you already say where the day will finish?</p>
 <p>Both versions have the same first 18 days and the same day 19 open, high and low. Change only the close. Watch the bottom of the red body.</p></div>
-<div class="card"><div class="spread"><h3>Replay day 19</h3><span class="pill">Two possible endings</span></div>
+<div class="card"><div class="spread">
+<h3>Replay day 19</h3><span class="pill">Two possible endings</span></div>
 <svg id="replay" class="labplot" role="img"></svg>
 <div class="tabs" id="ending"><button aria-pressed="true">Before the close</button><button>Ending A</button><button>Ending B</button></div>
 <div class="explain under" id="endNote" role="status"></div>
 <details class="under"><summary>See the two finished candles together</summary>
 <div class="pair"><figure><strong>A · Close ₹904</strong><svg class="plot" id="recover" role="img"></svg><figcaption>Only the wick extends below the band. The close is ₹2 above its upper edge.</figcaption></figure>
 <figure><strong>B · Close ₹898</strong><svg class="plot" id="fail" role="img"></svg><figcaption>The body ends ₹1 below the lower edge. The day finished outside the band.</figcaption></figure></div></details></div>
-<details class="copy"><summary>Compare the two completed days</summary><p>Both candles are red because both closes are below the ₹908 open. Yet one recovered above support and the other finished below it. Colour answers a question about the open. The zone answers a different question about location.</p>
-<div class="highlight"><strong>Try saying only what you saw.</strong> “ABC closed below the three previous lows” can be checked on chart B. “Tomorrow it will fall again” is a forecast. What would you need to see tomorrow to challenge it?</div></details>
-<div class="copy"><p><strong>What would you watch on day 20?</strong> After a ₹904 close, a move back below ₹899 would challenge the recovery. After a ₹898 close, a return above ₹902 would challenge the fall. A close inside the band leaves the question open.</p>
+<div class="copy">
+<p>Both days touched ₹897. A finished at ₹904, above the ₹899–₹902 band. B finished at ₹898, below it.</p>
+<p>Both candles are red because both closes are below the ₹908 open. Yet one recovered above support and the other finished below it. Colour answers a question about the open. The zone answers a different question about location.</p>
+<div class="highlight"><strong>Try saying only what you saw.</strong> “ABC closed below the three previous lows” can be checked on chart B. “Tomorrow it will fall again” is a forecast. What would you need to see tomorrow to challenge it?</div></div>
+<div class="copy">
+<p><strong>What would you watch on day 20?</strong> After a ₹904 close, a move back below ₹899 would challenge the recovery. After a ₹898 close, a return above ₹902 would challenge the fall. A close inside the band leaves the question open.</p>
 <p>In <a href="05-breakouts.html#s2">Chapter 5 you’ll replay a retest</a> to see what happens when price comes back to a zone after closing beyond it.</p></div></section>
-<section class="part" id="practice"><div class="copy"><div class="kicker">04 <i></i> Mark the peaks</div><h2>What if the turns are at the top?</h2>
+<section class="part" id="practice">
+<div class="copy"><div class="kicker">04 <i></i> Mark the peaks</div>
+<h2>What if the turns are at the top?</h2>
 <p>Turn the idea upside down. A rise stalls, the price falls away, and a later rise stalls nearby. A turning point at the top is a <strong>swing high</strong>. A region where rises repeatedly stalled is called <strong>resistance</strong>.</p>
 <p>Try both charts. Pick a band with the outline visible, then switch to candles to check the tips. Do you still agree with your choice?</p></div>
-<div class="card"><div class="spread"><h3>ABC Industries</h3><div class="tabs" id="caseTabs"><button aria-pressed="true">Weekly lows</button><button>Daily highs</button></div></div>
+<div class="card"><div class="spread">
+<h3>ABC Industries</h3><div class="tabs" id="caseTabs"><button aria-pressed="true">Weekly lows</button><button>Daily highs</button></div></div>
 <p class="instruction" id="zoneTask"></p>
 <svg id="practicePlot" class="labplot" role="img"></svg>
 <p class="small">Simulated examples · The outline connects selected prices and includes turning points at wick tips. Switch to candles for the full range.</p>
 <div class="tabs spaced" id="bandChoices"><button></button><button></button><button></button></div>
 <div id="result" class="explain" role="status"></div>
 <div class="row under"><button id="unmark">Clear marks</button><button id="showBox">Show a reference zone</button><button id="switchView" aria-pressed="false">Show candles</button></div></div>
-<details class="copy"><summary>Compare the visits after trying both charts</summary><p>The weekly and daily charts cover different periods. In <strong>Weekly lows</strong>, choose <strong>Show candles</strong>. Near the right, several neighbouring candles reach into the same area. If price never moved away between them, we count that cluster as a single visit.</p>
+<details class="copy"><summary>Compare the visits after trying both charts</summary>
+<p>The weekly and daily charts cover different periods. In <strong>Weekly lows</strong>, choose <strong>Show candles</strong>. Near the right, several neighbouring candles reach into the same area. If price never moved away between them, we count that cluster as a single visit.</p>
 <p>On the daily chart, some peaks fall short of the red box. When comparing charts, check how much time each candle covers and how you counted visits. A closer look can turn one broad weekly turn into several daily ones.</p></details>
 </section>
 
-<section class="part" id="check"><div class="copy"><div class="kicker">05 <i></i> Test yourself</div><h2>Mark a fresh chart.</h2>
+<section class="part" id="check">
+<div class="copy"><div class="kicker">05 <i></i> Test yourself</div>
+<h2>Mark a fresh chart.</h2>
 <p>This stock has a different price scale. Notice where separate rises end. Use the highs at the tips of the wicks to find the smallest band that covers the three peaks.</p>
 <figure><svg id="fresh" class="labplot" role="img"></svg><figcaption>Practice chart · Invented daily candles, with the three peak prices labelled.</figcaption></figure>
 <div id="questions"></div><div class="spread under"><strong id="score" role="status">0 of 3 correct</strong><button id="restart">Try again</button></div>
 <div class="highlight"><strong>Explain it to a friend.</strong> “ABC dipped below ₹899 in both replays. Why did you describe the two days differently?” Name the price you compared with the zone and explain why.</div>
-<details><summary>Check your explanation</summary><p>The low records the furthest dip. The close records where the day ended. Both reached ₹897, but ₹904 finished above the band and ₹898 finished below it. Either could reverse tomorrow.</p></details>
-<h3 style="margin-top:36px">A question for Chapter 3</h3><p class="under">What if the three lows are ₹899, ₹908 and ₹917? Would one horizontal band still help you see what changed?</p></div></section>
-<section id="recap" class="card recap"><div class="tag">Chapter 02 · Recap</div><h2>What you learned</h2><ul><li><strong>Find the turns first.</strong> ABC fell, rose away and came back. A cluster of candles during one visit gives different evidence from three separate visits.</li><li><strong>Mark the turns you can see.</strong> The same ₹900 trade can leave orders for 300 shares or none at all. Use the observed lows to mark ₹899–₹902 before the next visit. At repeated highs, look for resistance.</li><li><strong>Read the close against your original marks.</strong> On day 19, both paths reached ₹897. One closed above the zone and the other below. Neither close decides the following day.</li></ul><div class="spread"><a href="index.html">All chapters</a><a href="01-why-price-moves.html">← Chapter 01</a><a class="action" href="03-trend-or-range.html">Next · Trend or range? →</a></div></section>
+<details><summary>Check your explanation</summary>
+<p>The low records the furthest dip. The close records where the day ended. Both reached ₹897, but ₹904 finished above the band and ₹898 finished below it. Either could reverse tomorrow.</p></details>
+<h3 style="margin-top:36px">A question for Chapter 3</h3>
+<p class="under">What if the next three turns happen at ₹899, ₹908 and ₹917? Would one horizontal band still help you see what changed?</p></div></section>
+<section id="recap" class="card recap"><div class="tag">Chapter 02 · Recap</div>
+<h2>What you learned</h2><ul><li><strong>Find the turns first.</strong> ABC fell, rose away and came back. A cluster of candles during one visit gives different evidence from three separate visits.</li><li><strong>Mark the turns you can see.</strong> The same ₹900 trade can leave orders for 300 shares or none at all. Use the observed lows to mark ₹899–₹902 before the next visit. At repeated highs, look for resistance.</li><li><strong>Read the close against your original marks.</strong> On day 19, both paths reached ₹897. One closed above the zone and the other below. Neither close decides the following day.</li></ul><div class="spread"><a href="index.html">All chapters</a><a href="01-why-price-moves.html">← Chapter 01</a><a class="action" href="03-trend-or-range.html">Next · Trend or range? →</a></div></section>
 <footer id="sources" class="small"><div class="spread"><strong>Chapter 02 &nbsp; / &nbsp; Support &amp; resistance</strong><a href="#top">Back to top ↑</a></div>
-<details><summary>Sources and further reading</summary><p>The <a href="https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance">CME Group guide to support and resistance</a> discusses using previous highs and lows to identify zones. The three-turn exercise and the comparison of closes are practice rules for this lesson.</p></details>
-<details><summary>What the simulation leaves out</summary><p>All examples use invented prices. The outlines simplify each candle to one point. No historical orders, price series or odds of a bounce were measured. These exercises train observation and do not establish a profitable strategy.</p></details></footer></main>
+<details><summary>Sources and further reading</summary>
+<p>The <a href="https://www.cmegroup.com/education/courses/technical-analysis/support-and-resistance">CME Group guide to support and resistance</a> discusses using previous highs and lows to identify zones. The three-turn exercise and the comparison of closes are practice rules for this lesson.</p></details>
+<details><summary>What the simulation leaves out</summary>
+<p>All examples use invented prices. The outlines simplify each candle to one point. No historical orders, price series or odds of a bounce were measured. These exercises train observation and do not establish a profitable strategy.</p></details></footer></main>
 <script>
 const $=id=>document.getElementById(id);
 function theme(){
@@ -270,10 +298,9 @@ function callout(g,i,v,above=false,c=ink){
 }
 function intro(){
  const g=canvas('heroPlot',896,921,[900,905,910,915,920],21);
- let s=g.back+g.band(899,902)+bars.map(g.candle).join('');
- for(let i of lows)s+='<ellipse cx="'+g.x(i)+'" cy="'+g.y(bars[i][2])+'" rx="13" ry="12" stroke="'+gold+'" stroke-width="2.6" fill="none"/>';
+ let s=g.back+bars.map(g.candle).join('');
  s+='<path d="M'+g.x(17)+' '+g.y(908)+' Q'+g.x(18)+' '+g.y(903)+' '+g.x(19)+' '+g.y(901)+'" fill="none" stroke="'+ink+'" stroke-width="1.6" stroke-dasharray="4 5"/>'+label(g.x(20),g.y(900)+7,'?',ink,'middle',24);
- g.finish(s+g.days('Day 1','Day 19?'),'ABC Industries. Three declines reverse near ₹900 across 18 trading days. A question mark marks the unknown return.');
+ g.finish(s+g.days('Day 1','Day 19?'),'ABC Industries. Daily lows over 18 sessions in rupees, in order: '+bars.map(b=>b[2]).join(', ')+'. A question mark marks the unknown return.');
 }
 let hint=0,ending=0,company=0,choice=-1;
 const low=$('lo'),high=$('hi');
